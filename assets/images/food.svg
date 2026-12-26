@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 410">
+<rect width="660" height="410" fill="#ffefc7"/>
+<path d="M0 0h660v65H0" fill="#ffb239"/><path stroke="#bf442b" stroke-width="55" stroke-dasharray="55" d="M0 33H660"/>
+<circle cx="505" cy="230" r="137" fill="#bb4724"/><circle cx="505" cy="230" r="121" fill="#fff9e5"/>
+<g fill="#ea912e" stroke="#9b401a" stroke-width="5"><path d="M415 196l62-62 33 94Z"/><path d="M495 268l69-91 41 84Z"/><path d="M423 268l51-32 35 80Z"/></g><path fill="#537336" d="M483 228q60-11 45-81-49 26-45 81M489 229q-76-24-88 35 72-2 88-35"/>
+<text x="40" y="162" font-family="Georgia,serif" font-size="70" font-style="italic" fill="#9e321a">Street Food<tspan x="40" dy="70">Finder</tspan></text></svg>

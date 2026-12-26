@@ -1,79 +1,76 @@
-// ── CURSOR
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
+const menu = document.querySelector('.island')
+const anchors = [...menu.querySelectorAll('a')]
+const sections = anchors.map(a => document.querySelector(a.hash))
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-});
-(function animRing() {
-  rx += (mx - rx) * 0.1;
-  ry += (my - ry) * 0.1;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  
-  requestAnimationFrame(animRing);
-})();
-
-// grow ring on hover
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    ring.style.width = '60px'; ring.style.height = '60px';
-    ring.style.borderColor = 'rgba(200,255,0,0.8)';
-  });
-  el.addEventListener('mouseleave', () => {
-    ring.style.width = '40px'; ring.style.height = '40px';
-    ring.style.borderColor = 'rgba(200,255,0,0.5)';
-  });
-});
-
-// ── TYPING
-const words = ['Frontend Developer', 'UI/UX Designer', 'Backend Developer'];
-let wi = 0, ci = 0, del = false;
-const el = document.getElementById('typing-text');
-function type() {
-  const w = words[wi];
-  if (!del) {
-    el.textContent = w.substring(0, ++ci);
-    if (ci === w.length) setTimeout(() => del = true, 1800);
-  } else {
-    el.textContent = w.substring(0, --ci);
-    if (ci === 0) { del = false; wi = (wi + 1) % words.length; }
-  }
-  setTimeout(type, del ? 55 : 95);
+function markSection() {
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const index = atEnd ? sections.length - 1 :
+    Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= 120))
+  if (anchors[index].hasAttribute('aria-current')) return
+  anchors.forEach(a => a.removeAttribute('aria-current'))
+  anchors[index].setAttribute('aria-current', 'location')
+  menu.querySelector('.island-label').textContent = anchors[index].textContent
 }
-type();
+markSection()
+addEventListener('scroll', markSection, {passive:true})
+addEventListener('click', e => {
+  if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false
+})
+addEventListener('keydown', e => {
+  if (menu.open && e.key === 'Escape') {
+    menu.open = false
+    menu.querySelector('summary').focus()
+  }
+})
+const eyes = menu.querySelector('b')
+addEventListener('pointermove', e => {
+  if (motion.matches) eyes.style.translate = (e.clientX / innerWidth - .5)*8+'px '+(e.clientY / innerHeight - .5)*6+'px'
+})
+function localTime() {
+  document.querySelector('time').textContent = new Date().toLocaleTimeString('en-GB', {
+    hour:'2-digit', minute:'2-digit', timeZone:'Asia/Kolkata'
+  }) + ' IST'
+}
+localTime()
+setInterval(localTime, 15000)
 
-// ── SCROLL REVEAL
-const obs = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 80);
-      obs.unobserve(e.target);
+const cards = document.querySelectorAll('.work-card')
+const filters = document.querySelectorAll('.filters button')
+filters.forEach((button, index) => button.addEventListener('click', () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)))
+  cards.forEach(card => card.hidden = index !== 0 && Number(card.dataset.group) !== index)
+}))
+
+const drawer = document.querySelector('dialog')
+const detail = drawer.querySelector('.detail')
+cards.forEach(card => {
+  const button = card.querySelector('button')
+  card.querySelector('.work-cover').addEventListener('click', () => {
+    button.focus({preventScroll:true})
+    const preview = card.querySelector('img').cloneNode()
+    preview.className = 'preview'
+    const body = card.querySelector('.work-card-body').cloneNode(true)
+    body.className = 'copy'
+    body.querySelector('h3').id = 'project-title'
+    const extra = card.querySelector('template').content.cloneNode(true)
+    body.prepend(extra.querySelector('p'))
+    body.querySelector('.tags').before(extra)
+    detail.replaceChildren(preview, body)
+    drawer.showModal()
+    drawer.scrollTop = 0
+  })
+})
+drawer.addEventListener('click', e => {
+  if (e.clientX < drawer.getBoundingClientRect().left || e.target.closest('button,a')) drawer.close()
+})
+
+if (motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      if (motion.matches) entry.target.animate([{opacity:0, translate:'0 15px'}, {opacity:1,translate:'0'}], {duration:480,easing:'ease-out'})
+      observer.unobserve(entry.target)
     }
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
-
-// ── PARALLAX BLOBS on mouse
-document.addEventListener('mousemove', e => {
-  const x = (e.clientX / window.innerWidth - 0.5) * 30;
-  const y = (e.clientY / window.innerHeight - 0.5) * 30;
-  document.querySelectorAll('.hero-blob').forEach((b, i) => {
-    const f = (i + 1) * 0.4;
-    b.style.transform = `translate(${x * f}px, ${y * f}px)`;
-  });
-});
-
-// ── NAV active highlight
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a:not(.nav-hire)');
-window.addEventListener('scroll', () => {
-  let cur = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
-  navLinks.forEach(l => {
-    l.style.color = l.getAttribute('href') === '#' + cur ? '#f2ede6' : '';
-  });
-}, { passive: true });
+  })
+  document.querySelectorAll('.work-card,.about-grid,.tools').forEach(el => observer.observe(el))
+}

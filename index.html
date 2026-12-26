@@ -5,528 +5,429 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nickson D Kumar — Creative Developer</title>
   <link rel="canonical" href="https://nicksondkumar.netlify.app/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="nick.css">
+  <script defer src="script.js"></script>
+  <script defer src="knowledge.js"></script>
+  <script defer src="nick.js"></script>
 </head>
 <body>
-
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- NAV -->
-  <nav class="nav">
-    <a href="#home" class="nav-logo">NDK<span>©</span></a>
-    <div class="nav-center">
-      <span class="nav-status"><span class="status-dot"></span>Available for work</span>
-    </div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Work</a>
-      <a href="#contact">Contact</a>
-      <a href="Nickson_Kumar_D_General_Resume.pdf" target="_blank" class="nav-hire">Hire Me ↗</a>
-    </div>
-  </nav>
-
-  <!-- ═══ HERO ═══ -->
-  <section id="home" class="hero">
-
-    <div class="hero-blob blob1"></div>
-    <div class="hero-blob blob2"></div>
-    <div class="hero-blob blob3"></div>
-
-    <div class="hero-tag-row">
-      <span class="pill pill-green">UI/UX Designer</span>
-      <span class="pill pill-pink">Web Developer</span>
-      <span class="pill pill-orange">CSE Student</span>
-    </div>
-
-    <div class="hero-headline-wrap">
-      <div class="hero-line line1">
-        <span class="hl-big">NICKSON</span>
-      </div>
-      <div class="hero-line line2">
-        <div class="hero-photo-bubble">
-          <img src="image.jpeg" alt="Nickson">
-        </div>
-        <span class="hl-big outline">D.</span>
-        <span class="hl-big">KUMAR</span>
-      </div>
-    </div>
-
-    <div class="hero-foot">
-      <div class="hero-desc">
-        <p>Crafting <em>beautiful</em> digital<br>experiences since 2024.</p>
-        <div class="typed-line">
-          <span class="typed-prefix">→</span>
-          <span id="typing-text"></span>
-        </div>
-      </div>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn-big">See my work</a>
-        <a href="#contact" class="btn-ghost">Say hello ↓</a>
-      </div>
-      <div class="hero-counter-col">
-        <div class="counter-item">
-          <span class="counter-n">10+</span>
-          <span class="counter-l">Projects</span>
-        </div>
-        <div class="counter-item">
-          <span class="counter-n">10+</span>
-          <span class="counter-l">Skills</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- floating stickers -->
-    <div class="sticker s1">✦ Code</div>
-    <div class="sticker s2">Design ✦</div>
-    <div class="sticker s3">↗</div>
-
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee-band">
-    <div class="marquee-inner">
-      <span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>JavaScript</span><b>✦</b>
-      <span>Figma</span><b>✦</b><span>Adobe XD</span><b>✦</b><span>C++</span><b>✦</b>
-      <span>Java</span><b>✦</b><span>Bootstrap</span><b>✦</b><span>UI Design</span><b>✦</b>
-      <span>MERN Stack</span><b>✦</b><span>Flask/Django</span><b>✦</b><span>MYSQL</span><b>✦</b>
-      <span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>JavaScript</span><b>✦</b>
-      <span>Figma</span><b>✦</b><span>Adobe XD</span><b>✦</b><span>C++</span><b>✦</b>
-      <span>Java</span><b>✦</b><span>Bootstrap</span><b>✦</b><span>UI Design</span><b>✦</b>
-      <span>MERN Stack</span><b>✦</b><span>Flask/Django</span><b>✦</b><span>MYSQL</span><b>✦</b> 
-    </div>
+<nav class="island-nav" aria-label="Main">
+ <details class="island">
+  <summary class="island-toggle"><span class="indicator" aria-hidden="true"><b>••</b></span><span class="island-label">Home</span><span class="sr-only"> navigation menu</span></summary>
+  <ul class="island-links"><li><a href="#home">Home</a></li><li><a href="#projects">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#awards">Awards</a></li><li><a href="#contact">Contact</a></li></ul>
+ </details>
+</nav>
+<main class="wrap">
+<section id="home">
+ <header class="mastline"><a class="wordmark" href="#home">NDK</a><a class="profile-link" href="https://github.com/Nickson-D-kumar">GitHub ↗</a></header>
+ <div class="intro-grid">
+  <div class="hero-copy">
+   <p class="role">Web Developer · UI/UX Designer</p>
+   <h1 class="title">Nickson<br><em>D Kumar.</em></h1>
+   <p class="tagline">I’m a computer science student in Thoothukudi. I design interfaces in Figma and build web apps, from the first wireframe to the backend.</p>
+   <div class="actions"><a class="btn" href="#projects">See my work ↓</a><a href="Nickson_Kumar_D_General_Resume.pdf" download>Résumé ↓</a><a href="#contact">Say hello ↗</a></div>
   </div>
-
-  <!-- ═══ ABOUT ═══ -->
-  <section id="about" class="about">
-    <div class="about-label">/ About me</div>
-
-    <div class="about-mag-grid">
-
-      <!-- big photo card -->
-      <div class="about-photo-card mag-card">
-        <img src="image.jpeg" alt="Nickson D Kumar">
-        <div class="photo-overlay-text">
-          <span>Thoothukudi, TN</span>
-          <span>CSE '28</span>
-        </div>
-        <div class="photo-gradient"></div>
-      </div>
-
-      <!-- headline card -->
-      <div class="about-headline-card mag-card card-purple">
-        <h2>Building at the<br><em>intersection</em><br>of code &amp; design.</h2>
-        <p>Every pixel intentional. Every line of code purposeful.</p>
-      </div>
-
-      <!-- bio card -->
-      <div class="about-bio-card mag-card">
-        <p>My journey into technology began with curiosity — wondering how apps and systems work behind the screen. What started as experimentation became a passion for building beautiful digital things.</p>
-        <p>I see programming as a creative discipline that blends logic, design, and innovation. Every challenge pushes me to think differently.</p>
-        <a href="Nickson_Kumar_D_General_Resume.pdf" target="_blank" class="about-cv-btn">Download CV ↗</a>
-      </div>
-
-      <!-- stats card -->
-      <div class="about-stats-card mag-card card-lime">
-        <div class="stat-big">10+</div>
-        <div class="stat-big-label">Projects shipped</div>
-        <hr class="stat-divider">
-        <div class="stat-big secondary">2024</div>
-        <div class="stat-big-label">Started coding</div>
-      </div>
-
-      <!-- edu card -->
-      <div class="about-edu-card mag-card">
-        <div class="edu-card-label">Education</div>
-        <div class="edu-row">
-          <span class="edu-yr">2024–28</span>
-          <div>
-            <strong>B.E. CSE</strong>
-            <small>National Engineering College, Kovilpatti</small>
-          </div>
-        </div>
-        <div class="edu-row">
-          <span class="edu-yr">2022–24</span>
-          <div>
-            <strong>Higher Secondary</strong>
-            <small>Govt. HSS, Sernthamangalam</small>
-          </div>
-        </div>
-        <div class="edu-row">
-          <span class="edu-yr">2021–22</span>
-          <div>
-            <strong>Secondary</strong>
-            <small>Success Matric HSS, Thirumalapuram</small>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══ PROJECTS ═══ -->
-  <section id="projects" class="projects">
-    <div class="proj-header-row">
-      <div class="proj-label">/ Selected Work</div>
-      <h2 class="proj-big-title">Things I've <em>built</em></h2>
-    </div>
-
-    <div class="proj-mag-grid">
-
-      <!-- PROJECT 01: Tour Booking Management System (Existing) -->
-      <div class="proj-card pc-big card-gradient-blue">
-        <div class="pc-img">
-          <img src="https://i.pinimg.com/1200x/86/8f/2f/868f2f3b2cde0607395b9479221db6ab.jpg" alt="Tour Booking Management System Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">01</span>
-            <span class="pc-tag">Web Application</span>
-          </div>
-          <h3>Tour Booking<br>Management System</h3>
-          <p class="pc-desc">Responsive booking platform with interactive forms and smooth navigation.</p>
-          <div class="pc-stack">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/Tour-Booking-Management-System" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://nickson-d-kumar.github.io/Tour-Booking-Management-System/" target="_blank" rel="noopener noreferrer">Live ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 02: Street Food Finder (Existing) -->
-      <div class="proj-card pc-tall card-gradient-pink">
-        <div class="pc-img">
-          <img src="https://i.pinimg.com/1200x/f4/94/80/f4948087c178b310f7476f871791ed07.jpg" alt="Street Food Finder Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">02</span>
-            <span class="pc-tag">Web Application</span>
-          </div>
-          <h3>Street Food<br>Finder</h3>
-          <p class="pc-desc">Discover street vendors by location or cuisine name.</p>
-          <div class="pc-stack">
-            <span>HTML</span><span>CSS</span><span>JS</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/Street-Food-Finder" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://nickson-d-kumar.github.io/Street-Food-Finder/" target="_blank" rel="noopener noreferrer">Live ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 03: ChatApp WhatsApp Clone (Existing) -->
-      <div class="proj-card pc-square card-gradient-orange">
-        <div class="pc-img">
-          <img src="ChatApp logo with vibrant icons.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Nickson-D-kumar/Portfolio/main/ChatApp%20logo%20with%20vibrant%20icons.png';" alt="ChatApp WhatsApp Clone Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">03</span>
-            <span class="pc-tag">Frontend Simulation</span>
-          </div>
-          <h3>ChatApp<br>WhatsApp Clone</h3>
-          <p class="pc-desc">Frontend chat simulation with automated responses.</p>
-          <div class="pc-stack">
-            <span>HTML</span><span>CSS</span><span>JS</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/ChatApp-Whatsapp-Clone" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://nickson-d-kumar.github.io/ChatApp-Whatsapp-Clone/" target="_blank" rel="noopener noreferrer">Live ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 04: NEC Alumni Automation DM Alumni CRM -->
-      <div class="proj-card card-gradient-purple">
-        <div class="pc-img">
-          <img src="assets/images/nec-alumni-crm.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80';" alt="NEC Alumni Automation DM Alumni CRM Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">04</span>
-            <span class="pc-tag">Full-Stack | CRM</span>
-          </div>
-          <h3>NEC Alumni Automation<br>Data Management</h3>
-          <p class="pc-desc">Role-based alumni CRM platform engineered for comprehensive institutional lifecycle management.</p>
-          <ul class="pc-highlights">
+  <div class="photo-mount"><figure class="portrait">
+   <div class="portrait-image"><img src="image.jpeg" alt="Nickson D Kumar" fetchpriority="high"></div>
+   <figcaption><span>Thoothukudi, IN</span><time class="local-zone"></time></figcaption>
+  </figure></div>
+ </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="skin" x2=".3" y2="1"><stop stop-color="#efad78"/><stop offset="1" stop-color="#bf704a"/></linearGradient>
+  <linearGradient id="hair" x2=".2" y2="1"><stop stop-color="#43404a"/><stop offset="1" stop-color="#171923"/></linearGradient>
+  <g id="nick-face">
+   <path fill="#a55b3c" d="M41 63h18v21H41z"/>
+   <g fill="#ca7951"><ellipse cx="17" cy="49" rx="8" ry="10"/><ellipse cx="83" cy="49" rx="8" ry="10"/></g>
+   <path fill="url(#skin)" d="M16 36C16 6 84 6 84 36L81 55C78 85 22 85 19 55Z"/>
+   <path fill="#603727" opacity=".46" d="M19 49Q24 68 40 66Q50 62 60 66Q76 67 81 48C84 88 16 88 19 49"/>
+   <path fill="url(#hair)" d="M18 51Q11 42 12 35C2 31 6 18 15 18C11 8 27 3 32 10C35-1 50-1 55 6C67-1 76 7 75 13C88 9 95 24 87 30Q91 39 82 49L78 35Q73 35 70 25Q66 36 54 33Q59 30 57 25Q47 40 34 32L39 26Q34 34 24 33Z"/>
+   <path d="M16 25q2-7 10-6m9-3q3-9 13-6m11 6q6-6 11 1" stroke="#67616b" stroke-width="3" stroke-linecap="round" fill="none"/>
+   <path d="M27 43q6-5 13-2m20 0q7-3 13 2" fill="none" stroke="#392125" stroke-width="3.4" stroke-linecap="round"/>
+   <g class="eyelids">
+    <g fill="#fff6e4"><ellipse cx="35" cy="51" rx="7" ry="6.5"/><ellipse cx="65" cy="51" rx="7" ry="6.5"/></g>
+    <g fill="#281e22"><circle cx="36" cy="51" r="5.3"/><circle cx="66" cy="51" r="5.3"/></g>
+    <g fill="white"><circle cx="38" cy="49" r="1.7"/><circle cx="68" cy="49" r="1.7"/></g>
+   </g>
+   <path fill="none" stroke="#a35339" stroke-width="2" stroke-linecap="round" d="M48 53q-4 6 3 5"/>
+   <path fill="#4d2627" d="M39 62Q50 65 61 61Q52 78 39 62"/>
+   <path fill="#fff6da" d="M41 62.5q9 2 18-1Q52 69 41 62.5"/>
+  </g>
+  <g id="nick-shirt">
+   <path d="M17 122V93Q17 78 41 76Q50 87 59 76Q83 78 83 94V122Z" fill="#26333d"/>
+   <path fill="#485560" d="M40 74l10 10-9 10-9-15zm20 0L50 84l9 10 9-15Z"/>
+   <path d="M50 89v32" stroke="#53616a"/><path d="M59 96h15v9q-7 6-15 0Z" fill="#53616a"/>
+  </g>
+ </defs>
+</svg>
+<section class="bench" aria-label="Mini Nick builds this portfolio">
+ <div class="scene">
+  <svg viewBox="0 0 450 225" aria-hidden="true">
+   <ellipse fill="#58755a18" cx="213" cy="201" rx="199" ry="11"/>
+   <path d="M68 192L39 107l69-44" stroke="#405a50" stroke-width="8" stroke-linejoin="round" fill="none"/>
+   <circle cx="39" cy="107" r="8" fill="#d59659"/>
+   <path d="M89 93Q78 57 117 53L135 71Z" fill="#386651"/>
+   <path d="M90 93l57 96h119L135 71Z" fill="#f5ca6b" opacity=".2"/>
+   <circle cx="114" cy="82" r="9" fill="#ffd577"/>
+   <path d="M43 192h51" stroke="#365147" stroke-width="9" stroke-linecap="round"/>
+   <rect x="144" y="78" width="128" height="117" rx="36" fill="#9aaa8f"/>
+   <g transform="translate(130 14) scale(1.46)">
+    <use href="#nick-shirt"/><g class="nod"><use href="#nick-face"/></g>
+    <path fill="none" stroke="#313d46" stroke-width="20" stroke-linecap="round" d="M21 94l-6 18 23 2M77 94l8 14"/>
+    <g fill="#df9063"><ellipse class="typing" cx="43" cy="113" rx="11" ry="6"/><ellipse class="typing other" cx="65" cy="112" rx="11" ry="6"/></g>
+   </g>
+   <path d="M178 187h145" stroke="#526058" stroke-width="7" stroke-linecap="round"/>
+   <path fill="#25493d" d="M224 183l14-66q1-6 8-6h91q8 0 6 7l-14 69H224Z"/>
+   <path fill="#5b8271" d="M230 181l14-65h94l-14 65Z"/>
+   <path d="M280 143l-8 6 6 6m17-12 6 6-8 6m-3-17-7 22" stroke="#fff3cd" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M113 162q-26-6-13 15l15 3" stroke="#c67445" stroke-width="5" fill="none"/>
+   <path fill="#d88b54" d="M108 156h32l-2 28q-12 8-26 0Z"/>
+   <path class="steam" d="M120 149q-8-6 0-14t-2-14m12 26q-6-5 1-14" stroke="#877460" stroke-width="2" fill="none"/>
+   <g fill="#658760"><path d="M381 150Q328 109 353 100q21-2 28 50"/><path d="M381 151q-15-78 6-72 19 2-6 72"/><path d="M382 154q8-55 30-43 16 11-30 43"/></g>
+   <path fill="#bd704b" d="M354 144h53l-7 43h-38Z"/><path fill="#e29966" d="M351 143h59v9h-59Z"/>
+   <rect x="15" y="188" width="418" height="10" rx="5" fill="#b08b65"/>
+   <path stroke="#795d47" stroke-width="3" d="M22 198h405"/>
+  </svg>
+ </div>
+ <div class="pipeline" aria-hidden="true"><span>&lt;/&gt;</span></div>
+ <div class="machine">
+  <div class="tiny-bar"><i></i><i></i><i></i><span>index.html</span><b>✓</b></div>
+  <div class="tiny-body">
+   <div class="code" aria-hidden="true"></div>
+   <div class="result">
+    <div class="tiny-nav">NDK <span>•••</span></div>
+    <div class="tiny-title">Nickson<br><em>D Kumar.</em></div>
+    <img src="image.jpeg" alt="">
+    <div class="tiny-cards"></div>
+   </div>
+  </div>
+ </div>
+ <button class="play-build" aria-label="Replay website animation" title="Replay">↻</button>
+</section>
+<button id="sky" aria-label="Dusk colors" aria-pressed="false"><span aria-hidden="true">☼</span> <span>Day</span></button>
+<section id="projects" class="section work-showcase">
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="project-notch" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.62Q1 .71 .94 .71H.90A.10 .148 0 0 0 .80 .858V.90Q.80 1 .73 1H0Z"/></clipPath></defs></svg>
+ <div class="work-heading"><h2>Selected work<span class="accent-dot">.</span></h2>
+ <div class="filters work-filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Frontend</button><button aria-pressed="false">Full stack</button><button aria-pressed="false">Data</button><button aria-pressed="false">Design</button></div></div>
+ <div class="work-cards"><article class="work-card" data-group="2" style="--plate:#adcde8">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/nec-alumni-crm.png" alt="NEC Alumni Automation Data Management preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View NEC Alumni Automation Data Management" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>NEC Alumni Automation Data Management</h3>
+     <p class="work-desc">Role-based alumni CRM platform engineered for comprehensive institutional lifecycle management.</p>
+     <div class="tags"><span>React</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Mongoose</span><span>JWT</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/NEC_Alumni_Automation_DM" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://github.com/Nickson-D-kumar/NEC_Alumni_Automation_DM#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a></div>
+   </div>
+   <template><p class="kicker">Full-Stack | CRM</p><ul class="pc-highlights">
             <li>Role-based alumni CRM with dashboards for administrators, officers, staff, and student coordinators.</li>
             <li>Multi-stage verification workflows, coordinator assignments, contact tracking, and paginated records.</li>
             <li>Integrated Excel master-sheet imports and department-level verification analytics.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>React</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Mongoose</span><span>JWT</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/NEC_Alumni_Automation_DM" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://github.com/Nickson-D-kumar/NEC_Alumni_Automation_DM#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 05: NEC Library - Smart Library Automation -->
-      <div class="proj-card card-gradient-teal">
-        <div class="pc-img">
-          <img src="assets/images/nec-library.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=80';" alt="NEC Library Smart Library Automation Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">05</span>
-            <span class="pc-tag">Full-Stack Web App</span>
-          </div>
-          <h3>NEC Library<br>Smart Library Automation</h3>
-          <p class="pc-desc">Comprehensive smart library system providing seamless cataloguing and automated book transactions.</p>
-          <ul class="pc-highlights">
-            <li>Role-based access for students, staff, librarians, and administrators with authenticated APIs.</li>
-            <li>Searchable book catalogues, checkout/return workflows, reservations, renewals, and fine management.</li>
-            <li>Digital library cards, book suggestions, and analytics with database migrations.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>React</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MySQL</span><span>REST APIs</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/NEC_Library" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://github.com/Nickson-D-kumar/NEC_Library#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 06: BhuSetu - Urban Land Record Integration -->
-      <div class="proj-card card-gradient-emerald">
-        <div class="pc-img">
-          <img src="assets/images/bhusetu.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80';" alt="BhuSetu Urban Land Record Integration SIH Prototype Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">06</span>
-            <span class="pc-tag">Geospatial | SIH Prototype</span>
-          </div>
-          <h3>BhuSetu<br>Urban Land Record Integration</h3>
-          <p class="pc-desc">Smart India Hackathon prototype integrating parcel geometry and departmental records into interactive maps.</p>
-          <ul class="pc-highlights">
-            <li>SIH prototype integrating parcel geometry, building footprints, roads, and departmental records in an interactive map.</li>
-            <li>Indexed record matching using spatial R-tree queries and address token scoring.</li>
-            <li>Geometry validation, persistent human-review audit history, and source provenance exports.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>Python</span><span>Streamlit</span><span>GeoPandas</span><span>Shapely</span><span>Rasterio</span><span>Folium</span><span>SQLite</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/dhariqanvar-7/SIH-prototype" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://github.com/dhariqanvar-7/SIH-prototype#readme" target="_blank" rel="noopener noreferrer">SIH Prototype ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 07: SkyGuard AI - Weather Station Anomaly Detection -->
-      <div class="proj-card card-gradient-cyan">
-        <div class="pc-img">
-          <img src="assets/images/skyguard-ai.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590055531615-f16d36ffe8ec?auto=format&fit=crop&w=1000&q=80';" alt="SkyGuard AI Weather Station Anomaly Detection Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">07</span>
-            <span class="pc-tag">AI / ML & IoT Telemetry</span>
-          </div>
-          <h3>SkyGuard AI<br>Weather Station Anomaly Detection</h3>
-          <p class="pc-desc">Intelligent meteorological telemetry platform combining real-time streaming with hybrid machine learning.</p>
-          <ul class="pc-highlights">
+          </ul></template>
+ </article>
+<article class="work-card" data-group="3" style="--plate:#c6dcb9">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/skyguard-ai.png" alt="SkyGuard AI Weather Station Anomaly Detection preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View SkyGuard AI Weather Station Anomaly Detection" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>SkyGuard AI Weather Station Anomaly Detection</h3>
+     <p class="work-desc">Intelligent meteorological telemetry platform combining real-time streaming with hybrid machine learning.</p>
+     <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span><span>Python Flask</span><span>scikit-learn</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/SkyGuard-AI" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://github.com/Nickson-D-kumar/SkyGuard-AI#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a></div>
+   </div>
+   <template><p class="kicker">AI / ML & IoT Telemetry</p><ul class="pc-highlights">
             <li>Real-time monitoring of temperature, pressure, and humidity telemetry with live charts and Socket.IO alerts.</li>
             <li>Hybrid anomaly detection using Isolation Forest, physics-based rules, and rolling z-scores.</li>
             <li>Sensor-health scoring, fault scenario simulations, and distinguishing storm trends from sensor faults.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span><span>Python Flask</span><span>scikit-learn</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/SkyGuard-AI" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://github.com/Nickson-D-kumar/SkyGuard-AI#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 08: Roam - Vehicle Rental Management System -->
-      <div class="proj-card card-gradient-amber">
-        <div class="pc-img">
-          <img src="assets/images/roam-rental.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80';" alt="Roam Vehicle Rental Management System Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">08</span>
-            <span class="pc-tag">Full-Stack Web App</span>
-          </div>
-          <h3>Roam<br>Vehicle Rental Management System</h3>
-          <p class="pc-desc">End-to-end vehicle booking and fleet operations platform with distinct customer and owner workflows.</p>
-          <ul class="pc-highlights">
+          </ul></template>
+ </article>
+<article class="work-card" data-group="3" style="--plate:#e4ce90">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/bhusetu.png" alt="BhuSetu Urban Land Record Integration preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View BhuSetu Urban Land Record Integration" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>BhuSetu Urban Land Record Integration</h3>
+     <p class="work-desc">Smart India Hackathon prototype integrating parcel geometry and departmental records into interactive maps.</p>
+     <div class="tags"><span>Python</span><span>Streamlit</span><span>GeoPandas</span><span>Shapely</span><span>Rasterio</span><span>Folium</span><span>SQLite</span></div>
+     <div class="links"><a href="https://github.com/dhariqanvar-7/SIH-prototype" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://github.com/dhariqanvar-7/SIH-prototype#readme" target="_blank" rel="noopener noreferrer">SIH Prototype ↗</a></div>
+   </div>
+   <template><p class="kicker">Geospatial | SIH Prototype</p><ul class="pc-highlights">
+            <li>SIH prototype integrating parcel geometry, building footprints, roads, and departmental records in an interactive map.</li>
+            <li>Indexed record matching using spatial R-tree queries and address token scoring.</li>
+            <li>Geometry validation, persistent human-review audit history, and source provenance exports.</li>
+          </ul></template>
+ </article>
+<article class="work-card" data-group="2" style="--plate:#b0d6cd">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/nec-library.png" alt="NEC Library Smart Library Automation preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View NEC Library Smart Library Automation" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>NEC Library Smart Library Automation</h3>
+     <p class="work-desc">Comprehensive smart library system providing seamless cataloguing and automated book transactions.</p>
+     <div class="tags"><span>React</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MySQL</span><span>REST APIs</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/NEC_Library" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://github.com/Nickson-D-kumar/NEC_Library#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a></div>
+   </div>
+   <template><p class="kicker">Full-Stack Web App</p><ul class="pc-highlights">
+            <li>Role-based access for students, staff, librarians, and administrators with authenticated APIs.</li>
+            <li>Searchable book catalogues, checkout/return workflows, reservations, renewals, and fine management.</li>
+            <li>Digital library cards, book suggestions, and analytics with database migrations.</li>
+          </ul></template>
+ </article>
+<article class="work-card" data-group="2" style="--plate:#eeb895">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/roam-rental.png" alt="Roam Vehicle Rental Management System preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View Roam Vehicle Rental Management System" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>Roam Vehicle Rental Management System</h3>
+     <p class="work-desc">End-to-end vehicle booking and fleet operations platform with distinct customer and owner workflows.</p>
+     <div class="tags"><span>React</span><span>Vite</span><span>Python Flask</span><span>MongoDB</span><span>Node.js</span><span>Express</span><span>JWT</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/vehicle_rental_system" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://github.com/Nickson-D-kumar/vehicle_rental_system#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a></div>
+   </div>
+   <template><p class="kicker">Full-Stack Web App</p><ul class="pc-highlights">
             <li>Dual workflows for customers and vehicle owners with JWT authentication and role-based authorization.</li>
             <li>Vehicle discovery, date filtering, rental price calculations, and atomic booking state management.</li>
             <li>Owner fleet CRUD, availability controls, and approval/rejection lifecycle management.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>React</span><span>Vite</span><span>Python Flask</span><span>MongoDB</span><span>Node.js</span><span>Express</span><span>JWT</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/vehicle_rental_system" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://github.com/Nickson-D-kumar/vehicle_rental_system#readme" target="_blank" rel="noopener noreferrer">Overview ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 09: Cinema Ticket Booking - UI/UX Prototype -->
-      <div class="proj-card card-gradient-crimson">
-        <div class="pc-img">
-          <img src="assets/images/cinema-booking.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80';" alt="Cinema Ticket Booking UI/UX Prototype Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">09</span>
-            <span class="pc-tag">UI/UX Design & Prototyping</span>
-          </div>
-          <h3>Cinema Ticket Booking<br>UI/UX Prototype</h3>
-          <p class="pc-desc">High-fidelity interactive mobile prototype and modular design system for multiplex movie ticketing.</p>
-          <ul class="pc-highlights">
+          </ul></template>
+ </article>
+<article class="work-card" data-group="4" style="--plate:#d2b9ed">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/cinema-booking.png" alt="Cinema Ticket Booking UI/UX Prototype preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View Cinema Ticket Booking UI/UX Prototype" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>Cinema Ticket Booking UI/UX Prototype</h3>
+     <p class="work-desc">High-fidelity interactive mobile prototype and modular design system for multiplex movie ticketing.</p>
+     <div class="tags"><span>Figma</span><span>Design Systems</span><span>Auto Layout</span><span>Components</span><span>Variants</span><span>Smart Animate</span></div>
+     <div class="links"><a href="#contact">Request demo ↗</a>
+            <a href="#contact">Request UI kit case study</a></div>
+   </div>
+   <template><p class="kicker">UI/UX Design & Prototyping</p><ul class="pc-highlights">
             <li>End-to-end prototype covering movie discovery, interactive seat selection, payment flows, and digital tickets.</li>
             <li>Scalable UI Kit & Design System featuring typography scales, color tokens, cards, chips, and state variants.</li>
             <li>Smooth micro-interactions, fixed navigation, and accessible high-contrast layouts.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>Figma</span><span>Design Systems</span><span>Auto Layout</span><span>Components</span><span>Variants</span><span>Smart Animate</span>
-          </div>
-          <div class="pc-links">
-            <a href="#contact"><i class="fa-brands fa-figma"></i> Prototype Demo ↗</a>
-            <a href="#contact"><i class="fa-solid fa-swatchbook"></i> UI Kit Case Study</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 10: Courier Management System - Web Application -->
-      <div class="proj-card pc-wide card-gradient-navy">
-        <div class="pc-img">
-          <img src="assets/images/courier-system.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80';" alt="Courier Management System Web Application Preview" loading="lazy">
-        </div>
-        <div class="pc-content">
-          <div class="pc-top-meta">
-            <span class="pc-num">10</span>
-            <span class="pc-tag">Enterprise Web Application</span>
-          </div>
-          <h3>Courier Management System<br>Web Application</h3>
-          <p class="pc-desc">Enterprise-grade multi-role logistics and parcel tracking platform built on Spring Boot 3 architecture.</p>
-          <ul class="pc-highlights">
+          </ul></template>
+ </article>
+<article class="work-card" data-group="1" style="--plate:#c6dcb9">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/tour.svg" alt="Tour Booking Management System preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View Tour Booking Management System" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>Tour Booking Management System</h3>
+     <p class="work-desc">Responsive booking platform with interactive forms and smooth navigation.</p>
+     <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/Tour-Booking-Management-System" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://nickson-d-kumar.github.io/Tour-Booking-Management-System/" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
+   </div>
+   <template><p class="kicker">Web Application</p></template>
+ </article>
+<article class="work-card" data-group="1" style="--plate:#eeb895">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/food.svg" alt="Street Food Finder preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View Street Food Finder" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>Street Food Finder</h3>
+     <p class="work-desc">Discover street vendors by location or cuisine name.</p>
+     <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/Street-Food-Finder" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://nickson-d-kumar.github.io/Street-Food-Finder/" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
+   </div>
+   <template><p class="kicker">Web Application</p></template>
+ </article>
+<article class="work-card" data-group="1" style="--plate:#d2b9ed">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="ChatApp logo with vibrant icons.png" alt="ChatApp WhatsApp Clone preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View ChatApp WhatsApp Clone" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>ChatApp WhatsApp Clone</h3>
+     <p class="work-desc">Frontend chat simulation with automated responses.</p>
+     <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/ChatApp-Whatsapp-Clone" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://nickson-d-kumar.github.io/ChatApp-Whatsapp-Clone/" target="_blank" rel="noopener noreferrer">Live ↗</a></div>
+   </div>
+   <template><p class="kicker">Frontend Simulation</p></template>
+ </article>
+<article class="work-card" data-group="2" style="--plate:#adcde8">
+   <div class="work-cover">
+     <div class="work-art"><img class="screen-capture" src="assets/images/courier-system.png" alt="Courier Management System Web Application preview" loading="lazy"></div>
+     <button class="work-arrow" aria-label="View Courier Management System Web Application" aria-haspopup="dialog">↗</button>
+   </div>
+   <div class="work-card-body">
+     <h3>Courier Management System Web Application</h3>
+     <p class="work-desc">Enterprise-grade multi-role logistics and parcel tracking platform built on Spring Boot 3 architecture.</p>
+     <div class="tags"><span>Java 17</span><span>Spring Boot 3</span><span>Spring Data JPA</span><span>SQLite</span><span>Thymeleaf</span><span>HTML5</span><span>CSS3</span><span>JS</span></div>
+     <div class="links"><a href="https://github.com/Nickson-D-kumar/ShipBridge-X" target="_blank" rel="noopener noreferrer"> GitHub</a>
+            <a href="https://github.com/Nickson-D-kumar/ShipBridge-X#readme" target="_blank" rel="noopener noreferrer">Enterprise Specs ↗</a></div>
+   </div>
+   <template><p class="kicker">Enterprise Web Application</p><ul class="pc-highlights">
             <li>Multi-role platform for Admin, Employee, and Customer covering end-to-end courier booking and tracking.</li>
             <li>RESTful APIs for shipments, payments, and pincode-based nearest employee dispatch assignment.</li>
             <li>Multi-method payment validation with rollback and automated Excel report generation using Apache POI.</li>
-          </ul>
-          <div class="pc-stack">
-            <span>Java 17</span><span>Spring Boot 3</span><span>Spring Data JPA</span><span>SQLite</span><span>Thymeleaf</span><span>HTML5</span><span>CSS3</span><span>JS</span>
-          </div>
-          <div class="pc-links">
-            <a href="https://github.com/Nickson-D-kumar/ShipBridge-X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://github.com/Nickson-D-kumar/ShipBridge-X#readme" target="_blank" rel="noopener noreferrer">Enterprise Specs ↗</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══ SKILLS ═══ -->
-  <section id="skills" class="skills">
-    <div class="skills-mag-grid">
-      <div class="skills-header-card mag-card card-dark">
-        <div class="skills-label">/ Skills</div>
-        <h2>What I<br><em>work with</em></h2>
-        <p>Always learning, always building.</p>
-      </div>
-      <div class="skills-dev-card mag-card">
-        <p class="skill-group-title">Development</p>
-        <div class="skill-pills">
-          <span class="skp">HTML <em>85%</em></span>
-          <span class="skp">CSS <em>80%</em></span>
-          <span class="skp">JavaScript <em>49%</em></span>
-          <span class="skp">Bootstrap <em>79%</em></span>
-          <span class="skp">C <em>80%</em></span>
-          <span class="skp">C++ <em>75%</em></span>
-          <span class="skp">Java <em>60%</em></span>
-          <span class="skp">MERN <em>70%</em></span>
-          <span class="skp">Flask <em>79%</em></span>
-          <span class="skp">Django <em>60%</em></span>
-        </div>
-      </div>
-      <div class="skills-design-card mag-card card-gradient-teal">
-        <p class="skill-group-title light">Design</p>
-        <div class="skill-pills">
-          <span class="skp light">Figma <em>85%</em></span>
-          <span class="skp light">Adobe XD <em>75%</em></span>
-          <span class="skp light">Canva <em>80%</em></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CONTACT ═══ -->
-  <section id="contact" class="contact">
-    <div class="contact-blob cb1"></div>
-    <div class="contact-blob cb2"></div>
-
-    <div class="contact-mag-grid">
-      <div class="contact-left">
-        <div class="contact-label">/ Let's Talk</div>
-        <h2 class="contact-big">Got an idea? <em>Let's build it.</em></h2>
-        <a href="mailto:smsnickson10@gmail.com" class="contact-email">
-          smsnickson10@gmail.com <span>↗</span>
-        </a>
-        <div class="contact-meta">
-          <p><i class="fa-solid fa-phone"></i> +91 9345288967</p>
-          <p><i class="fa-solid fa-location-dot"></i> Thoothukudi, Tamil Nadu</p>
-        </div>
-        <div class="contact-socials">
-          <a href="https://www.linkedin.com/in/nickson-d-kumar/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="https://github.com/Nickson-D-kumar" target="_blank"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.instagram.com/master_nickson.007/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://x.com/Nickson_D_kumar" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://www.threads.com/@master_nickson.007" target="_blank"><i class="fa-brands fa-threads"></i></a>
-          <a href="https://www.facebook.com/share/18PHqXwtBK/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-      </div>
-
-      <div class="contact-form-card mag-card">
-        <form name="contact" method="POST" data-netlify="true" action="/">
+          </ul></template>
+ </article></div>
+</section>
+<section class="section about-grid" id="about">
+ <div><p class="kicker">About me</p><h2>Building at the <em>intersection</em> of code &amp; design.</h2>
+ 
+        <p>My journey into technology began with curiosity — wondering how apps and systems work behind the screen. What started as experimentation became a passion for building beautiful digital things.</p>
+        <p>I see programming as a creative discipline that blends logic, design, and innovation. Every challenge pushes me to think differently.</p>
+        <a href="Nickson_Kumar_D_General_Resume.pdf" target="_blank">View résumé ↗</a></div>
+ <div class="history"><article><p class="history-kind">Project experience <span>Since 2024</span></p><h3>10+ projects shipped</h3><p>My work spans frontend and backend development, from interactive booking prototypes to library automation and alumni outreach tools.</p></article><article><p class="history-kind">Education <span>2024–28</span></p><h3>National Engineering College, Kovilpatti</h3><p class="institution">B.E. CSE</p></article>
+<article><p class="history-kind">Education <span>2022–24</span></p><h3>Govt. HSS, Sernthamangalam</h3><p class="institution">Higher Secondary</p></article>
+<article><p class="history-kind">Education <span>2021–22</span></p><h3>Success Matric HSS, Thirumalapuram</h3><p class="institution">Secondary</p></article></div>
+</section>
+<section class="section" id="skills"><p class="kicker">Skills</p><h2>What I work with.</h2>
+ <div class="tools"><span><img width="26" height="26" alt="" src="assets/javascript.svg">JavaScript</span><span><img width="26" height="26" alt="" src="assets/java.svg">Java</span><span><img width="26" height="26" alt="" src="assets/react.svg">React</span><span><img width="26" height="26" alt="" src="assets/nodedotjs.svg">Node.js</span><span><img width="26" height="26" alt="" src="assets/express.svg">Express</span><span><img width="26" height="26" alt="" src="assets/mongodb.svg">MongoDB</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>C</span><span>C++</span><span>MERN</span><span>Flask</span><span>Django</span><span>MySQL</span><span>UI Design</span><span>Figma</span><span>Adobe XD</span><span>Canva</span></div>
+</section>
+<section class="section about-grid" id="awards"><div><p class="kicker">Recognition</p><h2>Achievements.</h2><p><a href="Nickson_Kumar_D_General_Resume.pdf#page=2" target="_blank">View in résumé ↗</a></p></div>
+ <div class="history">
+ <article><p class="history-kind">Top 20 teams <span>July 2025</span></p><h3>Tutedude Web Development Hackathon</h3><p>Built and delivered a web solution during a 48-hour online hackathon.</p></article>
+ <article><p class="history-kind">Round 1 qualifier</p><h3>TCS CodeVita</h3></article>
+ <article><p class="history-kind">Problem solving</p><h3>1,400+ on Skillrack · 30+ on LeetCode</h3></article>
+ </div>
+</section>
+<section class="section about-grid" id="contact">
+ <div><p class="kicker">Available for work</p><h2>Got an idea?<br><em>Let’s build it.</em></h2>
+ <p><a href="mailto:smsnickson10@gmail.com">smsnickson10@gmail.com ↗</a></p>
+ <p><a href="tel:+919345288967">+91 9345288967</a><br>Thoothukudi, Tamil Nadu</p>
+ <div class="links"><a href="https://www.linkedin.com/in/nickson-d-kumar/" target="_blank" rel="noopener">LinkedIn ↗</a> <a href="https://github.com/Nickson-D-kumar" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://www.instagram.com/master_nickson.007/" target="_blank" rel="noopener">Instagram ↗</a> <a href="https://x.com/Nickson_D_kumar" target="_blank" rel="noopener">X ↗</a> <a href="https://www.threads.com/@master_nickson.007" target="_blank" rel="noopener">Threads ↗</a> <a href="https://www.facebook.com/share/18PHqXwtBK/" target="_blank" rel="noopener">Facebook ↗</a></div></div>
+ <form name="contact" method="POST" data-netlify="true" action="/">
           <input type="hidden" name="form-name" value="contact">
           <p style="display:none"><label>Don't fill: <input name="bot-field"></label></p>
           <div class="cf-row">
             <div class="cf-field">
-              <label>Name</label>
-              <input name="name" type="text" placeholder="Your name" required>
+              <label for="Name">Name</label><input id="Name" name="name" type="text" placeholder="Your name" required>
             </div>
             <div class="cf-field">
-              <label>Email</label>
-              <input name="email" type="email" placeholder="your@email.com" required>
+              <label for="Email">Email</label><input id="Email" name="email" type="email" placeholder="your@email.com" required>
             </div>
           </div>
           <div class="cf-field">
-            <label>Message</label>
-            <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+            <label for="Message">Message</label><textarea id="Message" name="message" placeholder="Tell me about your project..." required></textarea>
           </div>
           <button type="submit" class="cf-submit">
-            Send it <i class="fa-solid fa-paper-plane"></i>
+            Send it ↗
           </button>
         </form>
-      </div>
-    </div>
-  </section>
+</section>
+<footer>© 2026 Nickson D Kumar. All rights reserved.<div class="links"><a href="https://www.linkedin.com/in/nickson-d-kumar/" target="_blank" rel="noopener">LinkedIn ↗</a> <a href="https://github.com/Nickson-D-kumar" target="_blank" rel="noopener">GitHub ↗</a> <a href="#home">↑ Top</a></div></footer>
+</main>
+<dialog aria-labelledby="project-title"><button class="close" aria-label="Close details">×</button><div class="detail"></div></dialog>
+<aside id="mini" aria-label="Mini Nick assistant">
+ <section id="guide" hidden aria-label="Chat with Mini Nick">
+  <button class="dismiss" aria-label="Close chat">×</button>
+  <strong>Mini Nick</strong><small id="mode">Résumé &amp; portfolio</small>
+  <div class="thread" role="log" aria-live="polite"><p>Ask me about Nickson’s work, skills or education. I’ll stay in chat unless you say “go to projects” or “skills ku po”.</p></div>
+  <div class="suggest"><button>About Nickson</button><button>Projects</button><button>Skills</button><button>Contact</button><button>Profiles</button></div>
+  <form id="ask"><input aria-label="Ask Mini Nick" placeholder="Ask about Nickson…" maxlength="500" required autocomplete="off"><button aria-label="Send">↑</button></form>
+  <small id="privacy"></small>
+ </section>
+ <span class="greeting">Ask Mini Nick</span>
+ <button class="nick" aria-controls="guide" aria-expanded="false" aria-label="Chat with Mini Nick">
+  <svg viewBox="0 0 122 218" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+   <ellipse cx="58" cy="210" rx="47" ry="6" fill="#24342d30"/>
+   <path d="M33 136H82L86 195H66L57 154L47 195H27Z" fill="#314459"/>
+   <path d="M36 140L31 192H44L53 144ZM64 143L71 192H82L76 140Z" fill="#45617d"/>
+   <path stroke="#8195a6" stroke-width="6" d="M28 192H46M68 192H86"/>
+   <use href="#trainer" transform="translate(37 196) scale(1.42 1.28)"/>
+   <use href="#trainer" transform="translate(77 196) scale(-1.42 1.28)"/>
+   <g class="standing">
+    <path d="M31 96Q5 118 35 137M83 96L95 119" fill="none" stroke="#26333d" stroke-width="18"/>
+    <path d="M22 129L34 136" stroke="#d88759" stroke-width="12"/>
+    <path d="M16 133L25 123" stroke="#566872" stroke-width="6"/>
+    <use href="#nick-shirt" transform="translate(7 -1) scale(1 1.17)"/>
+    <g class="hello-hand">
+     <path d="M95 119L108 96" stroke="#cc764b" stroke-width="13"/>
+     <path d="M87 115L102 123" stroke="#566872" stroke-width="7"/>
+     <g transform="translate(108 91) rotate(12)" fill="#e99a65" stroke="#e99a65">
+      <ellipse rx="9" ry="11"/>
+      <path d="M-6-3L-8-14M-1-4L-2-18M4-4L5-16M8-2L11-11M-5 5L-15-3" stroke-width="4.4"/>
+      <path d="M-6 0Q-1 1 0 6" fill="none" stroke="#c47449" stroke-width="1.7"/>
+     </g>
+    </g>
+    <g class="idle-head"><use href="#nick-face" transform="translate(7 3) scale(1 1.07)"/></g>
+    <g class="work-laptop">
+     <path d="M23 123Q25 142 50 140" stroke="#344650" stroke-width="16" fill="none"/>
+     <path d="M42 139H62" stroke="#df9264" stroke-width="12"/>
+     <path fill="#93ae9e" d="M15 128L47 119H89L77 132H18Z"/>
+     <path stroke="#243e39" stroke-width="5" d="M17 131H78L89 122"/>
+     <g class="typing-arm">
+      <path d="M96 118L73 121" stroke="#ca764b" stroke-width="13"/>
+      <path d="M88 111L89 124" stroke="#576977" stroke-width="6"/>
+      <path d="M76 121Q66 116 59 124" stroke="#efaa76" stroke-width="10" fill="none"/>
+     </g>
+     <path d="M18 131L5 96Q4 92 9 92H52Q56 92 57 96L67 131Z" fill="#275348" stroke="#1b3934" stroke-width="2"/>
+     <path d="M20 128L8 95H54L64 128Z" fill="#497a69"/>
+     <path d="M28 107L23 112L30 117M43 107L50 112L45 117M38 104L34 120" stroke="#fff4cc" stroke-width="3" fill="none"/>
+     <circle class="build-light" cx="72" cy="131" r="2" fill="#f4c263"/>
+    </g>
+   </g>
+  </svg>
+ </button>
+</aside>
+<svg class="vine" aria-hidden="true">
+ <defs>
+  <g id="trainer">
+   <path fill="#f7e5bb" d="M-5-4H5V6H-5Z"/>
+   <path fill="#244f44" d="M-6 1Q-3 4 5 0L8 8Q-1 13-16 10Q-19 4-10 4Z"/>
+   <path stroke="#fffcf1" stroke-width="3" stroke-linecap="round" d="M-16 10Q-5 12 7 9M-8 4l2 2"/>
+  </g>
+ </defs>
+ <g id="pendulum">
+  <path d="M0 -4000V7" stroke="#795332" stroke-width="5"/>
+  <path d="M0 -4000V7" stroke="#f4cf91" stroke-dasharray="4 3" stroke-width="2.5"/>
+  <g id="rider" stroke-linecap="round" stroke-linejoin="round">
+   <g id="far-leg">
+    <path d="M0 0V25" stroke="#283849" stroke-width="15"/>
+    <g id="far-knee">
+     <path d="M0 0L0 23" stroke="#314459" stroke-width="13"/>
+     <use href="#trainer" y="26"/>
+    </g>
+   </g>
+   <g id="near-leg">
+    <path d="M0 0V25" stroke="#405873" stroke-width="16"/>
+    <g id="near-knee">
+     <path d="M0 0V23" stroke="#4f6b85" stroke-width="13"/>
+     <path d="M-5 20h10" stroke="#7993a5" stroke-width="4"/>
+     <use href="#trainer" y="26"/>
+    </g>
+   </g>
+   <g id="free-arm">
+    <path d="M0 0V19" stroke="#24313b" stroke-width="13"/>
+    <g id="elbow">
+     <path d="M0 0V15" stroke="#c9774d" stroke-width="9"/>
+     <path d="M-5 0H5" stroke="#53656c" stroke-width="5"/>
+     <ellipse cy="18" rx="5.5" ry="7" fill="#e69a65"/>
+     <path d="M-3 14l-4 4" stroke="#e69a65" stroke-width="4"/>
+    </g>
+   </g>
+   <path d="M-12 55Q2 41 2 28" stroke="#26333d" stroke-width="13" fill="none"/>
+   <path d="M2 28L0 2" stroke="#da8d5d" stroke-width="10"/>
+   <path d="M-3 29L7 28" stroke="#526169" stroke-width="5"/>
+   <path fill="#293e54" d="M-46 79h39v10q-17 9-38 0Z"/>
+   <use href="#nick-shirt" transform="translate(-56 8) scale(.59 .62)"/>
+   <g id="swing-head"><use href="#nick-face" transform="translate(-57 10) scale(.59)"/></g>
+   <path id="tail" fill="none" stroke="#92683d" stroke-width="4"/>
+   <rect x="-7" y="-6" width="14" height="14" rx="5" fill="#ea9d69" stroke="#9d5639"/>
+   <path d="M-5-2H1M-5 2H1" stroke="#b66440" stroke-width="1.2"/>
+   <path d="M5-3Q-2-4 0 0" fill="none" stroke="#ffbd87" stroke-width="4"/>
+  </g>
+ </g>
+</svg>
 
-  <footer class="footer">
-    <span>© 2026 Nickson D Kumar. All rights reserved.</span>
-    <span class="footer-made">Made with ♥ &amp; lots of caffeine</span>
-    <a href="#home" class="footer-up">↑ Top</a>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+</body></html>

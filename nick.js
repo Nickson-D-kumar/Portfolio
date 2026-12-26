@@ -1,0 +1,384 @@
+(() => {
+  const $ = selector => document.querySelector(selector)
+  const sky = $('#sky')
+  sky.onclick = () => {
+    const dusk = document.body.classList.toggle('dusk')
+    sky.setAttribute('aria-pressed', dusk)
+    sky.firstElementChild.textContent = dusk ? '☾' : '☼'
+    sky.lastElementChild.textContent = dusk ? 'Dusk' : 'Day'
+  }
+
+  // Build the preview from the same thumbnails as the gallery.
+  const bench = $('.bench')
+  const lines = ['<main>', '  <nav>NDK', '  </nav>', '  <h1>Nick', '  </h1>', '  <img />', '  <Work />', '</main>']
+  const rows = lines.map(line => {
+    const span = document.createElement('span')
+    span.textContent = line
+    $('.code').append(span)
+    return span
+  })
+  const projects = [...cards]
+  for (const card of projects.slice(0,3)) {
+    const thumb = card.querySelector('img').cloneNode()
+    thumb.removeAttribute('class')
+    thumb.alt = ''
+    $('.tiny-cards').append(thumb)
+  }
+  let animations = []
+  let timer
+  function build() {
+    clearTimeout(timer)
+    animations.forEach(a => a.cancel())
+    animations = []
+    bench.classList.remove('building')
+    if (!motion.matches) return
+    bench.classList.add('building')
+    rows.forEach((row,i) => animations.push(row.animate(
+      [{width:'0%'},{width:'100%'}],
+      {duration:610,delay:i*660,easing:'steps(12)',fill:'backwards'})))
+    const parts = ['.tiny-nav','.tiny-title','.result>img', ...document.querySelectorAll('.tiny-cards img'), '.tiny-bar b']
+    parts.forEach((part,i) => animations.push((typeof part === 'string' ? $(part) : part).animate(
+      [{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],
+      {duration:430,delay:[930,2180,3470,4220,4440,4660,5180][i],fill:'backwards',easing:'ease-out'})))
+    timer = setTimeout(() => bench.classList.remove('building'), 5650)
+  }
+  const watch = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { build(); watch.disconnect() }
+  }, {threshold:.28})
+  watch.observe(bench)
+  $('.play-build').onclick = build
+  function applyMotion() {
+    $('.play-build').hidden = !motion.matches
+    if (!motion.matches) build()
+  }
+  motion.addEventListener('change', applyMotion)
+  applyMotion()
+
+  const mini = $('#mini'), nick = $('.nick'), panel = $('#guide')
+  const greeting = $('.greeting'), input = $('#ask input'), log = $('.thread')
+  function chat(open) {
+    panel.hidden = !open
+    nick.setAttribute('aria-expanded',open)
+    greeting.hidden = true
+    if (open) { input.focus({preventScroll:true}); log.scrollTop = log.scrollHeight }
+  }
+  nick.onclick = () => chat(panel.hidden)
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || drawer.open ||
+        e.target.closest('input,textarea,select,[contenteditable]')) return
+    e.preventDefault()
+    chat(true)
+  })
+  function dismiss() { chat(false); nick.focus({preventScroll:true}) }
+  $('.dismiss').onclick = dismiss
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) dismiss()
+  })
+  document.addEventListener('click', e => {
+    if (!mini.contains(e.target) && !panel.hidden) chat(false)
+  })
+  addEventListener('scroll', () => { if (scrollY > 100) greeting.hidden = true }, {passive:true})
+
+  // The line follows the raised hand. Only explicit navigation starts a swing.
+  const swingDuration = 1950
+  const rig = Object.fromEntries([...document.querySelectorAll('.vine [id]')].map(el => [el.id,el]))
+  function pose(phase, scale, lift) {
+    // Each segment rotates around its parent joint. The hand stays at (0,0).
+    const speed = Math.sin(phase)
+    const kick = Math.sin(phase - .82)
+    const bend = Math.cos(phase * 2 - .6)
+    const joint = (name,x,y,angle) => rig[name].setAttribute('transform',
+      'translate('+x+' '+y+') rotate('+angle+')')
+    rig.rider.setAttribute('transform','scale('+scale+') rotate('+(12*speed+6*kick)+')')
+    joint('far-leg',-17,87, 8+28*kick)
+    joint('far-knee',0,25,-38-24*bend)
+    joint('near-leg',-36,87, 41+28*kick+10*speed)
+    joint('near-knee',0,25,-39+20*bend+12*kick)
+    joint('free-arm',-42,59, 58+32*speed-12*bend)
+    joint('elbow',0,19, 32+23*kick)
+    rig['swing-head'].setAttribute('transform','rotate('+(-8*speed-5*kick)+' -26 54)')
+    rig.tail.setAttribute('d','M0 5q'+(10+9*speed)+' 14 '+(10+15*speed)+' '+(29+4*lift))
+  }
+  let frame, bubbleTimer
+  function stopSwing() {
+    cancelAnimationFrame(frame)
+    mini.classList.remove('travel')
+  }
+  function swing(label, target, project = false) {
+    stopSwing()
+    clearTimeout(bubbleTimer)
+    const rect = target.getBoundingClientRect()
+    const startY = scrollY
+    const offset = project ? Math.max(86,(innerHeight-rect.height)/2) : 86
+    const endY = Math.max(0, Math.min(document.documentElement.scrollHeight-innerHeight, startY+rect.top-offset))
+    if (!motion.matches) {
+      scrollTo({top:endY,behavior:'instant'})
+      return
+    }
+    const start = performance.now()
+    const box = nick.getBoundingClientRect()
+    const size = Math.min(1.14,innerWidth/525,innerHeight/430)
+    const x = Math.min(box.left + box.width*.89,innerWidth-90*size)
+    const y = innerHeight-160*size
+    const heading = target.querySelector('h1,h2,h3') || target
+    const destination = heading.getBoundingClientRect()
+    const landingY = Math.min(y-40,Math.max(70,startY+destination.top-endY-24))
+    const span = Math.max(0,x-Math.max(150*size,Math.min(innerWidth-45,destination.left+Math.min(destination.width*.74,260))))
+    const pivot = x - span/2
+    const length = Math.max(Math.hypot(span/2,y),span*.82)
+    const angle = Math.asin(span/(2*length))
+    const rise = length*(1-Math.cos(angle))
+    let arrived = false
+    mini.classList.add('travel')
+    function tick(now) {
+      const t = Math.max(0,Math.min(1,(now-start)/swingDuration))
+      if (t >= 1 || !motion.matches) {
+        if (!arrived) scrollTo({top:endY,behavior:'instant'})
+        stopSwing()
+        greeting.textContent = label
+        greeting.hidden = false
+        bubbleTimer = setTimeout(() => greeting.hidden = true,2400)
+        return
+      }
+      const progress = Math.min(1,t/.51)
+      const scrollEase = progress*progress*(3-2*progress)
+      if (!arrived) {
+        scrollTo({top:startY+(endY-startY)*scrollEase,behavior:'instant'})
+        arrived = progress === 1
+      }
+      const phase = Math.PI*2*t
+      const a = angle*Math.cos(phase)
+      const lift = Math.sin(Math.PI*t)
+      const dock = (1-Math.min(1,lift*3.5))**2
+      const handX = pivot + length*Math.sin(a) + dock*(box.left+box.width*.5-x)
+      const handY = y + length*(Math.cos(a)-Math.cos(angle))
+        - lift*(y-landingY) - Math.max(0,rise-(y-landingY)*.55)*Math.sin(phase)**2
+        + dock*(box.top-y)
+      const scale = size*(.42+.58*Math.min(1,lift*3.5))
+      rig.pendulum.setAttribute('transform','translate('+handX+' '+handY+') rotate('+(-a*180/Math.PI)+')')
+      pose(phase,scale,lift)
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+  }
+  function visit(id, entry) {
+    chat(false)
+    const target = entry || document.getElementById(id)
+    const label = anchors.find(a => a.hash === '#'+id)?.textContent || 'Work'
+    if (location.hash !== '#'+id) history.pushState(null,'','#'+id)
+    target.tabIndex = -1
+    target.focus({preventScroll:true})
+    swing(entry ? entry.querySelector('h3').textContent : 'Here’s '+label+'!',target)
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]')
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    if (document.getElementById(link.hash.slice(1))) {
+      e.preventDefault()
+      visit(link.hash.slice(1))
+    }
+  })
+
+  function message(text,user=false) {
+    const p = document.createElement('p')
+    if (user) p.className = 'user'
+    p.textContent = text
+    log.append(p)
+    log.scrollTop = log.scrollHeight
+    return p
+  }
+// Only destinations already published on the page can be opened.
+  const aliases = [
+    ['github.com', /\b(?:git\s*hub|gh|git)\b/],
+    ['linkedin.com', /\b(?:linked\s*in|linkdin|linkd in|linkin)\b/],
+    ['instagram.com', /\b(?:insta(?:gram)?|ig)\b/],
+    ['x.com', /\b(?:twitter|x)\b/],
+    ['threads.com', /\bthreads?\b/],
+    ['facebook.com', /\b(?:face\s*book|fb)\b/]
+  ]
+  const profiles = [...document.querySelectorAll('#contact a[href^="https:"]')].map(link => ({
+    link, pattern: aliases.find(([host]) => link.hostname.replace(/^www\./,'') === host)?.[1]
+  }))
+  function showLinks(items, open = false) {
+    const reply = message(open ? 'Here’s the link if the new tab didn’t open.' : 'Choose a destination.')
+    const list = document.createElement('span')
+    list.className = 'destinations'
+    for (const item of items) {
+      const link = item.cloneNode(true)
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      list.append(link)
+    }
+    reply.append(list)
+    if (open) list.firstElementChild.click()
+  }
+  const routes = [
+    ['awards',/hackathon|tutedude|top 20/, '#awards article:first-child'],
+    ['awards',/code\s*vita|\btcs\b/, '#awards article:nth-child(2)'],
+    ['awards',/skill\s*rack|leet\s*code|problems? solved/, '#awards article:last-child'],
+    ['awards',/award|achievement|certif|recognition|accomplishment|saadhanai/],
+    ['about',/secondary|school|hss|sernthamangalam|thirumalapuram|10th|12th/, '#about article:nth-child(3)'],
+    ['about',/college|education|stud(y|ies|ied|ying)|degree|padip|padich|padik|university|kovilpatti|\bcse\b|academic/, '#about article:nth-child(2)'],
+    ['about',/experience|career|internship|worked|job history/, '#about article:first-child'],
+    ['contact',/contact|hire|e\s*mail|mail|phone|reach|connect|pesanum|number|call|message|collab|location|where.*(from|based|live)|ooru|address|available/],
+    ['skills',/skills?|\bstack\b|technolog|tools|languages|expertise|theriyum/],
+    ['projects',/projects?|\bwork\b|build|created|panniruk|showcase|apps?|websites?/],
+    ['about',/about|who|yaar|yaru|bio|pathi|paththi|patri|details|personal|background|tell me|introduce|nickson|profile/],
+    ['home',/home|\btop\b|start|intro|portfolio|photo|picture/]
+  ]
+  function openProject(card) {
+    filters[0].click()
+    chat(false)
+    swing('Found it!', card, true)
+    clearTimeout(openTimer)
+    openTimer = setTimeout(() => card.querySelector('.work-arrow').click(), motion.matches ? swingDuration+40 : 0)
+  }
+const facts = window.nickFacts
+  const questions = []
+  const offline = location.protocol === 'file:'
+  const mode = $('#mode')
+  mode.textContent = offline ? 'Local résumé search' : 'Résumé & portfolio'
+  $('#privacy').textContent = offline ? 'Offline preview · AI requires the server.' :
+    'OpenAI may process your last four questions with public portfolio facts. Please avoid private details.'
+
+  // Only a visitor's command can move the page. Model output is always plain text.
+  function navigationCommand(q) {
+    if (/\b(no|not|never|without|dont|don t|avoid|stop|venam|vendam|vendaam|pogaatha|pogatha|pannatha|pannadha|pannama|pogaama|pogama|only answer)\b/.test(q)) return false
+    if (/^(what|where|who|why|when|how|does|did|is|which|tell|explain|describe|list|do you know)\b/.test(q)) return false
+    return /^(?:(?:hey |bro |nick |mini nick |please |pls |can you |could you |will you |would you )*)(?:go to|take me to|navigate to|jump to|scroll to|bring me to|visit|open|launch|download|switch to|show me the \w+ section)\b/.test(q) ||
+      /\b(?:ku|kku|ukku|la|section|page|profile|projects|skills|github|linkedin|contact|about) (?:po|ponga|poganum|koottitu po|kootitu po|poda)(?: bro| please)?$/.test(q) ||
+      /\b(?:open|navigate|scroll|download|visit)(?: pannu| pannunga| pannidu| panunga)?(?: bro| please)?$/.test(q) ||
+      /\b(?:section|page) (?:kaatu|kattu|show)$/.test(q)
+  }
+
+  const projectNames = Object.keys(facts).slice(-projects.length)
+  function localAnswer(q,named,matches) {
+    const clean = text => text.replace(/https?:\/\/\S+/g,'').trim()
+    if (/cgpa|gpa|grade|padik|padich|padip|college|school|education|stud(y|ied|ies|ying)|degree|graduat|university|kalvi|படிக்|கல்லூரி/.test(q)) return facts.education
+    if (/spoken|speak|tamil|english|pesuv|mozhi/.test(q)) return facts.languages
+    if (/award|achievement|hackathon|codevita|skillrack|leetcode|recognition/.test(q)) return facts.awards
+    if (/contact|mail|phone|number|hire|available|reach/.test(q)) return facts.availability
+    if (/github|linkedin|profiles?|instagram|twitter|facebook|threads|social/.test(q) && !named.length) return 'Nickson lists these public profiles on his portfolio.'
+    if (/resume|\bcv\b/.test(q)) return facts.identity+' '+facts.education
+    if (named.length===1) return clean(facts[projectNames[projects.indexOf(named[0])]])
+    if (/ongoing|current projects/.test(q)) return facts.projectNotes
+    if (/design tools|design skills|photoshop|illustrator/.test(q)) return facts.design
+    if (/skills?|tech stack|programming languages|backend|front end|back end|technolog|tools/.test(q)) return facts.development+' '+facts.design
+    if (matches.length) return matches.map(card=>card.querySelector('h3').textContent+' — '+card.querySelector('.work-desc').textContent).join('\n')
+    if (/projects?|built|work samples/.test(q)) return 'The portfolio features these '+projectNames.length+' projects:\n'+projectNames.join('\n')
+    if (/experience|internship|employment/.test(q)) return 'Nickson lists project experience since 2024, including library automation and alumni outreach. The résumé does not list an employer or internship.'
+    if (/about|who|yaar|yaru|pathi|paththi|bio|introduce|location|based|where.*from|ooru|role|யார்/.test(q)) return facts.identity
+    const terms = [...new Set(q.split(' ').filter(w=>w.length>3 && !/^(nickson|kumar|what|does|where|have|with|from|about|this|that|tell|more|which|when|your)$/.test(w)))]
+    const best = Object.values(facts).flatMap(v=>clean(v).split(/(?<=\.) +/))
+      .map(sentence=>({sentence,score:terms.filter(w=>sentence.toLowerCase().includes(w)).length}))
+      .sort((a,b)=>b.score-a.score)[0]
+    return best?.score ? best.sentence : 'I couldn’t find that in the local résumé or portfolio. Try asking about education, skills or a project by name.'
+  }
+
+  async function respond(text,q,named,matches,requested) {
+    const pending = message('Checking the résumé and portfolio…')
+    const send = $('#ask button')
+    send.disabled = true
+    questions.push(text.trim())
+    if (questions.length>4) questions.shift()
+    try {
+      if (offline) throw Error('Offline preview')
+      const response = await fetch('/api/mini-nick',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({questions}),signal:AbortSignal.timeout(17000)
+      })
+      if (!response.ok) throw Error('Unavailable')
+      const data = await response.json()
+      if (typeof data.answer !== 'string' || !data.answer.trim()) throw Error('Empty answer')
+      pending.textContent = data.answer
+      mode.textContent = 'OpenAI · Résumé & portfolio'
+    } catch {
+      mode.textContent = offline ? 'Local résumé search' : 'AI unavailable · Local search'
+      pending.textContent = localAnswer(q,named,matches)
+    } finally {
+      send.disabled = false
+    }
+    if (requested.length && !named.length) showLinks(requested)
+    else if (/profiles|social links/.test(q)) showLinks(profiles.map(p=>p.link))
+    else if (/resume|\bcv\b/.test(q)) showLinks([$('#about a')])
+    log.scrollTop = log.scrollHeight
+  }
+
+  function answer(text) {
+    if ($("#ask button").disabled) return
+    const q = text.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9+#\u0B80-\u0BFF]+/g,' ').replace(/(github|linkedin|instagram|insta|facebook|threads|twitter|skills|projects)(ku|kku|la|ah|oda|ukku)\b/g,'$1 $2').trim()
+    if (!text.trim()) return
+    message(text,true)
+    input.value = ''
+    const requested = profiles.filter(p => p.pattern?.test(q)).map(p=>p.link)
+    const wordsInQuery = new Set(q.split(" "))
+    const named = projects.filter(card => {
+      const title = card.querySelector('h3').textContent.toLowerCase()
+      const key = title.split(' ')[0]
+      return key === 'nec' ? q.includes(title.split(' ')[1]) :
+        wordsInQuery.has(key) || (key === 'chatapp' && /whatsapp|chat app/.test(q)) ||
+        (key === 'street' && /food finder/.test(q)) || (key === 'courier' && q.includes('shipbridge'))
+    })
+    const words = q.split(' ')
+    const matches = named.length ? named : projects.filter(card => {
+      const tags = [...card.querySelectorAll('.tags span')].flatMap(s=>s.textContent.toLowerCase().split(' '))
+      return words.some(w => (w.length>2 || ['js','ai','ui','ux'].includes(w)) &&
+        !['app','web','system','management','design','application','data','prototype','booking'].includes(w) &&
+        (tags.includes(w) || tags.includes(w+'.js') ||
+          (['ui','ux'].includes(w) && tags.includes('figma')) ||
+          (w==='ai' && card.querySelector('h3').textContent.includes(' AI'))))
+    })
+    if (!navigationCommand(q)) {
+      respond(text,q || text,named,matches,requested)
+      return
+    }
+    const route = routes.find(([,pattern])=>pattern.test(q))
+    const repo = named.length===1 && /git\s*hub|repo|source code/.test(q)
+    if (repo) {
+      const source = named[0].querySelector('a[href^="https://github.com/"]')
+      if (source) showLinks([source],true)
+      else message('No repository link is listed for that project. Try “cinema” for the project details.')
+    } else if (requested.length) {
+      showLinks(requested,requested.length===1 && !/\b(dont|not|avoid|venam|vendam)\b|don t/.test(q))
+    } else if (/leet\s*code|skill\s*rack/.test(q) && /profile|link/.test(q)) {
+      message('There’s no profile URL for that platform here. Ask for “awards” to see the problem-solving record.')
+    } else if (/social|profiles|accounts|all links/.test(q)) {
+      showLinks(profiles.map(p=>p.link))
+    } else if (/resume|\bcv\b/.test(q)) {
+      showLinks([$('#about a')],true)
+    } else if (matches.length && (!route || ['projects','about'].includes(route[0]) && !route[2])) {
+      if (named.length===1) openProject(named[0])
+      else {
+        const reply = message('Choose a project and I’ll take you there.')
+        for (const card of matches) {
+          const option = document.createElement('button')
+          option.textContent = card.querySelector('h3').textContent+' ↗'
+          option.onclick = () => openProject(card)
+          reply.append(option)
+        }
+      }
+    } else if (route) {
+      const [id,,selector] = route
+      if (id === 'projects') filters[0].click()
+      const entry = /10th|thirumalapuram/.test(q) ? $('#about article:last-child') : selector && $(selector)
+      message('Taking you to '+(entry?.querySelector('h3').textContent || id)+'.')
+      visit(id,entry)
+    } else {
+      message('Try “profiles”, “Nickson pathi sollu”, “college”, “résumé”, “awards” or a project like “SkyGuard”.')
+    }
+    log.scrollTop = log.scrollHeight
+  }
+
+  let openTimer
+  function interrupt() {
+    clearTimeout(openTimer)
+    stopSwing()
+  }
+  addEventListener('wheel',interrupt,{passive:true})
+  addEventListener('touchstart',interrupt,{passive:true})
+  document.addEventListener('pointerdown', () => clearTimeout(openTimer))
+  document.addEventListener('keydown', () => clearTimeout(openTimer))
+  $('#ask').onsubmit = event => { event.preventDefault(); answer(input.value) }
+  document.querySelectorAll('.suggest button').forEach(b=>b.onclick=()=>answer(b.textContent))
+})()
