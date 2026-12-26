@@ -1,12 +1,5 @@
 (() => {
   const $ = selector => document.querySelector(selector)
-  const sky = $('#sky')
-  sky.onclick = () => {
-    const dusk = document.body.classList.toggle('dusk')
-    sky.setAttribute('aria-pressed', dusk)
-    sky.firstElementChild.textContent = dusk ? '☾' : '☼'
-    sky.lastElementChild.textContent = dusk ? 'Dusk' : 'Day'
-  }
 
   // Build the preview from the same thumbnails as the gallery.
   const bench = $('.bench')
@@ -64,7 +57,7 @@
   }
   nick.onclick = () => chat(panel.hidden)
   document.addEventListener('keydown', e => {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || drawer.open ||
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') ||
         e.target.closest('input,textarea,select,[contenteditable]')) return
     e.preventDefault()
     chat(true)
@@ -217,9 +210,9 @@
     ['awards',/code\s*vita|\btcs\b/, '#awards article:nth-child(2)'],
     ['awards',/skill\s*rack|leet\s*code|problems? solved/, '#awards article:last-child'],
     ['awards',/award|achievement|certif|recognition|accomplishment|saadhanai/],
-    ['about',/secondary|school|hss|sernthamangalam|thirumalapuram|10th|12th/, '#about article:nth-child(3)'],
-    ['about',/college|education|stud(y|ies|ied|ying)|degree|padip|padich|padik|university|kovilpatti|\bcse\b|academic/, '#about article:nth-child(2)'],
-    ['about',/experience|career|internship|worked|job history/, '#about article:first-child'],
+    ['about',/secondary|school|hss|sernthamangalam|thirumalapuram|10th|12th/, '#school'],
+    ['about',/college|education|stud(y|ies|ied|ying)|degree|padip|padich|padik|university|kovilpatti|\bcse\b|academic/, '#college'],
+    ['about',/experience|career|internship|worked|job history/, '#about article:first-of-type'],
     ['contact',/contact|hire|e\s*mail|mail|phone|reach|connect|pesanum|number|call|message|collab|location|where.*(from|based|live)|ooru|address|available/],
     ['skills',/skills?|\bstack\b|technolog|tools|languages|expertise|theriyum/],
     ['projects',/projects?|\bwork\b|build|created|panniruk|showcase|apps?|websites?/],

@@ -57,12 +57,14 @@ cards.forEach(card => {
     body.prepend(extra.querySelector('p'))
     body.querySelector('.tags').before(extra)
     detail.replaceChildren(preview, body)
+    drawer.dispatchEvent(new CustomEvent('projectready', {detail:card}))
     drawer.showModal()
     drawer.scrollTop = 0
   })
 })
 drawer.addEventListener('click', e => {
-  if (e.clientX < drawer.getBoundingClientRect().left || e.target.closest('button,a')) drawer.close()
+  const backdrop = e.target === drawer && e.clientX < drawer.getBoundingClientRect().left
+  if (backdrop || e.target.closest('.close,a')) drawer.close()
 })
 
 if (motion.matches && 'IntersectionObserver' in window) {

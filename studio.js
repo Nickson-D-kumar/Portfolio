@@ -1,0 +1,476 @@
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector)
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)]
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag)
+    if (text !== undefined) el.textContent = text
+    if (cls) el.className = cls
+    return el
+  }
+  function button(label, action, cls) {
+    const b = make('button', label, cls)
+    b.type = 'button'
+    b.onclick = action
+    return b
+  }
+  const store = {
+    get(key) { try { return localStorage.getItem('ndk.' + key) } catch { return null } },
+    set(key,value) { try { localStorage.setItem('ndk.' + key,value) } catch {} }
+  }
+  const studio = $('#studio')
+  const content = $('#studio-content')
+  const themes = {Paper:'#faf9f5', Dusk:'#ffdfc6', Midnight:'#192437', Blueprint:'#255580', Retro:'#efc478', Sketchbook:'#e8e1d5'}
+  function theme(name) {
+    if (!Object.hasOwn(themes,name)) name = 'Paper'
+    document.documentElement.dataset.theme = name
+    document.body.classList.toggle('dusk', name === 'Dusk')
+    $('#sky span:last-child').textContent = name
+    $('#sky span:first-child').textContent = ['Dusk','Midnight'].includes(name) ? '☾' : '☼'
+    store.set('theme',name)
+  }
+  theme(store.get('theme'))
+  function openPanel(title) {
+    menu.open = false
+    if (!$('#guide').hidden) $('.dismiss').click()
+    const heading = make('h2', title)
+    heading.id = 'studio-title'
+    content.replaceChildren(heading)
+    studio.dataset.panel = title
+    if (!studio.open) studio.showModal()
+    studio.scrollTop = 0
+  }
+  $('.exit').onclick = () => studio.close()
+  studio.addEventListener('click', e => {
+    const r = studio.getBoundingClientRect()
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) studio.close()
+  })
+  function chooseTheme() {
+    openPanel('Choose a theme')
+    const swatches = make('div',undefined,'swatches')
+    for (const [name,color] of Object.entries(themes)) {
+      const option = button(name, () => { theme(name); studio.close() })
+      option.style.setProperty('--sample',color)
+      option.setAttribute('aria-pressed',name === document.documentElement.dataset.theme)
+      swatches.append(option)
+    }
+    content.append(swatches)
+  }
+  function showProject(card) {
+    studio.close()
+    filters[0].click()
+    $('.work-arrow',card).click()
+  }
+  function brief() {
+    openPanel('Nickson D Kumar')
+    const heading = text => content.append(make('h3',text))
+    const links = make('div',undefined,'links')
+    for (const sel of ['.actions [download]','#contact a[href^="mailto"]','#contact a[href*="linkedin"]','.profile-link']) {
+      const link = $(sel).cloneNode(true)
+      link.removeAttribute('class')
+      links.append(link)
+    }
+    content.append(make('p',window.nickFacts.identity),links)
+    heading('Education')
+    content.append(make('p',window.nickFacts.education))
+    heading('Skills')
+    content.append(make('p',all('.tools span').map(el=>el.textContent.trim()).join(' · ')))
+    heading('Selected work')
+    for (const i of [0,1,5]) {
+      const card = cards[i]
+      const item = button($('h3',card).textContent+' ↗',()=>showProject(card),'brief-item')
+      item.append(make('span',$('.work-desc',card).textContent))
+      content.append(item)
+    }
+    heading('Achievements')
+    for (const item of all('#awards article')) content.append(make('p',$('.history-kind',item).textContent+' · '+$('h3',item).textContent))
+    content.append(button('Print or save PDF',()=>window.print(),'btn'))
+  }
+  const go = id => { studio.close(); anchors.find(a=>a.hash==='#'+id)?.click() }
+  const commands = [
+    ['Recruiter mode',brief],['Ask Mini Nick',()=>$('.nick').click()],
+    ['Download résumé',()=>$('.actions [download]').click()],
+    ['Open GitHub',()=>window.open($('.profile-link').href,'_blank','noopener')],
+    ['Whoami',()=>go('about')],['Show projects',()=>go('projects')],
+    ...anchors.map(a=>[a.textContent,()=>go(a.hash.slice(1))]),
+    ...Object.keys(themes).map(name=>['Theme '+name,()=>theme(name)]),
+    ...[...cards].map(c=>[$('h3',c).textContent,()=>showProject(c)]),
+    ['Surprise',game]
+  ]
+  function palette() {
+    openPanel('Commands')
+    const query = make('input')
+    query.placeholder = 'Type a command or project name…'
+    query.setAttribute('aria-label','Search commands')
+    const list = make('div',undefined,'command-list')
+    content.append(query,list)
+    let selected, options
+    function select(i) {
+      selected = i
+      options.forEach((o,n)=>o.classList.toggle('chosen',i===n))
+      options[i]?.scrollIntoView({block:'nearest'})
+    }
+    query.oninput = () => {
+      const words = query.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace('dark','midnight').trim().split(/\s+/)
+      options = commands.filter(([label]) => words.every(w=>label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(w)))
+        .map(([label,fn])=>button(label,()=>{studio.close(); fn()}))
+      list.replaceChildren(...options)
+      if (!options.length) list.append(make('p','No match. Try “skills” or “theme”.'))
+      select(0)
+    }
+    query.onkeydown = e => {
+      if (e.key === 'Enter') {e.preventDefault(); options[selected]?.click()}
+      if (options.length && ['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault()
+        select((selected+(e.key==='ArrowDown'?1:-1)+options.length)%options.length)
+      }
+    }
+    query.oninput()
+    query.focus()
+  }
+  const panels = {brief,palette,themes:chooseTheme}
+  all('[data-panel]').forEach(b=>b.onclick=panels[b.dataset.panel])
+  if (/mac/i.test(navigator.platform)) $('.shortcuts kbd').textContent = '⌘ K'
+  document.addEventListener('keydown', e=>{
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k' && !drawer.open) {
+      e.preventDefault()
+      palette()
+    }
+  })
+  function game() {
+    openPanel('Pair the tools')
+    content.append(make('p','Match the four pairs. Take your time.'))
+    const board = make('div',undefined,'pairs')
+    const score = make('p','0 / 4 pairs')
+    score.setAttribute('role','status')
+    content.append(board,score,button('Shuffle',game,'btn'))
+    let first, locked = false, count = 0, turns = 0
+    const deck = ['JS','CSS','C++','Java','JS','CSS','C++','Java']
+    for(let i=7;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1))
+      ;[deck[i],deck[j]]=[deck[j],deck[i]]
+    }
+    deck.forEach((value,i)=>{
+      const tile=button('?',()=>{
+        if(locked || first===tile) return
+        tile.textContent=value
+        tile.setAttribute('aria-label',value)
+        if(!first){first=tile;return}
+        turns++
+        if(first.textContent===value){
+          first.disabled=tile.disabled=true
+          count++
+          first=null
+          score.textContent=count===4?'All matched in '+turns+' turns!':count+' / 4 pairs'
+        } else {
+          locked=true
+          setTimeout(()=>{
+            for(const item of [first,tile]){
+              item.textContent='?'
+              item.setAttribute('aria-label','Card '+(all('button',board).indexOf(item)+1))
+            }
+            first=null
+            locked=false
+          },750)
+        }
+      })
+      tile.setAttribute('aria-label','Card '+(i+1))
+      board.append(tile)
+    })
+  }
+
+  // The desk is a second way into the same menus and projects.
+  const scene = $('.scene')
+  const lamp = button('',()=>{
+    lamp.setAttribute('aria-pressed',!scene.classList.toggle('unlit'))
+  },'hot light')
+  function hotspot(control,label) {
+    control.title = label
+    control.setAttribute('aria-label',label)
+    scene.append(control)
+  }
+  lamp.setAttribute('aria-pressed','true')
+  hotspot(lamp,'Desk lamp')
+  hotspot(button('',brief,'hot books'),'Books · Recruiter mode')
+  hotspot(button('',palette,'hot monitor'),'Monitor · Commands')
+  hotspot(button('',()=>go('projects'),'hot computer'),'Laptop · Projects')
+  hotspot(button('',chooseTheme,'hot plant'),'Plant · Themes')
+  function clock() {
+    const [hour,minute] = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).split(':').map(Number)
+    $('#hour').setAttribute('transform','rotate('+(hour*30+minute/2)+')')
+    $('#minute').setAttribute('transform','rotate('+minute*6+')')
+    scene.classList.toggle('night',hour<6 || hour>=18)
+  }
+  clock()
+  setInterval(clock,15000)
+  const history = $('#about .history')
+  history.classList.add('journey')
+  history.children[1].id='college'
+  history.children[2].id='school'
+  const milestones = [
+    ['July 2025','Tutedude Web Development Hackathon','Finished in the top 20 teams after 48 hours of development.'],
+    ['2024','Web applications and design','Tour Booking and Courier Management System · Cinema Ticket Booking prototype']
+  ]
+  for(const [date,name,description] of milestones.reverse()){
+    const item=make('article')
+    item.append(make('p',date,'history-kind'),make('h3',name),make('p',description))
+    history.children[0].after(item)
+  }
+  // Keep each original education entry addressable in the guide.
+  const timeline = new IntersectionObserver(items=>{
+    if(items[0].isIntersecting){history.classList.add('drawn');timeline.disconnect()}
+  })
+  timeline.observe(history)
+  const marker=make('span',undefined,'journey-marker')
+  marker.setAttribute('aria-hidden','true')
+  marker.innerHTML='<svg viewBox="0 0 100 92"><use href="#nick-face" y="5"/></svg>'
+  // Leave the articles in place for deep links and the résumé assistant.
+  history.prepend(marker)
+  function trackJourney(){
+    const rect=history.getBoundingClientRect()
+    if(rect.bottom<0 || rect.top>innerHeight)return
+    const pos=Math.min(rect.height-26,Math.max(0,innerHeight*.43-rect.top))
+    marker.style.transform='translateY('+pos+'px)'
+  }
+  window.addEventListener('scroll',trackJourney,{passive:true})
+  window.addEventListener('resize',trackJourney)
+  trackJourney()
+  const mini = $('#mini'), nick = $('.nick'), greeting = $('.greeting')
+  const active = () => !mini.classList.contains('travel') && $('#guide').hidden && !document.querySelector('dialog[open]')
+  let activityTimer,coffeeTimer,musicTimer
+  function act(action,duration=3200) {
+    if (!active() || !motion.matches) return
+    clearTimeout(activityTimer)
+    mini.dataset.action=action
+    activityTimer=setTimeout(()=>delete mini.dataset.action,duration)
+  }
+  function idle(){
+    clearTimeout(coffeeTimer)
+    clearTimeout(musicTimer)
+    if (['coffee','music','sleep'].includes(mini.dataset.action)) delete mini.dataset.action
+    coffeeTimer=setTimeout(()=>act('coffee',4800),15000)
+    musicTimer=setTimeout(()=>act('music',7500),30000)
+  }
+  for (const ev of ['pointerdown','keydown','scroll','pointermove']) document.addEventListener(ev,idle,{passive:true})
+  idle()
+  const originalTitle=document.title
+  document.addEventListener('visibilitychange',()=>{
+    document.title=document.hidden?'Mini Nick is on a break…':originalTitle
+    if(document.hidden) act('sleep',600000)
+    else {
+      if(mini.dataset.action==='sleep') setTimeout(idle,1100)
+      else idle()
+    }
+  })
+  if(store.get('visited')) greeting.textContent='Welcome back!'
+  store.set('visited','1')
+  const seen = new Set()
+  const activity = new IntersectionObserver(entries=>{
+    for(const e of entries){
+      if(!e.isIntersecting || seen.has(e.target) || !active())continue
+      const key=e.target.closest('section').id
+      seen.add(e.target)
+      act(({projects:'demo',skills:'juggle',awards:'trophy',contact:'write'})[key])
+    }
+  },{rootMargin:'-5% 0px -18% 0px'})
+  all('#projects h2,#skills h2,#awards h2,#contact h2').forEach(h=>activity.observe(h))
+  let taps=0, reset
+  nick.addEventListener('click',()=>{
+    clearTimeout(reset)
+    reset=setTimeout(()=>taps=0,2600)
+    if(++taps===5){
+      taps=0
+      if(!$('#guide').hidden) $('.dismiss').click()
+      act('dance')
+    }
+  })
+  $('.wordmark').addEventListener('click',()=>{
+    if(motion.matches) $('.wordmark').animate([{rotate:'0deg'},{rotate:'-12deg'},{rotate:'6deg'},{rotate:'0deg'}],{duration:540})
+    setTimeout(()=>{
+      if(!active())return
+      greeting.textContent='Try “surprise” in Commands'
+      greeting.hidden=false
+      setTimeout(()=>greeting.hidden=true,3500)
+    },motion.matches?2050:0)
+  })
+
+  const contact=$('form[name=contact]')
+  const notice=make('p','','delivery')
+  notice.setAttribute('role','status')
+  contact.append(notice)
+  contact.addEventListener('input',()=>{notice.textContent='';act('write',1800)})
+  contact.addEventListener('submit',async e=>{
+    e.preventDefault()
+    if(location.protocol==='file:'){
+      notice.textContent='Sending requires the live site. You can also use the email link.'
+      return
+    }
+    const send=$('button',contact)
+    if(send.disabled)return
+    send.disabled=true
+    notice.textContent='Sending…'
+    try{
+      const result=await fetch('/',{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:new URLSearchParams(new FormData(contact)).toString(),
+        signal:AbortSignal.timeout(15000)
+      })
+      if(!result.ok)throw Error()
+      contact.reset()
+      notice.textContent='Message sent. Thanks for getting in touch!'
+      act('fold',2000)
+      if(motion.matches){
+        const plane=make('div',undefined,'flight')
+        plane.setAttribute('aria-hidden','true')
+        plane.innerHTML='<svg viewBox="0 0 80 52"><path fill="#fffdf3" stroke="#325a49" stroke-width="2" d="M3 7L77 2 26 49 22 23Z"/><path fill="#a5bfaf" d="M22 23L77 2 32 30 26 49Z"/></svg>'
+        document.body.append(plane)
+        const box=send.getBoundingClientRect()
+        plane.style.left=box.left+'px'
+        plane.style.top=box.top+'px'
+        const flight=plane.animate([{transform:'scale(.15) rotate(80deg)',opacity:0},{transform:'scale(1)',opacity:1,offset:.26},{transform:'translate(14vw,-15vh) rotate(-15deg)',opacity:1,offset:.68},{transform:'translate(45vw,-55vh)',opacity:0}],{duration:1650,easing:'ease-in-out'})
+        flight.onfinish=()=>plane.remove()
+      }
+    }catch{
+      notice.textContent='Couldn’t confirm delivery. Your message is still here. Please retry or use the email link.'
+    }finally{send.disabled=false}
+  })
+
+  // A reversible wireframe view uses the same content and dimensions as the finished layout.
+  const flows = [
+    ['Import records','Assign coordinators','Verify outreach'],
+    ['Read telemetry','Detect anomalies','Send alerts'],
+    ['Match parcels','Review evidence','Export records'],
+    ['Find a book','Reserve or borrow','Renew or return'],
+    ['Find a vehicle','Check availability','Confirm booking'],
+    ['Choose movie','Select seats','Get ticket'],
+    ['Browse tours','Select package','Book a tour'],
+    ['Search by area','Choose a vendor','View food'],
+    ['Choose a chat','Send a message','Receive a reply'],
+    ['Book courier','Assign employee','Track delivery']
+  ]
+  const demos = {6:'tour',7:'food',8:'chat'}
+  function showCase(card) {
+    const i=[...cards].indexOf(card)
+    const name=$('h3',card).textContent
+    const demo=demos[i]
+    const viewer=make('section',undefined,'viewer')
+    viewer.setAttribute('aria-label','Project preview')
+    const controls=make('div',undefined,'viewer-tools')
+    const frame=make('div',undefined,'device')
+    frame.tabIndex=0
+    const note=make('p','','view-note')
+    const illustration=make('div',undefined,'illustration')
+    const art=$('img',card).cloneNode()
+    art.className=''
+    const labels=['NEC Alumni','SkyGuard AI','BhuSetu','NEC Library','Roam','Cinema','Tour Booking','Street Food','ChatApp','Courier']
+    const graphics=[
+      '<path d="M18 83V61h27v22m14 0V42h27v41m14 0V57h27v26m14 0V29h27v54m14 0V16h27v67" fill="currentColor"/><path d="M12 87H220"/>',
+      '<path d="M0 21H230M0 51H230M0 81H230" opacity=".16"/><path stroke-width="3" d="M0 69L21 47 37 59 60 40 78 65 99 55 116 65 145 12 161 66 184 43 200 57 230 36"/><circle cx="145" cy="12" r="6" fill="#e5ad59"/>',
+      '<path fill="#d1e0c1" d="M11 13L83 4 106 47 25 62Zm19 56 80-16 35 36-96 7ZM90 4L201 8 210 24 113 47Z"/><path fill="#f2c37e" d="M119 53L211 32 225 86 152 89Z"/>',
+      '<path fill="currentColor" d="M39 10h17v72H39zm21 12h19v60H60zm23-4h18v64H83zm20 3 18-7 22 61-19 7zM150 6h22v76h-22Z"/><path d="M19 86H211M30 94H200"/><path d="M35 32H104M35 70H104M151 19H171" stroke="#f4e8ce" stroke-width="4"/>',
+      '<path fill="currentColor" d="M18 72V52l44-10 24-24h59l33 24 28 5 8 25Z"/><path fill="#f1ead5" d="M76 41l15-18h21v18zm42-18h24l24 18h-48Z"/><circle cx="58" cy="70" r="16" fill="#faf9f5" stroke-width="7"/><circle cx="176" cy="70" r="16" fill="#faf9f5" stroke-width="7"/>',
+      '<path d="M35 17Q115-5 195 17" stroke-width="4"/>'+Array.from({length:24},(_,n)=>'<rect x="'+(29+n%8*22)+'" y="'+(31+Math.floor(n/8)*21)+'" rx="4" width="15" height="14" fill="'+([12,13].includes(n)?'#df9955':'currentColor')+'"/>').join(''),
+      '<path fill="#91b69a" d="M5 88L66 13l42 44 28-32 87 63Z"/><path d="M46 38L66 13l23 24-23-6Z" fill="white"/>',
+      '<path fill="currentColor" d="M49 16H181L204 46H26ZM49 48H181V88H49Z"/><path d="M72 55H158V77H72Z" fill="#ffedce"/>',
+      '<path fill="currentColor" d="M26 15h128v32H55L26 59Z"/><path fill="#b9d3bf" d="M89 56h115v37l-22-9H89Z"/>',
+      '<path d="M16 78C80-51 137 140 209 16" stroke-width="3" stroke-dasharray="5 4"/><circle cx="16" cy="78" r="8" fill="currentColor"/><circle cx="209" cy="16" r="8" fill="#ecb477"/>'
+    ]
+    const graphic=make('section',undefined,'case-graphic')
+    graphic.innerHTML='<svg aria-hidden="true" viewBox="0 0 230 100" stroke="currentColor" fill="none">'+graphics[i]+'</svg>'
+    const stage=make('strong',flows[i][0])
+    const nav=make('section',undefined,'flow-steps')
+    const copy=make('p')
+    const highlights=all('li',$('template',card).content)
+    function stepTo(n) {
+      stage.textContent=flows[i][n]
+      copy.textContent=highlights[n]?.textContent || $('.work-desc',card).textContent
+      all('button',nav).forEach((el,index)=>el.setAttribute('aria-pressed',n===index))
+    }
+    for(const [n,label] of flows[i].entries()){
+      const step=button('0'+(n+1),()=>stepTo(n))
+      step.setAttribute('aria-label',label)
+      nav.append(step)
+    }
+    stepTo(0)
+    const top=make('header',labels[i])
+    top.append(nav)
+    illustration.append(top,stage,graphic,copy,art)
+    const screen=make('img')
+    screen.alt=name+' interface'
+    viewer.append(controls,frame,note)
+    let mobile=false, wire=false, screenshot=Boolean(demo)
+    function refresh(){
+      frame.classList.toggle('mobile',mobile)
+      frame.classList.toggle('wire',wire)
+      frame.replaceChildren(screenshot?screen:illustration)
+      if(screenshot) screen.src='assets/demos/'+demo+(mobile?'390':'1280')+'.jpg'
+      note.textContent=screenshot ? 'Project screenshot · '+(mobile?'Phone':'Desktop') :
+        wire ? 'Wireframe · Project overview' : 'Design concept · Project overview'
+      if(screenshot && demo==='food') note.textContent+=' · Missing decorative images hidden'
+      frame.scrollTop=0
+      desk.setAttribute('aria-pressed',!mobile)
+      phone.setAttribute('aria-pressed',mobile)
+      draft.setAttribute('aria-pressed',wire)
+      design.setAttribute('aria-pressed',!wire&&!screenshot)
+      live?.setAttribute('aria-pressed',screenshot)
+    }
+    const desk=button('Desktop',()=>{mobile=false;refresh()})
+    const phone=button('Phone',()=>{mobile=true;refresh()})
+    const draft=button('Wireframe',()=>{wire=true;screenshot=false;refresh()})
+    const design=button('Design',()=>{wire=screenshot=false;refresh()})
+    const live=demo ? button('Screenshot',()=>{wire=false;screenshot=true;refresh()}):null
+    const expand=button('Expand ↗',()=>{
+      const full=drawer.classList.toggle('expanded')
+      expand.textContent=full?'Collapse ↙':'Expand ↗'
+      expand.setAttribute('aria-pressed',full)
+    })
+    controls.append(desk,phone,draft,design)
+    if(live)controls.append(live)
+    controls.append(expand)
+    $('.preview',detail).replaceWith(viewer)
+    refresh()
+    let scrollFrame
+    const stop=()=>cancelAnimationFrame(scrollFrame)
+    frame.onpointerenter=e=>{
+      if(e.pointerType!=='mouse'||!motion.matches || frame.scrollTop>0)return
+      const start=performance.now()+650
+      function scroll(now){
+        if(!frame.isConnected || !drawer.open || !motion.matches)return
+        const distance=frame.scrollHeight-frame.clientHeight
+        const n=Math.max(0,(now-start)*.043)
+        frame.scrollTop=Math.min(distance,n)
+        if(n<distance)scrollFrame=requestAnimationFrame(scroll)
+      }
+      scrollFrame=requestAnimationFrame(scroll)
+    }
+    for(const event of ['pointerleave','wheel','keydown','pointerdown'])frame.addEventListener(event,stop)
+    controls.addEventListener('click',stop)
+    const stack=all('.tags span',card).map(tag=>tag.textContent)
+    const layers=[
+      ['Interface',/react|figma|html|thymeleaf|css|javascript|^js$|streamlit|tailwind/i],
+      ['Logic',/express|spring|node|flask|python|java\b|scikit|socket|jwt/i],
+      ['Data',/mysql|mongo|sqlite|pandas|mongoose|rasterio/i]
+    ]
+    for(const [title,entries] of [
+      ['User flow',flows[i]],
+      ['Technology layers',layers.map(([label,pattern])=>{
+        const tags=stack.filter(t=>pattern.test(t))
+        return tags.length ? label+' · '+tags.join(', ') : ''
+      }).filter(Boolean)]
+    ]){
+      if (entries.length<2)continue
+      const path=make('ol',undefined,'project-path')
+      for(const entry of entries)path.append(make('li',entry))
+      $('.copy',detail).append(make('h4',title),path)
+    }
+    const next=cards[(i+1)%cards.length]
+    $('.copy',detail).append(button('Next · '+$('h3',next).textContent+' →',()=>{
+      drawer.close()
+      showProject(next)
+    },'next-case'))
+  }
+  drawer.addEventListener('projectready',e=>{
+    drawer.classList.remove('expanded')
+    showCase(e.detail)
+  })
+})()

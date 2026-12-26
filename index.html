@@ -8,15 +8,22 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="nick.css">
+  <link rel="stylesheet" href="studio.css">
   <script defer src="script.js"></script>
   <script defer src="knowledge.js"></script>
   <script defer src="nick.js"></script>
+  <script defer src="studio.js"></script>
 </head>
 <body>
 <nav class="island-nav" aria-label="Main">
  <details class="island">
   <summary class="island-toggle"><span class="indicator" aria-hidden="true"><b>••</b></span><span class="island-label">Home</span><span class="sr-only"> navigation menu</span></summary>
   <ul class="island-links"><li><a href="#home">Home</a></li><li><a href="#projects">Work</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#awards">Awards</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="shortcuts">
+   <button data-panel="brief">Recruiter mode</button>
+   <button data-panel="palette">Commands <kbd>Ctrl K</kbd></button>
+   <button data-panel="themes">Themes</button>
+  </div>
  </details>
 </nav>
 <main class="wrap">
@@ -66,12 +73,26 @@
 <section class="bench" aria-label="Mini Nick builds this portfolio">
  <div class="scene">
   <svg viewBox="0 0 450 225" aria-hidden="true">
+   <defs><clipPath id="pane"><rect x="271" y="4" width="102" height="85" rx="34"/></clipPath></defs>
+   <g clip-path="url(#pane)">
+    <rect class="daylight" x="270" width="105" height="90" fill="#c9dfdc"/>
+    <circle class="sun" cx="341" cy="27" r="11" fill="#fff1be"/>
+    <path fill="#91afa1" d="M260 80Q300 16 380 71V100H260Z"/>
+    <path fill="#618777" d="M260 83Q329 82 381 46V93H260Z"/>
+    <path d="M322 0V90M270 45H375" stroke="var(--bg)" stroke-width="5"/>
+   </g>
+   <g transform="translate(44 35)" stroke="#435f52" stroke-linecap="round">
+    <circle r="24" fill="#fffaf0" stroke-width="3"/>
+    <path d="M0-19v2M0 19v-2M19 0h-2M-19 0h2" stroke-width="3"/>
+    <path id="hour" d="M0 0V-10" stroke-width="4"/>
+    <path id="minute" d="M0 1V-15" stroke-width="2"/>
+   </g>
    <ellipse fill="#58755a18" cx="213" cy="201" rx="199" ry="11"/>
    <path d="M68 192L39 107l69-44" stroke="#405a50" stroke-width="8" stroke-linejoin="round" fill="none"/>
    <circle cx="39" cy="107" r="8" fill="#d59659"/>
    <path d="M89 93Q78 57 117 53L135 71Z" fill="#386651"/>
-   <path d="M90 93l57 96h119L135 71Z" fill="#f5ca6b" opacity=".2"/>
-   <circle cx="114" cy="82" r="9" fill="#ffd577"/>
+   <path class="beam" d="M90 93l57 96h119L135 71Z" fill="#f5ca6b" opacity=".2"/>
+   <circle class="bulb" cx="114" cy="82" r="9" fill="#ffd577"/>
    <path d="M43 192h51" stroke="#365147" stroke-width="9" stroke-linecap="round"/>
    <rect x="144" y="78" width="128" height="117" rx="36" fill="#9aaa8f"/>
    <g transform="translate(130 14) scale(1.46)">
@@ -79,6 +100,16 @@
     <path fill="none" stroke="#313d46" stroke-width="20" stroke-linecap="round" d="M21 94l-6 18 23 2M77 94l8 14"/>
     <g fill="#df9063"><ellipse class="typing" cx="43" cy="113" rx="11" ry="6"/><ellipse class="typing other" cx="65" cy="112" rx="11" ry="6"/></g>
    </g>
+   <g transform="translate(53 115)">
+    <rect width="105" height="58" rx="5" fill="#334c43"/>
+    <rect x="5" y="5" width="95" height="48" rx="2" fill="#172e28"/>
+    <path d="M15 16h34m-25 8h49m-49 8h30m-39 8h14" stroke="#9ad5b1" stroke-width="3"/>
+    <path d="M54 16h12M58 32h18" stroke="#edb77d" stroke-width="3"/>
+    <path d="M48 58v13M28 71h43" stroke="#526058" stroke-width="6"/>
+    <path fill="#efce85" d="M79 44l21-3 3 17-21 3z"/>
+   </g>
+   <path d="M8 182h61" stroke="#c27855" stroke-width="10"/><path d="M15 172h50" stroke="#668e79" stroke-width="10"/>
+   <path d="M11 182h55M19 172h43" stroke="#f6e8cc" stroke-width="4"/>
    <path d="M178 187h145" stroke="#526058" stroke-width="7" stroke-linecap="round"/>
    <path fill="#25493d" d="M224 183l14-66q1-6 8-6h91q8 0 6 7l-14 69H224Z"/>
    <path fill="#5b8271" d="M230 181l14-65h94l-14 65Z"/>
@@ -107,7 +138,7 @@
  </div>
  <button class="play-build" aria-label="Replay website animation" title="Replay">↻</button>
 </section>
-<button id="sky" aria-label="Dusk colors" aria-pressed="false"><span aria-hidden="true">☼</span> <span>Day</span></button>
+<button id="sky" data-panel="themes" aria-label="Change theme"><span aria-hidden="true">☼</span> <span>Paper</span></button>
 <section id="projects" class="section work-showcase">
  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="project-notch" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.62Q1 .71 .94 .71H.90A.10 .148 0 0 0 .80 .858V.90Q.80 1 .73 1H0Z"/></clipPath></defs></svg>
  <div class="work-heading"><h2>Selected work<span class="accent-dot">.</span></h2>
@@ -328,6 +359,10 @@
 <footer>© 2026 Nickson D Kumar. All rights reserved.<div class="links"><a href="https://www.linkedin.com/in/nickson-d-kumar/" target="_blank" rel="noopener">LinkedIn ↗</a> <a href="https://github.com/Nickson-D-kumar" target="_blank" rel="noopener">GitHub ↗</a> <a href="#home">↑ Top</a></div></footer>
 </main>
 <dialog aria-labelledby="project-title"><button class="close" aria-label="Close details">×</button><div class="detail"></div></dialog>
+<dialog id="studio" aria-labelledby="studio-title">
+ <button class="exit" aria-label="Close panel">×</button>
+ <div id="studio-content"></div>
+</dialog>
 <aside id="mini" aria-label="Mini Nick assistant">
  <section id="guide" hidden aria-label="Chat with Mini Nick">
   <button class="dismiss" aria-label="Close chat">×</button>
@@ -347,6 +382,9 @@
    <use href="#trainer" transform="translate(37 196) scale(1.42 1.28)"/>
    <use href="#trainer" transform="translate(77 196) scale(-1.42 1.28)"/>
    <g class="standing">
+    <g class="accessory audio-set" stroke="#23323c" fill="#e5ad59">
+     <path d="M13 53C2-10 112-13 101 53" stroke-width="7" fill="none"/>
+    </g>
     <path d="M31 96Q5 118 35 137M83 96L95 119" fill="none" stroke="#26333d" stroke-width="18"/>
     <path d="M22 129L34 136" stroke="#d88759" stroke-width="12"/>
     <path d="M16 133L25 123" stroke="#566872" stroke-width="6"/>
@@ -361,6 +399,32 @@
      </g>
     </g>
     <g class="idle-head"><use href="#nick-face" transform="translate(7 3) scale(1 1.07)"/></g>
+    <g class="accessory audio-set" fill="#da9d54" stroke="#283640" stroke-width="4">
+     <rect x="5" y="40" width="16" height="27" rx="7"/><rect x="92" y="40" width="16" height="27" rx="7"/>
+    </g>
+    <g class="accessory drink">
+     <path d="M94 117L79 93" stroke="#cb7853" stroke-width="15"/>
+     <path d="M79 85q22-6 7 11h-7" fill="none" stroke="#b15f36" stroke-width="5"/>
+     <path fill="#d78646" d="M49 78h32v21Q66 107 51 99Z"/>
+     <ellipse cx="65" cy="78" rx="16" ry="3" fill="#884023"/>
+     <path d="M71 90h10" stroke="#efaa76" stroke-width="10"/>
+    </g>
+    <g class="accessory cup">
+     <path d="M92 119L99 90" stroke="#d68960" stroke-width="14"/>
+     <path d="M82 69q-12 18 16 14m14-14q12 18-14 14" fill="none" stroke="#cc8c33" stroke-width="5"/>
+     <path fill="#eab74c" d="M83 62h31q0 22-12 25v10h9v5H85v-5h9V87Q84 83 83 62Z"/>
+     <path fill="#fff4ba" d="M89 66h6l2 14q-6-2-8-14"/>
+    </g>
+    <g class="accessory balls" font-family="monospace" font-size="12" text-anchor="middle">
+     <g><circle cx="14" cy="97" r="14" fill="#ffd877"/><text x="14" y="101">JS</text></g>
+     <g><circle cx="105" cy="95" r="14" fill="#a1d0bf"/><text x="105" y="99">C++</text></g>
+     <g><circle cx="50" cy="109" r="14" fill="#b4cfed"/><text x="50" y="113">CSS</text></g>
+    </g>
+    <g class="accessory letter">
+     <path fill="#fff9e2" stroke="#8c7659" stroke-width="2" d="M15 100H81V142H15Z"/>
+     <path stroke="#92a599" stroke-width="2" d="M25 111H61M25 119H70M25 127H40"/>
+     <g class="pen"><path stroke="#e1a343" stroke-width="6" d="M50 131L97 94"/><path stroke="#d98558" stroke-width="14" d="M93 116L74 112"/></g>
+    </g>
     <g class="work-laptop">
      <path d="M23 123Q25 142 50 140" stroke="#344650" stroke-width="16" fill="none"/>
      <path d="M42 139H62" stroke="#df9264" stroke-width="12"/>
