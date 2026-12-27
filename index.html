@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="nick.css">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="chat.css">
   <script defer src="script.js"></script>
   <script defer src="knowledge.js"></script>
   <script defer src="nick.js"></script>
@@ -365,12 +366,51 @@
 </dialog>
 <aside id="mini" aria-label="Mini Nick assistant">
  <section id="guide" hidden aria-label="Chat with Mini Nick">
-  <button class="dismiss" aria-label="Close chat">×</button>
-  <strong>Mini Nick</strong><small id="mode">Résumé &amp; portfolio</small>
-  <div class="thread" role="log" aria-live="polite"><p>Ask me about Nickson’s work, skills or education. I’ll stay in chat unless you say “go to projects” or “skills ku po”.</p></div>
-  <div class="suggest"><button>About Nickson</button><button>Projects</button><button>Skills</button><button>Contact</button><button>Profiles</button></div>
-  <form id="ask"><input aria-label="Ask Mini Nick" placeholder="Ask about Nickson…" maxlength="500" required autocomplete="off"><button aria-label="Send">↑</button></form>
-  <small id="privacy"></small>
+  <header class="chat-head">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#nick-shirt" transform="translate(5 8) scale(.9)"/><use href="#nick-face" y="6"/></svg>
+   <div><strong>Mini Nick</strong><small id="mode">Résumé &amp; portfolio</small></div>
+   <button id="restart" title="Start a new chat" aria-label="Start a new chat" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9z"/></svg>
+   </button>
+   <button class="dismiss" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </header>
+  <div class="chat-switch" role="group" aria-label="Mini Nick tools">
+   <button aria-pressed="true" data-view="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 8 0 0 1-12 8l-6 2 2-5A9 8 0 1 1 21 11Z"/></svg>Chat</button>
+   <button aria-pressed="false" data-view="showcase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h8l2 3h10v11H2ZM3 5V4h8l2 2h7"/></svg>Projects</button>
+   <button aria-pressed="false" data-view="jump"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8l-2 6-6 2 2-6z"/></svg>Go to</button>
+  </div>
+  <div class="chat-page" id="talk">
+   <div id="hello">
+    <div class="chat-art">
+     <svg viewBox="0 0 360 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="289" cy="74" r="53" fill="#f3c47e"/>
+      <path fill="#729380" d="M0 112Q108 79 190 102T360 72V132H0Z"/>
+      <path fill="#446f60" d="M0 95Q95 129 205 97T360 111V132H0Z"/>
+      <path fill="#183f37" d="M0 117Q193 90 360 119V132H0Z"/>
+      <path d="M229 19v14m-6-7h12m103 19v8m-4-4h8M206 75v8m-4-4h8" stroke="#ffedbf" stroke-width="1.6" stroke-linecap="round"/>
+      <g class="peek"><use href="#nick-shirt" transform="translate(221 12) scale(1.15)"/><use href="#nick-face" transform="translate(221 12) scale(1.15)"/></g>
+      <path d="M223 94h89l-8 43h-74Z" fill="#becfc2" stroke="#eef0d4" stroke-width="2"/>
+      <path d="M260 108l-6 5 6 5m14-10 6 5-6 5m-5-13-5 15" fill="none" stroke="#24473f" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M320 110h21v16q-9 6-20 0Zm20 3q14 0 1 10" stroke="#e49768" fill="#e49768" stroke-width="3"/>
+      <path class="chat-steam" d="M330 105q-6-5 0-11t0-10" fill="none" stroke="#fff0ca" stroke-width="2"/>
+     </svg>
+     <h2>Hey, I’m <em>Mini Nick.</em></h2>
+    </div>
+    <p class="chat-note">Ask me about Nickson in English, Tamil or Tanglish.</p>
+    <div class="suggest">
+     <button>What has Nickson built?</button>
+     <button>What skills does he use?</button>
+     <button>Where did he study?</button>
+    </div>
+   </div>
+   <div class="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
+  </div>
+  <div class="chat-page" id="showcase" hidden></div>
+  <div class="chat-page" id="jump" hidden></div>
+  <div class="compose">
+   <form id="ask"><input aria-label="Ask Mini Nick" placeholder="Ask about Nickson…" maxlength="500" required autocomplete="off"><button aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></form>
+   <small id="privacy"></small>
+  </div>
  </section>
  <span class="greeting">Ask Mini Nick</span>
  <button class="nick" aria-controls="guide" aria-expanded="false" aria-label="Chat with Mini Nick">

@@ -1,5 +1,5 @@
 (() => {
-  const $ = selector => document.querySelector(selector)
+  const $ = (selector,root=document) => root.querySelector(selector)
 
   // Build the preview from the same thumbnails as the gallery.
   const bench = $('.bench')
@@ -53,7 +53,11 @@
     panel.hidden = !open
     nick.setAttribute('aria-expanded',open)
     greeting.hidden = true
-    if (open) { input.focus({preventScroll:true}); log.scrollTop = log.scrollHeight }
+    if (open) {
+      fitChat()
+      if ($('#talk').hidden || matchMedia('(pointer:coarse)').matches) $('.dismiss').focus({preventScroll:true})
+      else input.focus({preventScroll:true})
+    }
   }
   nick.onclick = () => chat(panel.hidden)
   document.addEventListener('keydown', e => {
@@ -68,7 +72,7 @@
     if (e.key === 'Escape' && !panel.hidden) dismiss()
   })
   document.addEventListener('click', e => {
-    if (!mini.contains(e.target) && !panel.hidden) chat(false)
+    if (!e.composedPath().includes(mini) && !panel.hidden) chat(false)
   })
   addEventListener('scroll', () => { if (scrollY > 100) greeting.hidden = true }, {passive:true})
 
@@ -172,12 +176,48 @@
     }
   })
 
+  // Keep the transcript mounted when the visitor previews work or chooses a destination.
+  const talk = $('#talk')
+  const restart = $('#restart')
+  function fitChat() {
+    if (panel.hidden) return
+    const screen = window.visualViewport
+    panel.classList.toggle('compact',(screen?.height || innerHeight)<650)
+    panel.style.setProperty('--available', (screen?.height || innerHeight)+'px')
+    panel.style.setProperty('--inset', Math.max(0, innerHeight-(screen?.offsetTop||0)-(screen?.height||innerHeight))+'px')
+  }
+  window.visualViewport?.addEventListener('resize',fitChat)
+  window.visualViewport?.addEventListener('scroll',fitChat)
+  window.addEventListener('resize',fitChat)
+  function view(id){
+    for(const tab of panel.querySelectorAll('[data-view]')) {
+      const selected = tab.dataset.view===id
+      tab.setAttribute('aria-pressed',selected)
+      $('#'+tab.dataset.view).hidden=!selected
+    }
+    input.placeholder=id==='showcase'?'Ask about a project…':'Ask about Nickson…'
+  }
+  panel.querySelectorAll('[data-view]').forEach(tab=>tab.onclick=()=>view(tab.dataset.view))
+  function tool(text,action,cls=''){
+    const el=document.createElement('button')
+    el.type='button'
+    el.className=cls
+    el.textContent=text
+    el.onclick=action
+    return el
+  }
+  function revealLatest(){
+    if(!talk.hidden) talk.scrollTop=talk.scrollHeight
+  }
   function message(text,user=false) {
+    $('#hello').hidden=true
+    restart.disabled=false
+    view('talk')
     const p = document.createElement('p')
     if (user) p.className = 'user'
     p.textContent = text
     log.append(p)
-    log.scrollTop = log.scrollHeight
+    revealLatest()
     return p
   }
 // Only destinations already published on the page can be opened.
@@ -230,9 +270,36 @@ const facts = window.nickFacts
   const questions = []
   const offline = location.protocol === 'file:'
   const mode = $('#mode')
-  mode.textContent = offline ? 'Local résumé search' : 'Résumé & portfolio'
+  const initialMode = offline ? 'Local résumé search' : 'Résumé & portfolio'
+  mode.textContent = initialMode
   $('#privacy').textContent = offline ? 'Offline preview · AI requires the server.' :
-    'OpenAI may process your last four questions with public portfolio facts. Please avoid private details.'
+    'OpenAI may process your last four questions. Avoid private details.'
+  let request
+  function busy(on){
+    $('#ask button').disabled=on
+    panel.classList.toggle('thinking',on)
+    panel.querySelectorAll('.ask-project,.follow button,.suggest button').forEach(b=>b.disabled=on)
+  }
+  restart.onclick=()=>{
+    request?.abort()
+    request=null
+    questions.length=0
+    log.replaceChildren()
+    input.value=''
+    mode.textContent=initialMode
+    $('#hello').hidden=false
+    view('talk')
+    busy(false)
+    restart.disabled=true
+    input.focus({preventScroll:true})
+  }
+  function followUp(q){
+    const follow=document.createElement('div')
+    follow.className='follow'
+    const next=/skill|design|tech/.test(q)?'Show me Python projects':/project|built|skyguard|roam|library/.test(q)?'What are his skills?':'Tell me about SkyGuard'
+    follow.append(tool(next,()=>answer(next)),tool('Browse projects',()=>view('showcase')))
+    log.append(follow)
+  }
 
   // Only a visitor's command can move the page. Model output is always plain text.
   function navigationCommand(q) {
@@ -269,32 +336,46 @@ const facts = window.nickFacts
   }
 
   async function respond(text,q,named,matches,requested) {
-    const pending = message('Checking the résumé and portfolio…')
-    const send = $('#ask button')
-    send.disabled = true
+    const pending = message('Looking through Nickson’s work')
+    pending.classList.add('pending')
+    const current = new AbortController()
+    request=current
+    busy(true)
     questions.push(text.trim())
     if (questions.length>4) questions.shift()
     try {
       if (offline) throw Error('Offline preview')
       const response = await fetch('/api/mini-nick',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({questions}),signal:AbortSignal.timeout(17000)
+        body:JSON.stringify({questions}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(17000)])
       })
       if (!response.ok) throw Error('Unavailable')
       const data = await response.json()
+      if (request!==current) return
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw Error('Empty answer')
       pending.textContent = data.answer
       mode.textContent = 'OpenAI · Résumé & portfolio'
     } catch {
+      if(request!==current) return
       mode.textContent = offline ? 'Local résumé search' : 'AI unavailable · Local search'
       pending.textContent = localAnswer(q,named,matches)
     } finally {
-      send.disabled = false
+      if(request===current) {
+        pending.classList.remove('pending')
+        request=null
+        busy(false)
+      }
     }
+    const previousView=$('[data-view][aria-pressed=true]',panel).dataset.view
     if (requested.length && !named.length) showLinks(requested)
     else if (/profiles|social links/.test(q)) showLinks(profiles.map(p=>p.link))
     else if (/resume|\bcv\b/.test(q)) showLinks([$('#about a')])
-    log.scrollTop = log.scrollHeight
+    followUp(q)
+    revealLatest()
+    if (!talk.hidden && pending.getBoundingClientRect().top < talk.getBoundingClientRect().top) {
+      talk.scrollTop += pending.getBoundingClientRect().top - talk.getBoundingClientRect().top - 10
+    }
+    view(previousView)
   }
 
   function answer(text) {
@@ -302,6 +383,7 @@ const facts = window.nickFacts
     const q = text.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/[^a-z0-9+#\u0B80-\u0BFF]+/g,' ').replace(/(github|linkedin|instagram|insta|facebook|threads|twitter|skills|projects)(ku|kku|la|ah|oda|ukku)\b/g,'$1 $2').trim()
     if (!text.trim()) return
+    $('.follow',log)?.remove()
     message(text,true)
     input.value = ''
     const requested = profiles.filter(p => p.pattern?.test(q)).map(p=>p.link)
@@ -360,7 +442,7 @@ const facts = window.nickFacts
     } else {
       message('Try “profiles”, “Nickson pathi sollu”, “college”, “résumé”, “awards” or a project like “SkyGuard”.')
     }
-    log.scrollTop = log.scrollHeight
+    revealLatest()
   }
 
   let openTimer
@@ -372,6 +454,63 @@ const facts = window.nickFacts
   addEventListener('touchstart',interrupt,{passive:true})
   document.addEventListener('pointerdown', () => clearTimeout(openTimer))
   document.addEventListener('keydown', () => clearTimeout(openTimer))
-  $('#ask').onsubmit = event => { event.preventDefault(); answer(input.value) }
+  $('#ask').onsubmit = event => {
+    event.preventDefault()
+    if(!input.value.trim()) return
+    answer(input.value)
+    if(!panel.hidden && !talk.hidden) input.focus({preventScroll:true})
+  }
   document.querySelectorAll('.suggest button').forEach(b=>b.onclick=()=>answer(b.textContent))
+
+  const jump = $('#jump')
+  const hint = document.createElement('p')
+  hint.className='chat-note'
+  hint.textContent='Pick a section and I’ll take you there.'
+  jump.append(hint)
+  anchors.forEach((link,i)=>{
+    const destination=tool(link.textContent,()=>{view('talk');visit(link.hash.slice(1))},'jump-item')
+    destination.dataset.index=String(i+1).padStart(2,'0')
+    jump.append(destination)
+  })
+  const socials=tool('Social profiles',()=>{view('talk');showLinks(profiles.map(p=>p.link));revealLatest()},'jump-item')
+  socials.dataset.index='07'
+  jump.append(socials)
+  let projectIndex=0
+  const gallery=$('#showcase')
+  const picture=document.createElement('img')
+  picture.alt=''
+  const counter=document.createElement('span')
+  const heading=document.createElement('h3')
+  const description=document.createElement('p')
+  const previous=tool('←',()=>selectProject(projectIndex-1))
+  const next=tool('→',()=>selectProject(projectIndex+1))
+  previous.setAttribute('aria-label','Previous project')
+  next.setAttribute('aria-label','Next project')
+  const controls=document.createElement('div')
+  controls.className='chat-pager'
+  controls.append(counter,previous,next)
+  heading.setAttribute('aria-live','polite')
+  const askProject=tool('Explain this project',()=>answer('Explain '+heading.textContent),'ask-project')
+  const explore=tool('Open project ↗',()=>{view('talk');openProject(projects[projectIndex])},'explore-project')
+  gallery.append(controls,picture,heading,description,askProject,explore)
+  function selectProject(index){
+    projectIndex=(index+projects.length)%projects.length
+    const project=projects[projectIndex]
+    counter.textContent='Selected work  /  '+String(projectIndex+1).padStart(2,'0')+' of '+projects.length
+    picture.src=$('img',project).src
+    heading.textContent=$('h3',project).textContent
+    description.textContent=$('.work-desc',project).textContent
+    if(motion.matches && !gallery.hidden) picture.animate([{opacity:.5,translate:'5px 0'},{opacity:1,translate:'0 0'}],{duration:210})
+  }
+  selectProject(0)
+  gallery.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight') next.click()
+    if(event.key==='ArrowLeft') previous.click()
+  })
+  let touch
+  picture.addEventListener('touchstart',event=>{touch=event.touches[0].clientX},{passive:true})
+  picture.addEventListener('touchend',event=>{
+    const distance=event.changedTouches[0].clientX-touch
+    if(Math.abs(distance)>42) selectProject(projectIndex-Math.sign(distance))
+  })
 })()
