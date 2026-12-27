@@ -40,7 +40,12 @@ export default async function ask(request) {
         max_output_tokens: 600
       })
     })
-    if (!result.ok) return reply({}, result.status === 429 ? 429 : 502)
+    if (result.status === 429) {
+      const detail = await result.json().catch(() => null)
+      const quota = [detail?.error?.code, detail?.error?.type].includes('insufficient_quota')
+      return reply({reason: quota ? 'quota' : 'busy'}, 429)
+    }
+    if (!result.ok) return reply({}, 502)
     const response = await result.json()
     const answer = response.output?.filter(item => item.type === 'message')
       .flatMap(item => item.content || [])

@@ -28,5 +28,7 @@ test('validates input, grounds replies and handles provider errors without discl
   mock.mock.mockImplementation(async()=>new Response('private error',{status:429}))
   const error = await ask(request(['skills']))
   assert.equal(error.status,429)
-  assert.deepEqual(await error.json(),{})
+  assert.deepEqual(await error.json(),{reason:'busy'})
+  mock.mock.mockImplementation(async()=>Response.json({error:{code:'insufficient_quota',message:'private'}},{status:429}))
+  assert.deepEqual(await (await ask(request(['skills']))).json(),{reason:'quota'})
 })

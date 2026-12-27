@@ -293,10 +293,11 @@ const facts = window.nickFacts
     restart.disabled=true
     input.focus({preventScroll:true})
   }
-  function followUp(q){
+  function followUp(q,retry){
     const follow=document.createElement('div')
     follow.className='follow'
     const next=/skill|design|tech/.test(q)?'Show me Python projects':/project|built|skyguard|roam|library/.test(q)?'What are his skills?':'Tell me about SkyGuard'
+    if(retry) follow.append(tool('Retry AI',retry))
     follow.append(tool(next,()=>answer(next)),tool('Browse projects',()=>view('showcase')))
     log.append(follow)
   }
@@ -341,7 +342,8 @@ const facts = window.nickFacts
     const current = new AbortController()
     request=current
     busy(true)
-    questions.push(text.trim())
+    if(questions.at(-1)!==text.trim()) questions.push(text.trim())
+    let reason=''
     if (questions.length>4) questions.shift()
     try {
       if (offline) throw Error('Offline preview')
@@ -349,6 +351,10 @@ const facts = window.nickFacts
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({questions}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(17000)])
       })
+      if (response.status===429) {
+        const detail=await response.json().catch(()=>null)
+        reason=detail?.reason==='quota'?'quota':'busy'
+      }
       if (!response.ok) throw Error('Unavailable')
       const data = await response.json()
       if (request!==current) return
@@ -357,7 +363,8 @@ const facts = window.nickFacts
       mode.textContent = 'OpenAI · Résumé & portfolio'
     } catch {
       if(request!==current) return
-      mode.textContent = offline ? 'Local résumé search' : 'AI unavailable · Local search'
+      mode.textContent = offline ? initialMode : reason==='busy' ? 'AI busy · Local search' :
+        reason==='quota' ? 'AI quota reached · Local search' : 'Local résumé search'
       pending.textContent = localAnswer(q,named,matches)
     } finally {
       if(request===current) {
@@ -370,7 +377,10 @@ const facts = window.nickFacts
     if (requested.length && !named.length) showLinks(requested)
     else if (/profiles|social links/.test(q)) showLinks(profiles.map(p=>p.link))
     else if (/resume|\bcv\b/.test(q)) showLinks([$('#about a')])
-    followUp(q)
+    followUp(q,!offline && reason==='busy' ? ()=>{
+      $('.follow',log)?.remove()
+      respond(text,q,named,matches,requested)
+    } : null)
     revealLatest()
     if (!talk.hidden && pending.getBoundingClientRect().top < talk.getBoundingClientRect().top) {
       talk.scrollTop += pending.getBoundingClientRect().top - talk.getBoundingClientRect().top - 10
@@ -386,6 +396,19 @@ const facts = window.nickFacts
     $('.follow',log)?.remove()
     message(text,true)
     input.value = ''
+    if (/^(?:hi+|hey+|hello+|hai+|vanakkam|வணக்கம்|good morning|good evening|good afternoon|how are you)(?: (?:there|bro|mini nick|nick|how are you))*$/.test(q)) {
+      message(q.startsWith('வணக்கம்') ? 'வணக்கம்! நான் மினி நிக். நிக்சனின் திறமைகள் அல்லது திட்டங்கள் பற்றி கேளுங்கள்.' :
+        'Hey! I’m Mini Nick. Want a quick intro to Nickson, a look at his skills, or a tour of his projects?')
+      const choices=document.createElement('div')
+      choices.className='follow'
+      for(const [label,prompt] of [['Quick intro','Who is Nickson?'],['Skills','What are his skills?']]){
+        choices.append(tool(label,()=>answer(prompt)))
+      }
+      choices.append(tool('Browse projects',()=>view('showcase')))
+      log.append(choices)
+      revealLatest()
+      return
+    }
     const requested = profiles.filter(p => p.pattern?.test(q)).map(p=>p.link)
     const wordsInQuery = new Set(q.split(" "))
     const named = projects.filter(card => {
