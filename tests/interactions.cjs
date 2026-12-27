@@ -20,11 +20,13 @@ await click('.hot.mug')
 await click('#hello .tour-link:last-child')
 await p.waitForSelector('#studio[open]')
 await click('.exit')
+await p.locator('.work-filters button').last().click()
 await click('.nick')
 await click('#hello .tour-link')
 for(const id of ['home','projects','about','skills','awards','contact']){
  await p.waitForSelector('#nick-tour p:text("Guided answer")')
  assert(p.url().endsWith('#'+id))
+ if(id==='projects') assert.equal(await p.locator('.work-card:not([hidden])').count(),10)
  await click('#nick-tour button:nth-of-type(2)')
 }
 assert(!await p.isVisible('#nick-tour'))

@@ -522,6 +522,7 @@ const facts = window.nickFacts
   ]
   let tourRequest, position=0
   function endTour(){
+    if(!tour.hidden) stopSwing()
     tourRequest?.abort()
     tour.hidden=true
   }
@@ -535,6 +536,7 @@ const facts = window.nickFacts
     position=i
     const [id,summary]=stops[i]
     const label=anchors.find(a=>a.hash==='#'+id).textContent
+    if(id==='projects') filters[0].click()
     visit(id)
     tour.hidden=false
     step.textContent='Mini Nick  ·  '+(i+1)+' / '+stops.length+'  ·  '+label
@@ -544,10 +546,13 @@ const facts = window.nickFacts
     forward.focus({preventScroll:true})
     if(offline)return
     const controller=tourRequest=new AbortController()
+    const topic=id==='projects'
+      ? 'Describe NEC Alumni Automation and SkyGuard AI by name, focusing on their purposes without quoting any project totals.'
+      : 'Guide me through Nickson’s '+id+' section.'
     try{
       const response=await fetch('/api/mini-nick',{method:'POST',headers:{'Content-Type':'application/json'},
         signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]),
-        body:JSON.stringify({questions:['Guide me through Nickson’s '+id+' section in one friendly sentence under 30 words.']})})
+        body:JSON.stringify({questions:[topic+' Use one friendly sentence under 30 words.']})})
       if(!response.ok)return
       const data=await response.json()
       if(!controller.signal.aborted && typeof data.answer==='string' && data.answer.trim()) narration.textContent=data.answer
