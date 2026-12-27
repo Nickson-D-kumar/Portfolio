@@ -25,9 +25,11 @@ async function test(){
      await p.screenshot({path:'../d-ink'+width+'.png',clip:{x:width*.11,y:220,width:width*.78,height:310}})
    }
    await p.waitForSelector('#signature-intro',{state:'detached'})
-   await p.waitForSelector('.clay-nick[data-ready]',{state:'attached'})
+   await p.waitForSelector('.nick > svg')
    await p.locator('.scene').scrollIntoViewIfNeeded()
    await p.waitForSelector('.clay-desk[data-ready]')
+   assert.equal(await p.locator('.nick canvas').count(),0)
+   assert.equal(await p.locator('.nick > svg').first().evaluate(el=>getComputedStyle(el).visibility),'visible')
    await shot('.scene','desk')
    await shot('.nick','nick')
    await click('.hot.clock-door')

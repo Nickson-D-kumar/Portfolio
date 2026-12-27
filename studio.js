@@ -724,6 +724,6 @@
   })
   installEdition({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,go,brief,showProject})
   installDetails({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,hotspot,go,flows})
-  installDepth({$,all,make,button,commands,openPanel,studio,content,mini,nick,scene,go})
+  installDepth({$,all,make,button,commands,openPanel,studio,content,mini,scene,go})
   const {jobMatch}=installExtras({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,showProject})
 })()

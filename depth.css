@@ -42,12 +42,12 @@
 /* Clay views only replace the illustration once a frame is available. */
 .clay{display:block;width:100%;opacity:0}
 .clay[data-ready]{opacity:1}
-.clay-nick,.clay-desk{position:absolute;inset:0;height:100%;pointer-events:none}
+.clay-desk{position:absolute;inset:0;height:100%;pointer-events:none}
 .nick{position:relative}
-.clay-nick{visibility:hidden}
+
 #mini:not([data-action],.wet,.inspecting,.perched,.floating,.dragging,.at-end) .nick[aria-expanded=false]:has(.clay[data-ready])>svg{visibility:hidden}
-#mini:not([data-action],.wet,.inspecting,.perched,.floating,.dragging,.at-end) .nick[aria-expanded=false] .clay-nick[data-ready]{visibility:visible}
-#mini.travel .clay-nick,#mini.gliding .clay-nick{display:none}
+
+
 .scene:has(.clay[data-ready])>svg{opacity:0}
 .scene .hot{z-index:1}
 .room-stage,.room-stage+.orbit{grid-column:1/-1;min-width:0}
@@ -83,7 +83,7 @@
 
 .pen-shade{position:absolute;top:0;left:0;width:5em;height:47em;margin-top:-47em;background:#53391238;transform-origin:0 100%;filter:blur(3em);border-radius:100%;pointer-events:none}
 #signature-intro[open]{animation:none}
-.clay-desk,.clay-nick,.clay-shelf{filter:drop-shadow(0 5px 5px #37281014)}
+.clay-desk,.clay-shelf{filter:drop-shadow(0 5px 5px #37281014)}
 .scene:has(.clay[data-ready]) .hot.mug{left:24%;top:57%}
 .scene:has(.clay[data-ready]) .hot.monitor{left:8%;top:46%;width:16%;height:21%}
 .scene:has(.clay[data-ready]) .hot.books{top:64%;width:16%;height:23%}

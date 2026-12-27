@@ -136,7 +136,7 @@ function enhanceProject({viewer,device,tools,xray,rows,info,groups,inspect,magni
   info.setAttribute('aria-live','polite')
 }
 
-function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,nick,scene,go}){
+function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,scene,go}){
   paperTilt($('.portrait'),10)
   const facts=window.nickFacts
   const pdf=$('.actions [download]')
@@ -248,10 +248,6 @@ function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,
       cancelAnimationFrame(raf)
       model=null
     }
-    if(type==='nick'){
-      parent.addEventListener('pointerenter',()=>{if(motion.matches){yaw=16;draw()}})
-      parent.addEventListener('pointerleave',()=>{yaw=0;draw()})
-    }
     const observer=new IntersectionObserver(([entry])=>{
       if(entry.isIntersecting){
         visible.add(rebuild)
@@ -274,7 +270,6 @@ function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,
   }
   if(location.protocol==='file:'||!window.WebGL2RenderingContext)return
   const refresh=()=>visible.forEach(rebuild=>rebuild())
-  mount(nick,'nick')
   mount(scene,'desk')
   const shelf=make('div',undefined,'shelf')
   $('#awards>div').append(shelf)

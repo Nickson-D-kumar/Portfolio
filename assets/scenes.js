@@ -235,11 +235,10 @@ export function model(canvas,type,palette){
   }
   const scene=new T.Scene(),root=node(scene)
   const [height,center,angle,elevation]={
-    nick:[3.16,1.49,-.19,.07],desk:[4.31,1.47,-.034,.19],
+    desk:[4.31,1.47,-.034,.19],
     room:[10.82,.86,-.58,.48],shelf:[3.13,.94,-.11,.19]
   }[type]
-  if(type==='nick'){nick(root,palette);shade(root,0,0,0,.6,.42)}
-  else if(type==='shelf')shelf(root)
+  if(type==='shelf')shelf(root)
   else desk(root,palette,type==='room')
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,100)
   camera.position.set(0,center+20*Math.sin(elevation),20*Math.cos(elevation))
@@ -259,7 +258,7 @@ export function model(canvas,type,palette){
     const scale=Math.min(window.devicePixelRatio||1,1.75,1000/w)
     const width=Math.round(w*scale),depth=Math.round(h*scale)
     if(canvas.width!==width||canvas.height!==depth){canvas.width=width;canvas.height=depth}
-    const view=Math.max(height,({room:13,shelf:8,desk:8.6,nick:1.78}[type])*h/w)
+    const view=Math.max(height,({room:13,shelf:8,desk:8.6}[type])*h/w)
     camera.top=view/2;camera.bottom=-view/2
     camera.right=view*w/h/2;camera.left=-camera.right
     camera.updateProjectionMatrix()
