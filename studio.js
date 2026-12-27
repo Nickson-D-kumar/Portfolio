@@ -53,7 +53,7 @@
       option.setAttribute('aria-pressed',name === document.documentElement.dataset.theme)
       swatches.append(option)
     }
-    content.append(swatches)
+    content.append(swatches,audioOptions)
   }
   function showProject(card) {
     studio.close()
@@ -88,6 +88,7 @@
   const go = id => { studio.close(); anchors.find(a=>a.hash==='#'+id)?.click() }
   const commands = [
     ['Recruiter mode',brief],['Ask Mini Nick',()=>$('.nick').click()],
+    ['Headphone music',()=>{chooseTheme();chooseTrack.focus()}],
     ['Download résumé',()=>$('.actions [download]').click()],
     ['Open GitHub',()=>window.open($('.profile-link').href,'_blank','noopener')],
     ['Whoami',()=>go('about')],['Show projects',()=>go('projects')],
@@ -194,11 +195,18 @@
   hotspot(button('',palette,'hot monitor'),'Monitor · Commands')
   hotspot(button('',()=>go('projects'),'hot computer'),'Laptop · Projects')
   hotspot(button('',chooseTheme,'hot plant'),'Plant · Themes')
+  let lastNight
   function clock() {
     const [hour,minute] = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).split(':').map(Number)
     $('#hour').setAttribute('transform','rotate('+(hour*30+minute/2)+')')
     $('#minute').setAttribute('transform','rotate('+minute*6+')')
-    scene.classList.toggle('night',hour<6 || hour>=18)
+    const night=hour<6 || hour>=18
+    if (night===lastNight) return
+    lastNight=night
+    scene.classList.toggle('night',night)
+    $('#mini').classList.toggle('night',night)
+    scene.classList.toggle('unlit',!night)
+    lamp.setAttribute('aria-pressed',String(night))
   }
   clock()
   setInterval(clock,15000)
@@ -234,45 +242,189 @@
   window.addEventListener('scroll',trackJourney,{passive:true})
   window.addEventListener('resize',trackJourney)
   trackJourney()
+// One foreground activity at a time. Only settled sections trigger a performance.
   const mini = $('#mini'), nick = $('.nick'), greeting = $('.greeting')
-  const active = () => !mini.classList.contains('travel') && $('#guide').hidden && !document.querySelector('dialog[open]')
-  let activityTimer,coffeeTimer,musicTimer
+  const actions = { projects:'demo', skills:'juggle', awards:'trophy', contact:'write' }
+  const lengths = { demo:5400, juggle:3800, trophy:3300, write:3400 }
+  const originalTitle = document.title
+  const idleStates = ['coffee','music','sleep','wake']
+  let activityTimer, coffeeTimer, musicTimer, sleepTimer, settleTimer, wakeTimer
+  let asleep = false, previousSection, initial = true
+  const active = () => !mini.classList.contains('travel') && $('#guide').hidden &&
+    !document.querySelector('dialog[open]') && !asleep
+  function finish() {
+    clearTimeout(activityTimer)
+    delete mini.dataset.action
+  }
   function act(action,duration=3200) {
     if (!active() || !motion.matches) return
     clearTimeout(activityTimer)
     mini.dataset.action=action
-    activityTimer=setTimeout(()=>delete mini.dataset.action,duration)
+    activityTimer=setTimeout(finish,duration)
   }
-  function idle(){
+  function clearIdle(){
     clearTimeout(coffeeTimer)
     clearTimeout(musicTimer)
-    if (['coffee','music','sleep'].includes(mini.dataset.action)) delete mini.dataset.action
-    coffeeTimer=setTimeout(()=>act('coffee',4800),15000)
-    musicTimer=setTimeout(()=>act('music',7500),30000)
+    clearTimeout(sleepTimer)
   }
-  for (const ev of ['pointerdown','keydown','scroll','pointermove']) document.addEventListener(ev,idle,{passive:true})
-  idle()
-  const originalTitle=document.title
-  document.addEventListener('visibilitychange',()=>{
-    document.title=document.hidden?'Mini Nick is on a break…':originalTitle
-    if(document.hidden) act('sleep',600000)
-    else {
-      if(mini.dataset.action==='sleep') setTimeout(idle,1100)
-      else idle()
+  function idle(){
+    clearIdle()
+    if (!active() || !motion.matches) return
+    if (idleStates.includes(mini.dataset.action)) finish()
+    coffeeTimer=setTimeout(()=>act('coffee',4800),15000)
+    musicTimer=setTimeout(()=>act('music',7000),30000)
+    sleepTimer=setTimeout(()=>{
+      if(!active() || !motion.matches)return
+      finish()
+      greeting.hidden=true
+      mini.dataset.action='sleep'
+    },60000)
+  }
+  function currentSection(){
+    // The top reading line decides, not the next heading peeking into view.
+    if (scrollY+innerHeight >= document.documentElement.scrollHeight-3) return 'contact'
+    const line = Math.min(170, innerHeight*.32)
+    return sections.findLast(section=>section.getBoundingClientRect().top<=line)?.id || 'home'
+  }
+  function enterSection(){
+    if(!active()) return
+    const id = currentSection()
+    if(id===previousSection) return
+    previousSection=id
+    finish()
+    if(initial && id==='home'){
+      greeting.textContent=store.get('visited')?'Welcome back!':'Hi, I’m Mini Nick!'
+      greeting.hidden=false
+      act('walk',2200)
+      setTimeout(()=>{
+        if(active() && scrollY<90) greeting.textContent='Ask Mini Nick'
+      },2400)
+    } else if(actions[id]) {
+      greeting.hidden=true
+      act(actions[id],lengths[actions[id]])
     }
+    initial=false
+    store.set('visited','1')
+  }
+  function settle(){
+    clearTimeout(settleTimer)
+    settleTimer=setTimeout(enterSection,135)
+  }
+  function suspend(){
+    clearTimeout(settleTimer)
+    clearIdle()
+    finish()
+  }
+  function sync(){
+    if(!active()){
+      if(!asleep) suspend()
+      if(mini.classList.contains('travel')) previousSection=null
+      return
+    }
+    idle()
+    settle()
+  }
+  new MutationObserver(sync).observe(mini,{attributes:true,attributeFilter:['class']})
+  new MutationObserver(sync).observe($('#guide'),{attributes:true,attributeFilter:['hidden']})
+  all('dialog').forEach(dialog=>new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']}))
+  for(const ev of ['pointerdown','keydown','pointermove','wheel','touchstart']){
+    document.addEventListener(ev,idle,{passive:true})
+  }
+  addEventListener('scroll',()=>{idle();settle()},{passive:true})
+  addEventListener('resize',settle)
+  // Avoid two competing scrolls when a deep link is reloaded mid-swing.
+  const linked=sections.find(section=>'#'+section.id===location.hash)
+  if(linked) {
+    window.history.scrollRestoration='manual'
+    document.documentElement.style.scrollBehavior='auto'
+  }
+  addEventListener('pageshow',event=>{
+    if(linked && !event.persisted) {
+      // Mobile text can reflow when the local fonts finish loading.
+      const cancel = new AbortController()
+      const follow = () => {
+        if(!cancel.signal.aborted && location.hash==='#'+linked.id)
+          linked.scrollIntoView({behavior:'instant'})
+      }
+      for(const type of ['pointerdown','touchstart','wheel','keydown']){
+        addEventListener(type,()=>cancel.abort(),{once:true,passive:true,signal:cancel.signal})
+      }
+      follow()
+      document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+        follow()
+        cancel.abort()
+        window.history.scrollRestoration='auto'
+        document.documentElement.style.removeProperty('scroll-behavior')
+      }))
+    }
+    settle()
   })
-  if(store.get('visited')) greeting.textContent='Welcome back!'
-  store.set('visited','1')
-  const seen = new Set()
-  const activity = new IntersectionObserver(entries=>{
-    for(const e of entries){
-      if(!e.isIntersecting || seen.has(e.target) || !active())continue
-      const key=e.target.closest('section').id
-      seen.add(e.target)
-      act(({projects:'demo',skills:'juggle',awards:'trophy',contact:'write'})[key])
-    }
-  },{rootMargin:'-5% 0px -18% 0px'})
-  all('#projects h2,#skills h2,#awards h2,#contact h2').forEach(h=>activity.observe(h))
+  motion.addEventListener('change',()=>{suspend();sync()})
+  function rest(){
+    clearTimeout(wakeTimer)
+    if(asleep) return
+    asleep=true
+    suspend()
+    greeting.hidden=true
+    document.title='Mini Nick is on a break…'
+    mini.dataset.action='sleep'
+  }
+  function wake(){
+    if(document.hidden || !asleep) return
+    document.title=originalTitle
+    clearTimeout(wakeTimer)
+    wakeTimer=setTimeout(()=>{
+      asleep=false
+      finish()
+      sync()
+    },motion.matches?1150:0)
+  }
+  document.addEventListener('visibilitychange',()=>document.hidden?rest():wake())
+  window.addEventListener('blur',rest)
+  window.addEventListener('focus',wake)
+  window.addEventListener('pagehide',rest)
+  window.addEventListener('pageshow',wake)
+  if(document.hidden)rest()
+  else sync()
+
+// Audio is opt-in, stays on this device and stops with the headphone pose.
+  const music = new Audio()
+  music.volume = .3
+  const musicLabel = make('label','Headphone break · Optional local music')
+  const chooseTrack = make('input')
+  chooseTrack.type = 'file'
+  chooseTrack.accept = 'audio/*'
+  const trackStatus = make('small','Select a track for a 7-second preview after 30 seconds idle. Nothing is uploaded.')
+  trackStatus.setAttribute('role','status')
+  const removeTrack = button('Remove track',()=>{
+    music.pause()
+    if (music.src) URL.revokeObjectURL(music.src)
+    music.removeAttribute('src')
+    chooseTrack.value=''
+    removeTrack.hidden=true
+    trackStatus.textContent='Silent headphone animation.'
+  },'next-case')
+  removeTrack.hidden=true
+  chooseTrack.onchange=()=>{
+    const file=chooseTrack.files[0]
+    if(!file) return
+    if(music.src) URL.revokeObjectURL(music.src)
+    music.src=URL.createObjectURL(file)
+    music.preload='metadata'
+    removeTrack.hidden=false
+    trackStatus.textContent='Ready for the next headphone break.'
+  }
+  musicLabel.append(chooseTrack)
+  const audioOptions=make('div')
+  audioOptions.style.marginTop='1.5rem'
+  audioOptions.append(musicLabel,trackStatus,removeTrack)
+  new MutationObserver(()=>{
+    if(mini.dataset.action==='music' && music.src && !asleep){
+      music.currentTime=0
+      music.play().catch(()=>{trackStatus.textContent='Audio unavailable. Choose a supported track or allow playback.'})
+    }else music.pause()
+  }).observe(mini,{attributes:true,attributeFilter:['data-action']})
+
   let taps=0, reset
   nick.addEventListener('click',()=>{
     clearTimeout(reset)
