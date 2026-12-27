@@ -188,7 +188,7 @@
         passenger.setAttribute('transform',`translate(${point.x} ${handY}) rotate(${drift*16*(1-drop)})`)
         const retract=clamp(release*2)
         const endY=py+52*s*(1-retract)
-        for(const line of ropes)line.setAttribute('d',`M${px} ${py} Q${px-7*s*drift} ${(py+endY)/2} ${px} ${endY}`)
+        for(const line of ropes)line.setAttribute('d',`M${px} ${py} Q${px-7*s*drift*(1-retract)} ${(py+endY)/2} ${px} ${endY}`)
       }
       const tail=[]
       for(let i=0;i<=12;i++){
