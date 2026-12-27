@@ -190,35 +190,40 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
 
   // The recognition dialog clones the award, so update both copies.
   if(location.protocol!=='file:'){
-    let pending=false,last=0
-    async function refreshSolved(){
-      if(document.hidden||pending||Date.now()-last<45000)return
-      pending=true
-      last=Date.now()
-      try{
-        const response=await fetch('/api/leetcode',{signal:AbortSignal.timeout(9000)})
-        if(!response.ok)return
-        const {username,counts}=await response.json()
-        if(!username||!counts)return
-        for(const total of all('.lc-total')){
-          total.textContent=counts.All.toLocaleString('en-US')
-          const heading=total.closest('h3')
-          heading.parentElement.querySelector('.award-open')?.setAttribute('aria-label','View '+heading.textContent)
-        }
-        for(const line of all('.lc-stats')){
-          const profile=make('a','Profile ↗')
-          profile.href='https://leetcode.com/u/'+encodeURIComponent(username)+'/'
-          profile.target='_blank'
-          profile.rel='noopener noreferrer'
-          line.replaceChildren('Easy '+counts.Easy+' · Medium '+counts.Medium+' · Hard '+counts.Hard+' · ',profile)
-          line.hidden=false
-        }
-      }catch{/* Keep the last known total when offline. */}
-      finally{pending=false}
+    for(const service of ['skillrack','leetcode']){
+      let pending=false,last=0
+      async function refreshSolved(){
+        if(document.hidden||pending||Date.now()-last<45000)return
+        pending=true
+        last=Date.now()
+        try{
+          const response=await fetch('/api/'+service,{signal:AbortSignal.timeout(9000)})
+          if(!response.ok)return
+          const {username,counts,solved}=await response.json()
+          const skillrack=service==='skillrack'
+          const value=skillrack?solved:counts?.All
+          if(!Number.isSafeInteger(value)||value<0)return
+          for(const total of all(skillrack?'.sr-total':'.lc-total')){
+            total.textContent=value.toLocaleString('en-US')
+            const heading=total.closest('h3')
+            heading.parentElement.querySelector('.award-open')?.setAttribute('aria-label','View '+heading.textContent)
+          }
+          if(skillrack||!username)return
+          for(const line of all('.lc-stats')){
+            const profile=make('a','Profile ↗')
+            profile.href='https://leetcode.com/u/'+encodeURIComponent(username)+'/'
+            profile.target='_blank'
+            profile.rel='noopener noreferrer'
+            line.replaceChildren('Easy '+counts.Easy+' · Medium '+counts.Medium+' · Hard '+counts.Hard+' · ',profile)
+            line.hidden=false
+          }
+        }catch{/* Keep the last known total when offline. */}
+        finally{pending=false}
+      }
+      refreshSolved()
+      setInterval(refreshSolved,60000)
+      document.addEventListener('visibilitychange',refreshSolved)
     }
-    refreshSolved()
-    setInterval(refreshSolved,60000)
-    document.addEventListener('visibilitychange',refreshSolved)
   }
 
   const sky=$('.daylight',scene)

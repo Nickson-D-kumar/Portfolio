@@ -1,0 +1,20 @@
+export const config = {path:'/api/skillrack'}
+const profile='https://www.skillrack.com/faces/resume.xhtml?id=493309&key=f461def1fa02ed953d50b19ba1a8d709748f750d'
+
+export default async function skillrack(){
+  const unavailable=()=>Response.json({available:false},{headers:{'Cache-Control':'no-store'}})
+  try{
+    const response=await fetch(profile,{signal:AbortSignal.timeout(7000)})
+    if(!response.ok)return unavailable()
+    const html=await response.text()
+    // Read the value paired with this label, never a nearby rank or medal.
+    const match=html.match(/<div\s+class=["']value["']>\s*(?:<i\b[^>]*>\s*<\/i>)?\s*(\d+|\d{1,3}(?:,\d{3})+)\s*<\/div>\s*<div\s+class=["']label["']>\s*PROGRAMS\s+SOLVED\s*<\/div>/i)
+    if(!match)return unavailable()
+    const solved=Number(match[1].replaceAll(',',''))
+    if(!Number.isSafeInteger(solved))return unavailable()
+    return Response.json({solved},{headers:{
+      'Cache-Control':'public, max-age=0, must-revalidate',
+      'Netlify-CDN-Cache-Control':'public, s-maxage=45'
+    }})
+  }catch{return unavailable()}
+}
