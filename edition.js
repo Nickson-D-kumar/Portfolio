@@ -19,9 +19,9 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     const line=$('path',ink),pen=$('.fountain',ink)
     const signer=$('.signer',ink)
     const length=line.getTotalLength()
-    const writingMs=1850
+    const writingMs=2000, holdMs=1000, shrinkMs=800
     const signedAt=90+writingMs
-    let start
+    let start,finishedAt
     let frame,leaving=false
     const events=new AbortController()
     function close(){
@@ -40,7 +40,6 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
       if(!motion.matches)return close()
       if(start===undefined){
         start=now
-        setTimeout(close,signedAt+1740)
       }
       const elapsed=now-start
       const t=Math.min(1,Math.max(0,(elapsed-90)/writingMs))
@@ -49,20 +48,22 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
       pen.setAttribute('transform','translate('+pt.x+' '+pt.y+')')
       const cap=Math.min(1,Math.max(0,(elapsed-signedAt)/230))
       signer.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+220)/160))*(1-Math.max(0,cap-.8)*5)
-      cover.style.opacity=cap>0?1:0
+      cover.style.opacity=cap>0?Math.min(1,(1-cap)*5):0
       cover.setAttribute('transform','translate('+(16*(1-cap))+' '+(-12*(1-cap))+')')
       pen.style.opacity=1-cap
       if(t===1)pen.setAttribute('transform','translate('+(pt.x+cap*8)+' '+(pt.y-cap*12)+') rotate('+cap*14+')')
-      role.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+280)/310))
-      if(elapsed<signedAt+290){frame=requestAnimationFrame(draw);return}
+      role.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+310)/310))
+      if(t===1 && finishedAt===undefined)finishedAt=now
+      if(t<1 || now-finishedAt<holdMs){frame=requestAnimationFrame(draw);return}
       if(leaving)return
       leaving=true
       const a=ink.getBoundingClientRect(),b=mark.getBoundingClientRect()
       const dx=b.x+b.width/2-a.x-a.width/2,dy=b.y+b.height/2-a.y-a.height/2
       role.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'})
-      intro.animate([{backgroundColor:getComputedStyle(intro).backgroundColor},{backgroundColor:'transparent'}],{delay:340,duration:340,fill:'forwards'})
+      intro.animate([{backgroundColor:getComputedStyle(intro).backgroundColor},{backgroundColor:'transparent'}],{delay:shrinkMs/2,duration:shrinkMs/2,fill:'forwards'})
       ink.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+b.width/a.width+')'}],
-        {duration:680,fill:'forwards',easing:'cubic-bezier(.66,.02,.25,1)'}).onfinish=close
+        {duration:shrinkMs,fill:'forwards',easing:'cubic-bezier(.58,0,.22,1)'}).onfinish=close
+      setTimeout(close,shrinkMs+500)
     }
     intro.tabIndex=-1
     intro.showModal()
