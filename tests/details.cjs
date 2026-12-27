@@ -1,0 +1,92 @@
+// Build first. Pass LIVE=1 to check the published assets. Location and weather are simulated.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+async function run(){
+  const browser=await chromium.launch({channel:'chrome',args:['--disable-gpu']})
+  const server=require('node:http').createServer((req,res)=>{
+    const file=path.resolve(__dirname,'../dist','.'+decodeURIComponent(req.url))
+    const types={'.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.vcf':'text/vcard','.html':'text/html; charset=utf-8','.pdf':'application/pdf'}
+    if(!file.startsWith(path.resolve(__dirname,'../dist')+path.sep)){res.writeHead(403);return res.end()}
+    res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream')
+    require('node:fs').createReadStream(file).on('error',()=>{res.writeHead(404);res.end()}).pipe(res)
+  })
+  if(!process.env.LIVE)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  try{
+    for(const width of [1366,390]){
+      const p=await browser.newPage({viewport:{width,height:830},permissions:['geolocation'],geolocation:{latitude:8.76,longitude:78.13}})
+      const errors=[]
+      p.on('pageerror',e=>errors.push(e.message))
+      p.setDefaultTimeout(6000)
+      const base=process.env.LIVE?'https://nicksondkumar.netlify.app':'http://127.0.0.1:'+server.address().port
+      await p.route('https://api.open-meteo.com/**',r=>r.fulfill({json:{current:{temperature_2m:28,weather_code:63}}}))
+      await p.goto(base+'/index.html',{waitUntil:'domcontentloaded',timeout:30000})
+      const click=s=>p.locator(s).first().click()
+      const action=name=>p.waitForSelector('#mini[data-action="'+name+'"]',{timeout:3500})
+      const shot=async(sel,name)=>{if(process.env.SHOTS)await p.locator(sel).first().screenshot({path:'../'+name+width+'.png'})}
+      await p.waitForTimeout(2500)
+      await click('.snap')
+      await action('photo')
+      await shot('.mastline','signature')
+      await p.locator('.nick').dblclick()
+      await action('five')
+      assert(await p.locator('.nick .hello-hand').isVisible())
+      const box=await p.locator('.nick').boundingBox()
+      await p.mouse.move(box.x+20,box.y+25)
+      await p.mouse.down()
+      await p.mouse.move(68,235,{steps:7})
+      await p.mouse.up()
+      assert((await p.locator('.nick').boundingBox()).x<100)
+      assert(!await p.isVisible('#guide'))
+      await p.keyboard.press('Control+k')
+      await p.fill('#studio-content input','Reset Mini Nick')
+      await p.keyboard.press('Enter')
+      assert((await p.locator('.nick').boundingBox()).x>width-110)
+      const [resume]=await Promise.all([p.waitForEvent('download'),click('.actions [download]')])
+      assert(resume.suggestedFilename().endsWith('.pdf'))
+      await action('deliver')
+      await click('.hot.clock-door')
+      await shot('#studio','room')
+      assert.equal(await p.locator('.room-map button:not(.desk-view)').count(),6)
+      await click('.exit')
+      await click('.hot.window-view')
+      await click('#studio .btn')
+      await p.waitForSelector('[data-weather=rain]')
+      await click('.exit')
+      await click('.hot.plant')
+      await click('.swatches button:nth-child(2)')
+      await action('paint')
+      await p.mouse.move(2,2)
+      await p.locator('.work-card').first().scrollIntoViewIfNeeded()
+      await p.waitForTimeout(1700)
+      await p.locator('.work-art').first().hover()
+      await action('watch')
+      await shot('.nick','watch')
+      for(const card of await p.locator('.work-card').all()){
+        await card.locator('.work-arrow').evaluate(b=>b.click())
+        await p.locator('.build-map summary').evaluate(el=>el.click())
+        for(const item of await p.locator('.stage-list button').all()){
+          await item.evaluate(el=>el.click())
+          assert((await p.innerText('.stage-copy p')).length>4)
+        }
+        await p.keyboard.press('Escape')
+      }
+      await click('.award-open')
+      await p.waitForSelector('.stamp')
+      await click('.exit')
+      await click('#contact .quiet-link')
+      await click('.visiting')
+      await p.waitForTimeout(600)
+      await shot('#studio','vcard')
+      assert(await p.locator('.reverse img').evaluate(i=>i.naturalWidth>0))
+      const [vcard]=await Promise.all([p.waitForEvent('download'),click('#studio [download]')])
+      assert(require('fs').readFileSync(await vcard.path(),'utf8').startsWith('BEGIN:VCARD'))
+      await click('.exit')
+      assert.deepEqual(errors,[])
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+      console.log(width,'passed',base)
+      await p.close()
+    }
+  }finally{server.close();await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

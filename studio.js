@@ -21,12 +21,14 @@
   const content = $('#studio-content')
   const themes = {Paper:'#faf9f5', Dusk:'#ffdfc6', Midnight:'#192437', Blueprint:'#255580', Retro:'#efc478', Sketchbook:'#e8e1d5'}
   function theme(name) {
+    const previous=document.documentElement.dataset.theme
     if (!Object.hasOwn(themes,name)) name = 'Paper'
     document.documentElement.dataset.theme = name
     document.body.classList.toggle('dusk', name === 'Dusk')
     $('#sky span:last-child').textContent = name
     $('#sky span:first-child').textContent = ['Dusk','Midnight'].includes(name) ? '☾' : '☼'
     store.set('theme',name)
+    if(previous && previous!==name) requestAnimationFrame(()=>act('paint',1450))
   }
   theme(store.get('theme'))
   function openPanel(title) {
@@ -259,7 +261,7 @@
   const idleStates = ['coffee','music','sleep','wake']
   let activityTimer, coffeeTimer, musicTimer, sleepTimer, settleTimer, wakeTimer
   let asleep = false, previousSection, initial = true
-  const active = () => !mini.classList.contains('travel') && $('#guide').hidden &&
+  const active = () => !mini.matches('.travel,.gliding,.dragging') && $('#guide').hidden &&
     !document.querySelector('dialog[open]') && !asleep
   function finish() {
     clearTimeout(activityTimer)
@@ -672,4 +674,5 @@
     drawer.classList.remove('expanded')
     showCase(e.detail)
   })
+  installDetails({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,hotspot,go,flows})
 })()

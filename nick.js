@@ -117,7 +117,7 @@
     if(from.bottom<0 || from.top>h || h<270)return
     const s=Math.min(home.height/148,w/470,h/430,1)
     const x0=home.left+home.width/2+25*s, y0=home.bottom-148*s
-    const right=w-88*s,left=98*s,top=115*s,bottom=y0-62*s
+    const right=w-88*s,left=98*s,top=115*s,bottom=h-220*s
     const mid=(left+right)/2
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
     svg.classList.add('flight')
@@ -152,7 +152,7 @@
       C${right} ${bottom} ${left} ${bottom+60*s} ${left} ${(top+bottom)/2}
       Q${left} ${top} ${mid} ${top}
       Q${right} ${top} ${right} ${(top+bottom)/2}
-      C${right} ${bottom} ${right-80*s} ${bottom-30*s} ${x0} ${bottom}`)
+      C${right} ${bottom} ${right-80*s} ${Math.max(115*s,y0-92*s)} ${x0} ${y0-62*s}`)
     const length=route.getTotalLength()
     const clamp=t=>Math.min(1,Math.max(0,t))
     const smooth=t=>t*t*(3-2*t)
@@ -225,9 +225,10 @@
     const heading = target.querySelector('h1,h2,h3') || target
     const destination = heading.getBoundingClientRect()
     const landingY = Math.min(y-40,Math.max(70,startY+destination.top-endY-24))
-    const span = Math.max(0,x-Math.max(150*size,Math.min(innerWidth-45,destination.left+Math.min(destination.width*.74,260))))
+    const aim=Math.max(150*size,Math.min(innerWidth-45,destination.left+Math.min(destination.width*.74,260)))
+    const span=x<innerWidth*.45 ? x-Math.max(aim,innerWidth*.72) : x-aim
     const pivot = x - span/2
-    const length = Math.max(Math.hypot(span/2,y),span*.82)
+    const length = Math.max(Math.hypot(span/2,y),Math.abs(span)*.82)
     const angle = Math.asin(span/(2*length))
     const rise = length*(1-Math.cos(angle))
     let arrived = false

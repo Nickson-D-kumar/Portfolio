@@ -1,0 +1,88 @@
+/* Accents stay inside the existing layout. */
+.autograph{width:118px;height:31px;margin-left:14px;fill:none;stroke:var(--accent);stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:740px){
+  .wordmark{position:relative}
+  .autograph{position:absolute;left:0;top:91%;width:78px;height:19px;margin:0}
+}
+.pencil-mark{position:relative;isolation:isolate}
+.pencil-mark:before{content:"";position:absolute;inset:71% -.02em 9%;background:#dda34c47;transform:rotate(-2deg);z-index:-1;transform-origin:left;border-radius:20% 7% 18% 6%}
+.portrait-image{position:relative}
+.snap{position:absolute;inset:0;border:0;background:none;cursor:zoom-in}
+.snap:focus-visible{outline-offset:-5px}
+.nick{touch-action:none;user-select:none;cursor:grab}
+.dragging .nick{cursor:grabbing}
+#mini.dragging .greeting{display:none}
+#mini .greeting{translate:var(--bubble-x,0px) 0}
+#mini.low-bubble .greeting{bottom:auto;top:100%}
+.prop,.clouds,.drops{display:none}
+#mini:is([data-action=photo],[data-action=watch],[data-action=paint],[data-action=deliver],[data-action=five]) .work-laptop{display:none}
+#mini[data-action=five] .nick .standing .hello-hand{display:block}
+#mini[data-action=photo] .camera,#mini[data-action=watch] .optics,
+#mini[data-action=paint] .roller,#mini[data-action=deliver] .document,
+#mini[data-action=five] :is(.rays,.hello-hand),
+.scene:is([data-weather=cloudy],[data-weather=rain],[data-weather=snow]) .clouds,
+.scene:is([data-weather=rain],[data-weather=snow]) .drops{display:block}
+.scene[data-weather=snow] .drops{stroke:white;stroke-dasharray:2 3}
+.scene:is([data-weather=rain],[data-weather=cloudy],[data-weather=snow]) .sun{opacity:.22}
+.hot.clock-door{left:3%;top:4%;width:14%;height:23%;border-radius:50%}
+.hot.window-view{left:61%;top:2%;width:21%;height:34%}
+.quiet-link,.award-open,.stage-list button,.room-map button{color:var(--accent);background:none;border:0;font-weight:700;font-size:.88rem;cursor:pointer}
+.quiet-link{padding:14px 0}
+.quiet-link:hover{text-decoration:underline}
+#awards article{position:relative;padding-right:42px}
+.award-open{position:absolute;right:0;bottom:0;border:1px solid var(--edge);border-radius:50%;width:36px;height:36px}
+.stamp{display:inline-block;rotate:-5deg;margin:14px 0;border:3px double currentColor;color:var(--accent);padding:8px 14px;font:13px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.guide-face{width:52px;flex:none}
+.visiting{display:grid;width:100%;background:none;border:0;padding:0;margin:20px 0;perspective:950px;cursor:pointer}
+.card-face{grid-area:1/1;backface-visibility:hidden;min-height:248px;border-radius:16px;border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:14px;background:radial-gradient(ellipse at top right,#527866,#203c32);color:#fff9ed}
+.card-face strong{font:clamp(1.9rem,7vw,2.8rem)/1 var(--display)}
+.card-face small{color:#ffe2ae}
+.card-face.reverse{background:var(--surface);color:var(--text);transform:rotateY(180deg)}
+.reverse img{width:min(190px,90%)}
+.visiting[aria-pressed=true] .card-face:first-child{transform:rotateY(-180deg)}
+.visiting[aria-pressed=true] .reverse{transform:rotateY(0deg)}
+.room-map{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 4px;gap:13px 0;padding:10px;background:linear-gradient(115deg,#ecdfbf33,transparent),var(--surface);border-radius:16px}
+.room-map button{padding:16px 0 9px;font-size:clamp(11px,3vw,14px);border-bottom:5px solid #ae885e;box-shadow:0 6px 4px -5px #36221366}
+.room-map svg{display:block;width:42px;margin:0 auto 9px;fill:#ddab612c;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.room-map button:hover,.award-open:hover{background:var(--bg);box-shadow:0 2px 12px #262a201c}
+.build-map{border-block:1px solid var(--edge);margin:1rem 0}
+.build-map summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--accent)}
+.stage-list,.stage-copy{display:flex;gap:6px;flex-wrap:wrap}
+.stage-list button{border:1px solid var(--edge);border-radius:10px;font-size:.78rem;padding:9px}
+.stage-list button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.stage-copy{align-items:flex-start;flex-wrap:nowrap;gap:12px;margin:14px 0;padding:12px;background:var(--surface);border-radius:13px}
+.stage-copy p{margin:0;font-size:.89rem;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  .autograph path{animation:sign-name 1.4s .4s both ease-out;stroke-dasharray:1}
+  .marked:before{animation:mark-word .55s ease-out both}
+  .pencil-mark:not(.marked):before{scale:0 1}
+  .card-face{transition:transform .55s cubic-bezier(.22,.62,.26,1)}
+  .stamp{animation:press-stamp .38s ease-out}
+  .room-map button:hover svg{translate:0 -3px}
+  .room-map svg{transition:translate .2s}
+  .drops{animation:drizzle 1.1s 3}
+  #mini[data-action=peek] .nick>svg{animation:edge-peek 1s ease-in-out}
+  #mini[data-action=five] .hello-hand{animation:high-five .86s;transform-origin:95px 119px}
+  #mini[data-action=paint] .roller{animation:roll .62s 2 alternate}
+  #mini[data-action=deliver] .document{animation:pass-note 1.65s;transform-origin:64px 110px}
+  #mini[data-action=photo] .glint{animation:snap-shot .8s;transform-origin:86px 45px}
+  #mini[data-action=watch] .optics{animation:scan 1.5s}
+  dialog[open] .build-map{animation:unfold .4s ease-out;transform-origin:top}
+  @keyframes sign-name{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes mark-word{from{scale:0 1}}
+  @keyframes press-stamp{from{opacity:0;scale:1.5}75%{scale:.94}}
+  @keyframes drizzle{to{translate:0 6px;opacity:0}}
+  @keyframes edge-peek{40%,62%{transform:translateX(52%) rotate(-13deg)}}
+  @keyframes high-five{40%{transform:rotate(-20deg) scale(1.22)}65%{transform:rotate(5deg)}}
+  @keyframes roll{to{transform:translateY(-20px)}}
+  @keyframes pass-note{0%,100%{opacity:0;transform:translateY(14px) scale(.6)}25%,78%{transform:translate(-12px,-5px) rotate(-9deg) scale(1.12)}}
+  @keyframes snap-shot{50%{scale:2.2;filter:drop-shadow(0 0 6px #fff)}}
+  @keyframes scan{42%{translate:-5px 0}75%{translate:3px -2px}}
+  @keyframes unfold{from{opacity:0;transform:perspective(500px) rotateX(-30deg)}}
+}
+
+.stage-list button:not(:last-child)::after{content:" →";opacity:.68}
+
+.room-map .desk-view{grid-column:1/-1;padding:4px 0 0;border:0;box-shadow:none}
+.room-map .desk-view svg{width:min(72%,270px);margin:0 auto;stroke:none;fill:initial}
+.room-map .desk-view:hover{background:none;box-shadow:none}
