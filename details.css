@@ -38,7 +38,8 @@
 .card-face strong{font:clamp(1.9rem,7vw,2.8rem)/1 var(--display)}
 .card-face small{color:#ffe2ae}
 .card-face.reverse{background:var(--surface);color:var(--text);transform:rotateY(180deg)}
-.reverse img{width:min(190px,90%)}
+.reverse img{width:min(190px,90%);aspect-ratio:1}
+.visiting:disabled{cursor:default;opacity:1}
 .visiting[aria-pressed=true] .card-face:first-child{transform:rotateY(-180deg)}
 .visiting[aria-pressed=true] .reverse{transform:rotateY(0deg)}
 .room-map{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 4px;gap:13px 0;padding:10px;background:linear-gradient(115deg,#ecdfbf33,transparent),var(--surface);border-radius:16px}

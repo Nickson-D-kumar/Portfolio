@@ -75,7 +75,7 @@ async function run(){
       await p.waitForSelector('.stamp')
       await click('.exit')
       await click('#contact .quiet-link')
-      await click('.visiting')
+      await p.locator('.visiting').click({timeout:15000})
       await p.waitForTimeout(600)
       await shot('#studio','vcard')
       assert(await p.locator('.reverse img').evaluate(i=>i.naturalWidth>0))

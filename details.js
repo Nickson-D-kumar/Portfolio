@@ -125,6 +125,16 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     card.setAttribute('aria-pressed','false')
     card.innerHTML=`<span class="card-face">${icon}<strong>Nickson D Kumar</strong>Web Developer · UI/UX Designer<small>Flip to scan ↻</small></span>
       <span class="card-face reverse"><img src="assets/contact-qr.svg" alt="Nickson’s contact QR code">Scan to save · Tap to flip</span>`
+    const hint=$('small',card)
+    card.disabled=true
+    hint.textContent='Loading QR code…'
+    $('.reverse img',card).decode().then(()=>{
+      hint.textContent='Flip to scan ↻'
+      card.disabled=false
+    }).catch(()=>{
+      hint.textContent='QR unavailable · Save contact below'
+      card.setAttribute('aria-label',hint.textContent)
+    })
     const save=make('a','Save contact ↓','btn')
     save.href='assets/nickson.vcf'
     save.download='Nickson-D-Kumar.vcf'
