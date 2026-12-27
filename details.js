@@ -188,6 +188,39 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     $('h3',article).after(open)
   })
 
+  // The recognition dialog clones the award, so update both copies.
+  if(location.protocol!=='file:'){
+    let pending=false,last=0
+    async function refreshSolved(){
+      if(document.hidden||pending||Date.now()-last<45000)return
+      pending=true
+      last=Date.now()
+      try{
+        const response=await fetch('/api/leetcode',{signal:AbortSignal.timeout(9000)})
+        if(!response.ok)return
+        const {username,counts}=await response.json()
+        if(!username||!counts)return
+        for(const total of all('.lc-total')){
+          total.textContent=counts.All.toLocaleString('en-US')
+          const heading=total.closest('h3')
+          heading.parentElement.querySelector('.award-open')?.setAttribute('aria-label','View '+heading.textContent)
+        }
+        for(const line of all('.lc-stats')){
+          const profile=make('a','Profile ↗')
+          profile.href='https://leetcode.com/u/'+encodeURIComponent(username)+'/'
+          profile.target='_blank'
+          profile.rel='noopener noreferrer'
+          line.replaceChildren('Easy '+counts.Easy+' · Medium '+counts.Medium+' · Hard '+counts.Hard+' · ',profile)
+          line.hidden=false
+        }
+      }catch{/* Keep the last known total when offline. */}
+      finally{pending=false}
+    }
+    refreshSolved()
+    setInterval(refreshSolved,60000)
+    document.addEventListener('visibilitychange',refreshSolved)
+  }
+
   const sky=$('.daylight',scene)
   sky.insertAdjacentHTML('afterend',`<g class="clouds" fill="#fff9eb"><path d="M279 34q-4-10 7-11q5-16 17-3q12-3 13 14Z"/>
     <path class="drops" stroke="#557e91" stroke-width="2" d="M285 37l-3 6m12-6-3 6m12-6-3 6m12-6-3 6"/></g>`)
