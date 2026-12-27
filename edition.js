@@ -50,7 +50,8 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
       signer.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+220)/160))*(1-Math.max(0,cap-.8)*5)
       cover.style.opacity=cap>0?Math.min(1,(1-cap)*5):0
       cover.setAttribute('transform','translate('+(16*(1-cap))+' '+(-12*(1-cap))+')')
-      pen.style.opacity=1-cap
+      pen.style.opacity=0
+      nib(pt,cap,t)
       if(t===1)pen.setAttribute('transform','translate('+(pt.x+cap*8)+' '+(pt.y-cap*12)+') rotate('+cap*14+')')
       role.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+310)/310))
       if(t===1 && finishedAt===undefined)finishedAt=now
@@ -67,6 +68,7 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     }
     intro.tabIndex=-1
     intro.showModal()
+    const nib=signaturePen(intro,ink)
     intro.focus({preventScroll:true})
     intro.oncancel=close
     addEventListener('keydown',e=>{if(e.key!=='Tab'){e.preventDefault();e.stopImmediatePropagation();close()}},{capture:true,signal:events.signal})

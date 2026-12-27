@@ -174,6 +174,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     save.href='assets/nickson.vcf'
     save.download='Nickson-D-Kumar.vcf'
     content.append(card,save)
+    paperTilt(card,7)
   }
   $('#contact>div').append(button('Digital business card ↗',visitingCard,'quiet-link'))
   function recognition(article){
@@ -255,6 +256,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
       map.append(item)
     }
     content.append(map,button('Outside the window ↗',windowView,'quiet-link'))
+    map.dispatchEvent(new CustomEvent('openroom',{bubbles:true}))
   }
   hotspot(button('',room,'hot clock-door'),'Clock · Mini Nick’s room')
   commands.push(['Mini Nick’s room',room],['Local weather',windowView],['Digital business card',visitingCard])

@@ -278,6 +278,7 @@ function installExtras({$,all,make,button,commands,openPanel,studio,content,mini
     tools.append(magnify,inspect,share)
     device.before(tools)
     device.after(xray,lens)
+    enhanceProject({viewer,device,tools,xray,rows,info,groups,inspect,magnify,button,make})
   })
   const requested=new URL(location.href).searchParams.get('project')
   const target=projects.find(card=>slug(card)===requested)
