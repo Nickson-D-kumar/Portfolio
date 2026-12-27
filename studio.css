@@ -105,7 +105,9 @@ html #studio {position:fixed;inset:0;margin:auto;width:min(580px,92vw);max-heigh
 .journey .history-kind {font-family:var(--mono);margin-bottom:.35rem}
 .delivery {font-size:.86rem;margin:.8rem 0 0}
 .delivery:empty{display:none}
-.flight {position:fixed;width:72px;pointer-events:none;z-index:65;filter:drop-shadow(0 4px 12px #17241e33)}
+.flight {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}
+.flight .paper,.flight .passenger {filter:drop-shadow(0 4px 6px #17241e33)}
+.gliding .nick,.gliding .greeting {visibility:hidden}
 
 /* Preview layouts and case studies */
 dialog.expanded {width:100vw;max-width:none;padding-inline:max(5vw,(100vw - 1070px)/2)}

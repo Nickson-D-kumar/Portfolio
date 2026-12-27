@@ -92,23 +92,115 @@
   // The line follows the raised hand. Only explicit navigation starts a swing.
   const swingDuration = 1950
   const rig = Object.fromEntries([...document.querySelectorAll('.vine [id]')].map(el => [el.id,el]))
-  function pose(phase, scale, lift) {
+  function pose(phase, scale, lift, joints=rig) {
     // Each segment rotates around its parent joint. The hand stays at (0,0).
     const speed = Math.sin(phase)
     const kick = Math.sin(phase - .82)
     const bend = Math.cos(phase * 2 - .6)
-    const joint = (name,x,y,angle) => rig[name].setAttribute('transform',
+    const joint = (name,x,y,angle) => joints[name].setAttribute('transform',
       'translate('+x+' '+y+') rotate('+angle+')')
-    rig.rider.setAttribute('transform','scale('+scale+') rotate('+(12*speed+6*kick)+')')
+    joints.rider.setAttribute('transform','scale('+scale+') rotate('+(12*speed+6*kick)+')')
     joint('far-leg',-17,87, 8+28*kick)
     joint('far-knee',0,25,-38-24*bend)
     joint('near-leg',-36,87, 41+28*kick+10*speed)
     joint('near-knee',0,25,-39+20*bend+12*kick)
     joint('free-arm',-42,59, 58+32*speed-12*bend)
     joint('elbow',0,19, 32+23*kick)
-    rig['swing-head'].setAttribute('transform','rotate('+(-8*speed-5*kick)+' -26 54)')
-    rig.tail.setAttribute('d','M0 5q'+(10+9*speed)+' 14 '+(10+15*speed)+' '+(29+4*lift))
+    joints['swing-head'].setAttribute('transform','rotate('+(-8*speed-5*kick)+' -26 54)')
+    joints.tail.setAttribute('d','M0 5q'+(10+9*speed)+' 14 '+(10+15*speed)+' '+(29+4*lift))
   }
+  // A separate copy keeps the hand at the tow point without moving the navigation rig.
+  document.addEventListener('letterflight',({detail:send})=>{
+    if(!motion.matches || !panel.hidden || mini.matches('.travel,.gliding'))return
+    const from=send.getBoundingClientRect(), home=nick.getBoundingClientRect()
+    const w=innerWidth,h=innerHeight
+    if(from.bottom<0 || from.top>h || h<270)return
+    const s=Math.min(home.height/148,w/470,h/430,1)
+    const x0=home.left+home.width/2+25*s, y0=home.bottom-148*s
+    const right=w-88*s,left=98*s,top=115*s,bottom=y0-62*s
+    const mid=(left+right)/2
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.classList.add('flight')
+    svg.setAttribute('aria-hidden','true')
+    svg.innerHTML=`
+      <path class="trail" fill="none" stroke="#779b88" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round"/>
+      <g class="tow">
+        <path stroke="#735334" stroke-width="4" fill="none"/>
+        <path stroke="#f5d894" stroke-dasharray="4 4" stroke-width="2" fill="none"/>
+      </g>
+      <g class="paper" stroke="#325a49" stroke-width="2" stroke-linejoin="round">
+        <path fill="#fffdf3" d="M-61-40L80-20 -29 9 -22-10Z"/>
+        <path fill="#90b7a4" d="M-22-10L80-20 -29 9Z"/>
+        <path fill="#e6efe3" d="M-46 1L80-20 -22-10Z"/>
+        <circle cx="0" cy="0" r="3" fill="#edbf76"/>
+      </g>
+      <g class="passenger"/>`
+    const paper=svg.querySelector('.paper'), passenger=svg.querySelector('.passenger')
+    const ropes=svg.querySelectorAll('.tow path'), trail=svg.querySelector('.trail')
+    const rider=rig.rider.cloneNode(true), joints={rider}
+    for(const node of [rider,...rider.querySelectorAll('[id]')]){
+      joints[node.id]=node
+      node.removeAttribute('id')
+    }
+    joints.tail.remove()
+    passenger.append(rider)
+    document.body.append(svg)
+    // Fly from the button to Nick, then bank around the viewport once.
+    const startX=from.left+from.width/2, startY=from.top+from.height/2
+    const route=trail.cloneNode()
+    route.setAttribute('d',`M${x0} ${y0}
+      C${right} ${bottom} ${left} ${bottom+60*s} ${left} ${(top+bottom)/2}
+      Q${left} ${top} ${mid} ${top}
+      Q${right} ${top} ${right} ${(top+bottom)/2}
+      C${right} ${bottom} ${right-80*s} ${bottom-30*s} ${x0} ${bottom}`)
+    const length=route.getTotalLength()
+    const clamp=t=>Math.min(1,Math.max(0,t))
+    const smooth=t=>t*t*(3-2*t)
+    const start=performance.now(), lap=Math.min(4900,3000+w*.95)
+    function finish(){
+      svg.remove()
+      mini.classList.remove('gliding')
+    }
+    function draw(now){
+      const elapsed=now-start
+      const t=clamp((elapsed-750)/lap), release=clamp((elapsed-750-lap)/650)
+      if(release===1 || !motion.matches || !panel.hidden || mini.classList.contains('travel') ||
+         document.hidden || w!==innerWidth || h!==innerHeight || document.querySelector('dialog[open]'))return finish()
+      const pickup=smooth(clamp(elapsed/750))
+      const distance=length*(t-Math.sin(2*Math.PI*t)*.12)
+      const point=route.getPointAtLength(distance)
+      const before=route.getPointAtLength(Math.max(0,distance-22))
+      const drift=(point.x-before.x)/22
+      const turn=smooth(clamp((t-.41)*8))
+      const direction=1-2*smooth(clamp((pickup-.64)/.36))+2*turn
+      const drop=clamp(release*1.65)
+      const rebound=Math.sin(Math.PI*clamp((release-.61)/.39))
+      const handY=point.y+s*(62*drop*drop-7*rebound)
+      const px=startX+(point.x-startX)*pickup+release*release*220*s
+      const py=startY+(point.y-52*s-startY)*pickup-100*s*Math.sin(Math.PI*pickup)-release*220*s
+      const bank=Math.atan2(point.y-before.y,Math.abs(point.x-before.x)+12)*32
+      const wing=Math.sign(direction || 1)*Math.max(.22,Math.abs(direction))
+      paper.setAttribute('transform',`translate(${px} ${py}) rotate(${bank-28*release}) scale(${wing*s*pickup} ${s*pickup})`)
+      passenger.style.opacity=pickup<1?'0':String(clamp((1-release)*6))
+      if(pickup===1){
+        mini.classList.add('gliding')
+        pose(t*5*Math.PI+release*1.6,s,1,joints)
+        passenger.setAttribute('transform',`translate(${point.x} ${handY}) rotate(${drift*16*(1-drop)})`)
+        const retract=clamp(release*2)
+        const endY=py+52*s*(1-retract)
+        for(const line of ropes)line.setAttribute('d',`M${px} ${py} Q${px-7*s*drift} ${(py+endY)/2} ${px} ${endY}`)
+      }
+      const tail=[]
+      for(let i=0;i<=12;i++){
+        const p=route.getPointAtLength(Math.max(0,distance-i*11*s))
+        tail.push(p.x+','+(p.y-52*s))
+      }
+      trail.setAttribute('d','M'+tail.join(' L'))
+      trail.style.opacity=String(.6*(1-release))
+      requestAnimationFrame(draw)
+    }
+    requestAnimationFrame(draw)
+  })
   let frame, bubbleTimer
   function stopSwing() {
     cancelAnimationFrame(frame)

@@ -479,18 +479,7 @@
       if(!result.ok)throw Error()
       contact.reset()
       notice.textContent='Message sent. Thanks for getting in touch!'
-      act('fold',2000)
-      if(motion.matches){
-        const plane=make('div',undefined,'flight')
-        plane.setAttribute('aria-hidden','true')
-        plane.innerHTML='<svg viewBox="0 0 80 52"><path fill="#fffdf3" stroke="#325a49" stroke-width="2" d="M3 7L77 2 26 49 22 23Z"/><path fill="#a5bfaf" d="M22 23L77 2 32 30 26 49Z"/></svg>'
-        document.body.append(plane)
-        const box=send.getBoundingClientRect()
-        plane.style.left=box.left+'px'
-        plane.style.top=box.top+'px'
-        const flight=plane.animate([{transform:'scale(.15) rotate(80deg)',opacity:0},{transform:'scale(1)',opacity:1,offset:.26},{transform:'translate(14vw,-15vh) rotate(-15deg)',opacity:1,offset:.68},{transform:'translate(45vw,-55vh)',opacity:0}],{duration:1650,easing:'ease-in-out'})
-        flight.onfinish=()=>plane.remove()
-      }
+      document.dispatchEvent(new CustomEvent('letterflight',{detail:send}))
     }catch{
       notice.textContent='Couldn’t confirm delivery. Your message is still here. Please retry or use the email link.'
     }finally{send.disabled=false}
