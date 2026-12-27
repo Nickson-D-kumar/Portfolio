@@ -1,21 +1,21 @@
 /* Theme choices leave Paper's original colours and layout intact. */
 [data-theme="Midnight"] {
  --bg:#141f2e;--surface:#223245;--text:#f9eed9;--soft:#e2dacb;--muted:#c6c7c6;
- --accent:#efc984;--edge:#445264;--shirt:#6d5143;color-scheme:dark
+ --accent:#efc984;--edge:#445264;color-scheme:dark
 }
 [data-theme="Blueprint"] {
  --bg:#17406a;--surface:#1f507d;--text:#f3f9ff;--soft:#e0efff;--muted:#ccdef1;
- --accent:#a6f5ec;--edge:#5582aa;--shirt:#335d87;color-scheme:dark
+ --accent:#a6f5ec;--edge:#5582aa;color-scheme:dark
 }
 [data-theme="Retro"] {
  --bg:#f9ecd3;--surface:#f4deb9;--text:#422d24;--soft:#5d4134;--accent:#963b23;
- --muted:#795b42;--edge:#d9ba91;--shirt:#a45132
+ --muted:#795b42;--edge:#d9ba91
 }
 [data-theme="Sketchbook"] {
  --bg:#f5f1e7;--surface:#eae5da;--text:#323235;--muted:#686464;--soft:#575457;
- --accent:#465676;--edge:#cbc6ba;--shirt:#575c70
+ --accent:#465676;--edge:#cbc6ba
 }
-[data-theme="Dusk"] {--shirt:#574265}
+
 [data-theme="Blueprint"] body {
  background-image:linear-gradient(#bee1ff09 1px,transparent 1px),linear-gradient(90deg,#bee1ff09 1px,transparent 1px);
  background-size:28px 28px
@@ -24,7 +24,14 @@
 [data-theme="Sketchbook"] .work-art {border:1px solid var(--soft);border-radius:8% 12% 6% 11%}
 [data-theme="Retro"] .btn {box-shadow:4px 4px 0 var(--accent)}
 [data-theme="Retro"] .kicker {font-weight:700}
-[data-theme] #nick-shirt path:first-child {fill:var(--shirt,#26333d)}
+
+:root,[data-theme="Paper"]{--shirt:#315848;--trim:#74927b;--pants:#354c5b;--denim:#496578;--hem:#9bb3bc;--shoe:#704633}
+[data-theme="Dusk"]{--shirt:#83455b;--trim:#ffbe8a;--pants:#433146;--denim:#674e63;--hem:#be91a0;--shoe:#94452e}
+[data-theme="Midnight"]{--shirt:#443f76;--trim:#9186c5;--pants:#252941;--denim:#404963;--hem:#818ab3;--shoe:#7465ae}
+[data-theme="Blueprint"]{--shirt:#146483;--trim:#7ae1e4;--pants:#102f48;--denim:#23658c;--hem:#8bcede;--shoe:#1b868d}
+[data-theme="Retro"]{--shirt:#edc17e;--trim:#a43f2b;--pants:#33485e;--denim:#527799;--hem:#f1c37d;--shoe:#ac432b}
+[data-theme="Sketchbook"]{--shirt:#e0cda5;--trim:#46597c;--pants:#373b51;--denim:#565c76;--hem:#c8ac7a;--shoe:#374057}
+
 :is([data-theme="Midnight"],[data-theme="Blueprint"]) :is(#home::before,.bench) {background:radial-gradient(ellipse,#e6bb7110,transparent 70%)}
 :is([data-theme="Midnight"],[data-theme="Blueprint"]) :is(.tools img){background:#fffaf0;padding:3px;border-radius:6px}
 :is([data-theme="Midnight"],[data-theme="Blueprint"]) .tags span {background:#ffffff18}
@@ -61,7 +68,8 @@ html #studio {position:fixed;inset:0;margin:auto;width:min(580px,92vw);max-heigh
  padding:.65rem .92rem;background:var(--bg);border:1px solid var(--edge);border-radius:.7rem;min-height:44px;
  font-size:.86rem;font-weight:650;color:var(--text)}
 .swatches button {display:flex;gap:.6rem;align-items:center;padding:.9rem .65rem}
-.swatches button::before {content:"";width:24px;height:24px;background:var(--sample);border:1px solid #8888;border-radius:50%}
+.swatches .look {width:46px;flex:none;background:var(--sample);border-radius:50%;box-shadow:0 0 0 1px var(--edge)}
+@media(max-width:450px){.swatches button{flex-direction:column;padding:.6rem .1rem;gap:.3rem}}
 .swatches button:is([aria-pressed=true],:hover),.viewer-tools button:is(:hover,[aria-pressed=true]),.next-case:hover {border-color:var(--accent);background:var(--surface)}
 .pairs {grid-template-columns:repeat(4,1fr)}
 .pairs button {padding:.4rem;aspect-ratio:1.1;font-family:var(--mono)}

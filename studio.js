@@ -24,6 +24,7 @@
     const previous=document.documentElement.dataset.theme
     if (!Object.hasOwn(themes,name)) name = 'Paper'
     document.documentElement.dataset.theme = name
+    $('#nick-shirt').setAttribute('href','#outfit-'+name)
     document.body.classList.toggle('dusk', name === 'Dusk')
     $('#sky span:last-child').textContent = name
     $('#sky span:first-child').textContent = ['Dusk','Midnight'].includes(name) ? '☾' : '☼'
@@ -53,6 +54,7 @@
     for (const [name,color] of Object.entries(themes)) {
       const option = button(name, () => { theme(name); studio.close() })
       option.style.setProperty('--sample',color)
+      option.insertAdjacentHTML('afterbegin','<svg class="look" viewBox="-12 0 124 124" aria-hidden="true"><use href="#outfit-'+name+'"/><use href="#nick-face"/></svg>')
       option.setAttribute('aria-pressed',name === document.documentElement.dataset.theme)
       swatches.append(option)
     }

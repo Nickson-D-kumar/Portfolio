@@ -70,11 +70,49 @@
    <path id="mouth" fill="#4d2627" d="M39 62Q50 65 61 61Q52 78 39 62"/>
    <path id="teeth" fill="#fff6da" d="M41 62.5q9 2 18-1Q52 69 41 62.5"/>
   </g>
-  <g id="nick-shirt">
-   <path d="M17 122V93Q17 78 41 76Q50 87 59 76Q83 78 83 94V122Z" fill="#26333d"/>
-   <path fill="#485560" d="M40 74l10 10-9 10-9-15zm20 0L50 84l9 10 9-15Z"/>
-   <path d="M50 89v32" stroke="#53616a"/><path d="M59 96h15v9q-7 6-15 0Z" fill="#53616a"/>
+  <path id="jacket-cut" d="M17 122V93Q17 78 41 76Q50 87 59 76Q83 78 83 94V122Z"/>
+  <g id="outfit-Paper">
+   <use href="#jacket-cut" fill="#315848"/>
+   <path fill="#fff6dd" d="M36 76L50 84 64 76 50 115Z"/>
+   <path fill="#507965" d="M35 75L48 111 28 92 34 89 28 80ZM65 75L52 111 72 92 66 89 72 80Z"/>
+   <path d="M62 101h13l-4-5-3 2-2-2Z" fill="#f7e6bf"/><circle fill="#d7b169" cx="50" cy="117" r="2.4"/>
   </g>
+  <g id="outfit-Dusk">
+   <use href="#jacket-cut" fill="#83455b"/>
+   <path d="M29 83Q48 98 72 82L68 95 56 91 51 103 44 91 32 96Z" fill="#eda276"/>
+   <path stroke="#ffdcad" stroke-width="3" fill="none" d="M17 104H83M17 111H83"/>
+   <path d="M26 79Q34 70 44 75L50 84 58 75Q69 71 76 79Q54 98 26 79" fill="#ffbe8a"/>
+  </g>
+  <g id="outfit-Midnight">
+   <use href="#jacket-cut" fill="#443f76"/>
+   <path fill="#69629f" stroke="#9186c5" stroke-width="2" d="M50 91Q13 83 20 71Q22 64 36 69L50 81 64 69Q78 64 80 71Q87 83 50 91Z"/>
+   <path d="M42 87v15m16-15v10" stroke="#f7e4be" stroke-width="3" stroke-linecap="round"/>
+   <path fill="#ffda83" d="M73 90a7 7 0 1 0 4 10q-10 1-4-10"/>
+   <path fill="#332f59" d="M28 119l9-12h26l9 12Z"/>
+  </g>
+  <g id="outfit-Blueprint">
+   <use href="#jacket-cut" fill="#146483"/>
+   <path fill="#bceeff" d="M34 76l16 9 15-9-5 14-10 18-10-18Z"/>
+   <path stroke="#68d4e2" stroke-width="2.5" d="M50 105v17M22 92h15v16H22Zm40 4h15v12H62Z" fill="none"/>
+   <path d="M25 100h8m31 0h11M69 96v-9" stroke="#e6faf5" stroke-width="3"/>
+   <path fill="#103f61" d="M32 77l18 8-10 9Zm36 0-18 8 10 9Z"/>
+  </g>
+  <g id="outfit-Retro">
+   <use href="#jacket-cut" fill="#a43f2b"/>
+   <path fill="#ffdf9b" d="M38 76l12 9 12-9-5 46H43Z"/>
+   <path d="M34 77l9 45m23-45-9 45M17 116h66" stroke="#603728" stroke-width="4"/>
+   <path d="M65 108V93l10 15V93" stroke="#ffecb6" fill="none" stroke-width="4"/>
+  </g>
+  <g id="outfit-Sketchbook">
+   <use href="#jacket-cut" fill="#e0cda5"/>
+   <path d="M19 92h62M17 103h66M17 114h66" stroke="#475068" stroke-width="4"/>
+   <path d="M32 77l5 20m31-20-5 20" stroke="#46597c" stroke-width="7"/>
+   <path fill="#46597c" d="M30 91h40l5 31H25Z"/>
+   <path stroke="#ffc05d" stroke-width="4" d="M55 111l5-16"/><path stroke="#e78870" stroke-width="4" d="M60 111l6-12"/>
+   <path d="M39 105h24v11H39Z" stroke="#f2dfbc" stroke-width="2" fill="#566f96"/>
+   <g fill="#f5c56d"><circle cx="36" cy="95" r="2.5"/><circle cx="64" cy="95" r="2.5"/></g>
+  </g>
+  <use id="nick-shirt" href="#outfit-Paper"/>
  </defs>
 </svg>
 <section class="bench" aria-label="Mini Nick builds this portfolio">
@@ -104,7 +142,7 @@
    <rect x="144" y="78" width="128" height="117" rx="36" fill="#9aaa8f"/>
    <g transform="translate(130 14) scale(1.46)">
     <use href="#nick-shirt"/><g class="nod"><use href="#nick-face"/></g>
-    <path fill="none" stroke="#313d46" stroke-width="20" stroke-linecap="round" d="M21 94l-6 18 23 2M77 94l8 14"/>
+    <path fill="none" stroke="var(--shirt,#313d46)" stroke-width="20" stroke-linecap="round" d="M21 94l-6 18 23 2M77 94l8 14"/>
     <g fill="#df9063"><ellipse class="typing" cx="43" cy="113" rx="11" ry="6"/><ellipse class="typing other" cx="65" cy="112" rx="11" ry="6"/></g>
    </g>
    <g transform="translate(53 115)">
@@ -423,28 +461,28 @@
   <svg viewBox="0 0 122 218" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
    <ellipse cx="58" cy="210" rx="47" ry="6" fill="#24342d30"/>
    <g class="stride left-leg">
-    <path fill="#314459" d="M33 136H61L47 195H27Z"/>
-    <path fill="#45617d" d="M36 140L31 192H44L53 144Z"/>
-    <path stroke="#8195a6" stroke-width="6" d="M28 192H46"/>
+    <path fill="var(--pants,#314459)" d="M33 136H61L47 195H27Z"/>
+    <path fill="var(--denim,#45617d)" d="M36 140L31 192H44L53 144Z"/>
+    <path stroke="var(--hem,#8195a6)" stroke-width="6" d="M28 192H46"/>
     <use href="#trainer" transform="translate(37 196) scale(1.42 1.28)"/>
    </g>
    <g class="stride right-leg">
-    <path fill="#314459" d="M54 136H82L86 195H66Z"/>
-    <path fill="#45617d" d="M64 143L71 192H82L76 140Z"/>
-    <path stroke="#8195a6" stroke-width="6" d="M68 192H86"/>
+    <path fill="var(--pants,#314459)" d="M54 136H82L86 195H66Z"/>
+    <path fill="var(--denim,#45617d)" d="M64 143L71 192H82L76 140Z"/>
+    <path stroke="var(--hem,#8195a6)" stroke-width="6" d="M68 192H86"/>
     <use href="#trainer" transform="translate(77 196) scale(-1.42 1.28)"/>
    </g>
    <g class="standing">
     <g class="accessory audio-set" stroke="#23323c" fill="#e5ad59">
      <path d="M13 53C2-10 112-13 101 53" stroke-width="7" fill="none"/>
     </g>
-    <path d="M31 96Q5 118 35 137M83 96L95 119" fill="none" stroke="#26333d" stroke-width="18"/>
+    <path d="M31 96Q5 118 35 137M83 96L95 119" fill="none" stroke="var(--shirt,#26333d)" stroke-width="18"/>
     <path d="M22 129L34 136" stroke="#d88759" stroke-width="12"/>
-    <path d="M16 133L25 123" stroke="#566872" stroke-width="6"/>
+    <path d="M16 133L25 123" stroke="var(--trim,#566872)" stroke-width="6"/>
     <use href="#nick-shirt" transform="translate(7 -1) scale(1 1.17)"/>
     <g class="hello-hand">
      <path d="M95 119L108 96" stroke="#cc764b" stroke-width="13"/>
-     <path d="M87 115L102 123" stroke="#566872" stroke-width="7"/>
+     <path d="M87 115L102 123" stroke="var(--trim,#566872)" stroke-width="7"/>
      <g transform="translate(108 91) rotate(12)" fill="#e99a65" stroke="#e99a65">
       <ellipse rx="9" ry="11"/>
       <path d="M-6-3L-8-14M-1-4L-2-18M4-4L5-16M8-2L11-11M-5 5L-15-3" stroke-width="4.4"/>
@@ -485,13 +523,13 @@
      <g class="pen"><path stroke="#e1a343" stroke-width="6" d="M50 131L97 94"/><path stroke="#d98558" stroke-width="14" d="M93 116L74 112"/></g>
     </g>
     <g class="work-laptop">
-     <path d="M23 123Q25 142 50 140" stroke="#344650" stroke-width="16" fill="none"/>
+     <path d="M23 123Q25 142 50 140" stroke="var(--shirt,#344650)" stroke-width="16" fill="none"/>
      <path d="M42 139H62" stroke="#df9264" stroke-width="12"/>
      <path fill="#93ae9e" d="M15 128L47 119H89L77 132H18Z"/>
      <path stroke="#243e39" stroke-width="5" d="M17 131H78L89 122"/>
      <g class="typing-arm">
       <path d="M96 118L73 121" stroke="#ca764b" stroke-width="13"/>
-      <path d="M88 111L89 124" stroke="#576977" stroke-width="6"/>
+      <path d="M88 111L89 124" stroke="var(--trim,#576977)" stroke-width="6"/>
       <path d="M76 121Q66 116 59 124" stroke="#efaa76" stroke-width="10" fill="none"/>
      </g>
      <path d="M18 131L5 96Q4 92 9 92H52Q56 92 57 96L67 131Z" fill="#275348" stroke="#1b3934" stroke-width="2"/>
@@ -516,7 +554,7 @@
  <defs>
   <g id="trainer">
    <path fill="#f7e5bb" d="M-5-4H5V6H-5Z"/>
-   <path fill="#244f44" d="M-6 1Q-3 4 5 0L8 8Q-1 13-16 10Q-19 4-10 4Z"/>
+   <path fill="var(--shoe,#244f44)" d="M-6 1Q-3 4 5 0L8 8Q-1 13-16 10Q-19 4-10 4Z"/>
    <path stroke="#fffcf1" stroke-width="3" stroke-linecap="round" d="M-16 10Q-5 12 7 9M-8 4l2 2"/>
   </g>
  </defs>
@@ -535,23 +573,23 @@
     <path d="M0 0V25" stroke="#405873" stroke-width="16"/>
     <g id="near-knee">
      <path d="M0 0V23" stroke="#4f6b85" stroke-width="13"/>
-     <path d="M-5 20h10" stroke="#7993a5" stroke-width="4"/>
+     <path d="M-5 20h10" stroke="var(--hem,#7993a5)" stroke-width="4"/>
      <use href="#trainer" y="26"/>
     </g>
    </g>
    <g id="free-arm">
-    <path d="M0 0V19" stroke="#24313b" stroke-width="13"/>
+    <path d="M0 0V19" stroke="var(--shirt,#24313b)" stroke-width="13"/>
     <g id="elbow">
      <path d="M0 0V15" stroke="#c9774d" stroke-width="9"/>
-     <path d="M-5 0H5" stroke="#53656c" stroke-width="5"/>
+     <path d="M-5 0H5" stroke="var(--trim,#53656c)" stroke-width="5"/>
      <ellipse cy="18" rx="5.5" ry="7" fill="#e69a65"/>
      <path d="M-3 14l-4 4" stroke="#e69a65" stroke-width="4"/>
     </g>
    </g>
-   <path d="M-12 55Q2 41 2 28" stroke="#26333d" stroke-width="13" fill="none"/>
+   <path d="M-12 55Q2 41 2 28" stroke="var(--shirt,#26333d)" stroke-width="13" fill="none"/>
    <path d="M2 28L0 2" stroke="#da8d5d" stroke-width="10"/>
-   <path d="M-3 29L7 28" stroke="#526169" stroke-width="5"/>
-   <path fill="#293e54" d="M-46 79h39v10q-17 9-38 0Z"/>
+   <path d="M-3 29L7 28" stroke="var(--trim,#526169)" stroke-width="5"/>
+   <path fill="var(--pants,#293e54)" d="M-46 79h39v10q-17 9-38 0Z"/>
    <use href="#nick-shirt" transform="translate(-56 8) scale(.59 .62)"/>
    <g id="swing-head"><use href="#nick-face" transform="translate(-57 10) scale(.59)"/></g>
    <path id="tail" fill="none" stroke="#92683d" stroke-width="4"/>

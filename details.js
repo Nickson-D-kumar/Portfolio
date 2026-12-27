@@ -12,7 +12,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
   })
   // Accessories share the existing single-action timer and the standing avatar.
   const lens = x=>`<circle cx="${x}" cy="58" r="18" fill="#263337"/><circle cx="${x}" cy="58" r="12" fill="#8daea8"/><circle cx="${x-4}" cy="54" r="4" fill="white"/>`
-  const hands='<path d="M20 120L15 68M94 117L100 68" stroke="#26333d" stroke-width="17"/><path d="M15 67v-7M100 67v-7" stroke="#df905e" stroke-width="14"/>'
+  const hands='<path d="M20 120L15 68M94 117L100 68" stroke="var(--shirt,#26333d)" stroke-width="17"/><path d="M15 67v-7M100 67v-7" stroke="#df905e" stroke-width="14"/>'
   $('.standing',nick).insertAdjacentHTML('beforeend',`
     <g class="prop optics">${hands}<rect x="20" y="48" width="76" height="19" rx="6" fill="#364e49"/>${lens(37)}${lens(78)}</g>
     <g class="prop camera">${hands}<rect x="18" y="37" width="79" height="47" fill="#243138" rx="7"/><rect x="27" y="32" width="16" height="7" fill="#e6ab5e"/>${lens(59)}<circle class="glint" cx="86" cy="45" r="5" fill="#fff6bd"/></g>

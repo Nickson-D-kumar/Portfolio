@@ -9,7 +9,7 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     const ink=mark.cloneNode(true)
     ink.setAttribute('class','ink-name')
     ink.insertAdjacentHTML('beforeend',`<g class="fountain"><path fill="#244737" stroke="#c19449" stroke-width="1" d="M0 0L2-7 29-34Q35-37 35-30L7-2Z"/><path fill="#ebc47b" d="M0 0L2-7 7-2Z"/><path d="M25-30l5 5" stroke="#ebc47b" stroke-width="2"/></g>`)
-    ink.insertAdjacentHTML('beforeend',`<g class="signer" transform="translate(200 -23) scale(.4)"><use href="#nick-shirt"/><use href="#nick-face"/><path d="M77 88L98 105 111 88" stroke="#273d37" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="111" cy="87" r="9" fill="#de9363"/></g>`)
+    ink.insertAdjacentHTML('beforeend',`<g class="signer" transform="translate(200 -23) scale(.4)"><use href="#nick-shirt"/><use href="#nick-face"/><path d="M77 88L98 105 111 88" stroke="var(--shirt,#273d37)" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="111" cy="87" r="9" fill="#de9363"/></g>`)
     ink.insertAdjacentHTML('beforeend','<path class="pen-cap" d="M246 23l10-10" stroke="#d49e58" stroke-width="6" stroke-linecap="round"/>')
     const cover=$('.pen-cap',ink)
     const role=make('p','Web Developer   ×   UI/UX Designer')
@@ -91,7 +91,7 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
       <path fill="#f1ce91" d="M20-36Q23-100 60-107Q99-100 101-36Q61-54 20-36"/></g>
     <g class="umbrella"><path d="M108-42V106q-3 13-14 3" stroke="#b67945" stroke-width="5" fill="none"/>
       <path fill="#d79151" d="M-10-5q66-83 140-3Q108-20 87-5Q60-18 33-5Q10-17-10-5"/></g>
-    <g class="scope"><path d="M18 113l9-49m68 55-2-72" stroke="#26333d" stroke-width="16"/>
+    <g class="scope"><path d="M18 113l9-49m68 55-2-72" stroke="var(--shirt,#26333d)" stroke-width="16"/>
       <g transform="translate(42 57) rotate(-33)"><path d="M0-7h44v14H0" fill="#d5a858"/><path d="M38-12h49v24H38Z" fill="#315947"/><path d="M87-15v30" stroke="#e9c37d" stroke-width="7"/></g></g>`)
   let atEnd=false,byeTimer
   function read(){
@@ -140,7 +140,7 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     all('.paper-helper').forEach(node=>node.remove())
     const helper=make('span',undefined,'paper-helper '+type)
     helper.setAttribute('aria-hidden','true')
-    helper.innerHTML=`<svg viewBox="0 0 110 118"><use href="#nick-shirt"/><use href="#nick-face"/><path stroke="#26333d" stroke-width="15" stroke-linecap="round" d="M73 94l21-5"/><path d="M93 89l12-4" stroke="#d28a55" stroke-linecap="round" stroke-width="8"/>${type==='pencil'?'<path stroke="#cf9a45" stroke-width="6" d="M83 58l22 58"/>':type==='seal'?'<path d="M84 102h24v9H84zM90 82h12v20H90z" fill="#90593a"/>':''}</svg>`
+    helper.innerHTML=`<svg viewBox="0 0 110 118"><use href="#nick-shirt"/><use href="#nick-face"/><path stroke="var(--shirt,#26333d)" stroke-width="15" stroke-linecap="round" d="M73 94l21-5"/><path d="M93 89l12-4" stroke="#d28a55" stroke-linecap="round" stroke-width="8"/>${type==='pencil'?'<path stroke="#cf9a45" stroke-width="6" d="M83 58l22 58"/>':type==='seal'?'<path d="M84 102h24v9H84zM90 82h12v20H90z" fill="#90593a"/>':''}</svg>`
     el.append(helper)
     setTimeout(()=>helper.remove(),950)
   }
