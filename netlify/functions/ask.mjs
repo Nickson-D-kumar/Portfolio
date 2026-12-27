@@ -25,32 +25,29 @@ export default async function ask(request) {
   if (!Array.isArray(questions) || !questions.length || questions.length > 4 ||
       questions.some(q => typeof q !== 'string' || !q.trim() || q.length > 500)) return reply({}, 400)
 
-  const key = process.env.OPENAI_API_KEY?.trim()
-  if (!key || key === process.env.NETLIFY_AI_GATEWAY_KEY) return reply({}, 503)
+  const key = process.env.GEMINI_API_KEY?.trim()
+  if (!key) return reply({reason:'unconfigured'},503)
   try {
-    const result = await fetch('https://api.openai.com/v1/responses', {
+    const result = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent', {
       method: 'POST',
       signal: AbortSignal.timeout(14000),
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        model: process.env.NICK_MODEL || 'gpt-5.4-mini',
-        store: false,
-        instructions,
-        input: questions.map(content => ({ role: 'user', content })),
-        max_output_tokens: 600
+        systemInstruction: {parts:[{text:instructions}]},
+        contents: [{role:'user',parts:questions.map(text=>({text}))}],
+        generationConfig: {maxOutputTokens: 800}
       })
     })
     if (result.status === 429) {
       const detail = await result.json().catch(() => null)
-      const quota = [detail?.error?.code, detail?.error?.type].includes('insufficient_quota')
-      return reply({reason: quota ? 'quota' : 'busy'}, 429)
+      const daily = detail?.error?.details?.some(d=>d.violations?.some(v=>/perday/i.test(v.quotaId)))
+      return reply({reason: daily ? 'quota' : 'busy'}, 429)
     }
     if (!result.ok) return reply({}, 502)
     const response = await result.json()
-    const answer = response.output?.filter(item => item.type === 'message')
-      .flatMap(item => item.content || [])
-      .filter(part => part.type === 'output_text')
-      .map(part => part.text).join('\n').trim()
+    const answer = response.candidates?.[0]?.content?.parts
+      ?.filter(part => !part.thought && typeof part.text === 'string')
+      .map(part => part.text).join('').trim()
     return answer ? reply({ answer }) : reply({}, 502)
   } catch {
     return reply({}, 503)

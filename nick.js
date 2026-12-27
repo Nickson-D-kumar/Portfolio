@@ -273,7 +273,7 @@ const facts = window.nickFacts
   const initialMode = offline ? 'Local résumé search' : 'Résumé & portfolio'
   mode.textContent = initialMode
   $('#privacy').textContent = offline ? 'Offline preview · AI requires the server.' :
-    'OpenAI may process your last four questions. Avoid private details.'
+    'Google may use your last four questions to improve Gemini. Avoid private details.'
   let request
   function busy(on){
     $('#ask button').disabled=on
@@ -360,7 +360,7 @@ const facts = window.nickFacts
       if (request!==current) return
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw Error('Empty answer')
       pending.textContent = data.answer
-      mode.textContent = 'OpenAI · Résumé & portfolio'
+      mode.textContent = 'Gemini · Résumé & portfolio'
     } catch {
       if(request!==current) return
       mode.textContent = offline ? initialMode : reason==='busy' ? 'AI busy · Local search' :
