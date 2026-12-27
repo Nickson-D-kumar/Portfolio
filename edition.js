@@ -19,7 +19,9 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     const line=$('path',ink),pen=$('.fountain',ink)
     const signer=$('.signer',ink)
     const length=line.getTotalLength()
-    const start=performance.now()
+    const writingMs=1850
+    const signedAt=90+writingMs
+    let start
     let frame,leaving=false
     const events=new AbortController()
     function close(){
@@ -36,19 +38,23 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     }
     function draw(now){
       if(!motion.matches)return close()
+      if(start===undefined){
+        start=now
+        setTimeout(close,signedAt+1740)
+      }
       const elapsed=now-start
-      const t=Math.min(1,Math.max(0,(elapsed-90)/1370))
+      const t=Math.min(1,Math.max(0,(elapsed-90)/writingMs))
       line.style.strokeDashoffset=1-t
       const pt=line.getPointAtLength(length*t)
       pen.setAttribute('transform','translate('+pt.x+' '+pt.y+')')
-      const cap=Math.min(1,Math.max(0,(elapsed-1460)/230))
-      signer.style.opacity=Math.min(1,Math.max(0,(elapsed-1240)/160))*(1-Math.max(0,cap-.8)*5)
+      const cap=Math.min(1,Math.max(0,(elapsed-signedAt)/230))
+      signer.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+220)/160))*(1-Math.max(0,cap-.8)*5)
       cover.style.opacity=cap>0?1:0
       cover.setAttribute('transform','translate('+(16*(1-cap))+' '+(-12*(1-cap))+')')
       pen.style.opacity=1-cap
       if(t===1)pen.setAttribute('transform','translate('+(pt.x+cap*8)+' '+(pt.y-cap*12)+') rotate('+cap*14+')')
-      role.style.opacity=Math.min(1,Math.max(0,(elapsed-1180)/310))
-      if(elapsed<1750){frame=requestAnimationFrame(draw);return}
+      role.style.opacity=Math.min(1,Math.max(0,(elapsed-signedAt+280)/310))
+      if(elapsed<signedAt+290){frame=requestAnimationFrame(draw);return}
       if(leaving)return
       leaving=true
       const a=ink.getBoundingClientRect(),b=mark.getBoundingClientRect()
@@ -64,7 +70,6 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
     intro.oncancel=close
     addEventListener('keydown',e=>{if(e.key!=='Tab'){e.preventDefault();e.stopImmediatePropagation();close()}},{capture:true,signal:events.signal})
     frame=requestAnimationFrame(draw)
-    setTimeout(close,3200)
   }
   commands.push(['Replay signature intro',()=>{window.scrollTo({top:0,behavior:'instant'});signature(true)}])
   queueMicrotask(()=>{
