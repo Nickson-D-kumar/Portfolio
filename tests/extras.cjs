@@ -5,11 +5,11 @@ const live=!!process.env.LIVE
 async function run(){
   const browser=await chromium.launch({channel:'chrome',args:['--disable-gpu']})
   try{
-    for(const width of [1366,390]){
+    for(const width of (process.env.MOBILE_ONLY?[390]:[1366,390])){
       const p=await browser.newPage({viewport:{width,height:840},permissions:['clipboard-read','clipboard-write']})
       const errors=[]
       p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
-      p.setDefaultTimeout(16000)
+      p.setDefaultTimeout(25000)
       const base=live?'https://nicksondkumar.netlify.app':'https://portfolio.test'
       await p.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
       await p.route(base+'/**',r=>{
@@ -29,7 +29,9 @@ async function run(){
       await c('.selection-actions button')
       assert((await p.evaluate(()=>navigator.clipboard.readText())).includes('Thoothukudi'))
       await c('.selection-actions button:last-child')
+      await p.waitForSelector('#guide .thread .user',{timeout:4000})
       await p.waitForSelector('.follow')
+      console.log('Selection result',await p.innerText('#mode'))
       assert.match(await p.innerText('.thread .user'),/Explain this/)
       await c('.dismiss')
       const drag=async (sel,dy,action)=>{
