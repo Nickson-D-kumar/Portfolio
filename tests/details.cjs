@@ -20,8 +20,8 @@ async function run(){
       p.setDefaultTimeout(6000)
       const base=process.env.LIVE?'https://nicksondkumar.netlify.app':'http://127.0.0.1:'+server.address().port
       await p.route('https://api.open-meteo.com/**',r=>r.fulfill({json:{current:{temperature_2m:28,weather_code:63}}}))
-      await p.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
       await p.goto(base+'/index.html',{waitUntil:'domcontentloaded',timeout:30000})
+      await p.locator('#signature-intro').waitFor({state:'detached'})
       const click=s=>p.locator(s).first().click()
       const action=name=>p.waitForSelector('#mini[data-action="'+name+'"]',{timeout:3500})
       const shot=async(sel,name)=>{if(process.env.SHOTS)await p.locator(sel).first().screenshot({path:'../'+name+width+'.png'})}

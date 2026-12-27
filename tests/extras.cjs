@@ -11,7 +11,6 @@ async function run(){
       p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
       p.setDefaultTimeout(25000)
       const base=live?'https://nicksondkumar.netlify.app':'https://portfolio.test'
-      await p.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
       await p.route(base+'/**',r=>{
         const file=decodeURIComponent(new URL(r.request().url()).pathname)
         if(r.request().method()==='POST' && file!=='/api/mini-nick')return r.fulfill({body:'test'})
@@ -23,6 +22,7 @@ async function run(){
       const c=s=>p.locator(s).first().click()
       const shot=async (s,name)=>{if(process.env.SHOTS)await p.locator(s).first().screenshot({path:'../'+name+width+'.png'})}
       await p.goto(base+'/',{waitUntil:'domcontentloaded',timeout:45000})
+      await p.locator('#signature-intro').waitFor({state:'detached'})
       await p.waitForSelector('.selection-actions',{state:'attached'})
       await p.waitForTimeout(2300)
       await p.evaluate(()=>getSelection().selectAllChildren(document.querySelector('.tagline')))

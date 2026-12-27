@@ -15,7 +15,6 @@ async function run(){
         const file=decodeURIComponent(new URL(route.request().url()).pathname)
         return route.fulfill({path:path.join(__dirname,'../dist',file)})
       })
-      await page.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
       await page.goto('https://portfolio.test/index.html#contact')
       const submit=async()=>{
         await page.fill('#Name','Test')

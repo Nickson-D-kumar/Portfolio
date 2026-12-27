@@ -12,7 +12,6 @@ const path=new URL(route.request().url()).pathname
 if(path==='/api/mini-nick')return route.fulfill({json:{answer:'Guided answer'}})
 return route.fulfill({path:require('path').join(__dirname,'../dist',decodeURIComponent(path))})
 })
-await p.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
 await p.goto('https://test.invalid/index.html')
 const click=s=>p.locator(s).first().click()
 await click('.hot.keys')

@@ -1,5 +1,5 @@
 function installEdition({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,go,brief,showProject}){
-  // The session intro is skipped on deep links, restored scroll positions and reduced motion.
+  // Play on each home launch while keeping shared projects and section links direct.
   function signature(replay=false){
     const mark=$('.wordmark .autograph')
     if(!mark || !motion.matches || $('#signature-intro'))return
@@ -68,11 +68,8 @@ function installEdition({$,all,make,button,commands,openPanel,studio,content,min
   }
   commands.push(['Replay signature intro',()=>{window.scrollTo({top:0,behavior:'instant'});signature(true)}])
   queueMicrotask(()=>{
-    if(location.hash || scrollY || !motion.matches)return
-    try{
-      if(sessionStorage.getItem('ndk.intro'))return
-      sessionStorage.setItem('ndk.intro','1')
-    }catch{return}
+    if(location.hash && location.hash!=='#home')return
+    if(new URL(location.href).searchParams.has('project') || !motion.matches)return
     signature()
   })
 
