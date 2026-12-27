@@ -42,13 +42,11 @@
 /* Clay views only replace the illustration once a frame is available. */
 .clay{display:block;width:100%;opacity:0}
 .clay[data-ready]{opacity:1}
-.clay-desk{position:absolute;inset:0;height:100%;pointer-events:none}
 .nick{position:relative}
 
 #mini:not([data-action],.wet,.inspecting,.perched,.floating,.dragging,.at-end) .nick[aria-expanded=false]:has(.clay[data-ready])>svg{visibility:hidden}
 
 
-.scene:has(.clay[data-ready])>svg{opacity:0}
 .scene .hot{z-index:1}
 .room-stage,.room-stage+.orbit{grid-column:1/-1;min-width:0}
 .clay-room,.clay-shelf{touch-action:pan-y;cursor:grab}
@@ -83,12 +81,7 @@
 
 .pen-shade{position:absolute;top:0;left:0;width:5em;height:47em;margin-top:-47em;background:#53391238;transform-origin:0 100%;filter:blur(3em);border-radius:100%;pointer-events:none}
 #signature-intro[open]{animation:none}
-.clay-desk,.clay-shelf{filter:drop-shadow(0 5px 5px #37281014)}
-.scene:has(.clay[data-ready]) .hot.mug{left:24%;top:57%}
-.scene:has(.clay[data-ready]) .hot.monitor{left:8%;top:46%;width:16%;height:21%}
-.scene:has(.clay[data-ready]) .hot.books{top:64%;width:16%;height:23%}
-.scene:has(.clay[data-ready]) .hot.light{left:18%;top:24%;width:15%;height:21%}
-.scene:has(.clay[data-ready]) .hot.keys{top:71%;left:35%;height:15%;width:13%}
+.clay-shelf{filter:drop-shadow(0 5px 5px #37281014)}
 .room-stage+.orbit{margin-top:-12px}
 #studio .leaf{overflow-wrap:anywhere}
 /* Keep both clicks on the button as its pose changes. */

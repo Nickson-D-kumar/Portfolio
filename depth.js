@@ -270,7 +270,6 @@ function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,
   }
   if(location.protocol==='file:'||!window.WebGL2RenderingContext)return
   const refresh=()=>visible.forEach(rebuild=>rebuild())
-  mount(scene,'desk')
   const shelf=make('div',undefined,'shelf')
   $('#awards>div').append(shelf)
   mount(shelf,'shelf',i=>all('.award-open')[Number(i)]?.click())
