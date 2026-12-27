@@ -85,7 +85,7 @@
     if (e.key === 'Escape' && !panel.hidden) dismiss()
   })
   document.addEventListener('click', e => {
-    if (!e.target.closest('.hot.mug,.interview-entry') && !e.composedPath().includes(mini) && !panel.hidden) chat(false)
+    if (!e.target.closest('.hot.mug,.interview-entry,.selection-actions') && !e.composedPath().includes(mini) && !panel.hidden) chat(false)
   })
   addEventListener('scroll', () => { if (scrollY > 100) greeting.hidden = true }, {passive:true})
 
@@ -117,7 +117,7 @@
     if(from.bottom<0 || from.top>h || h<270)return
     const s=Math.min(home.height/148,w/470,h/430,1)
     const x0=home.left+home.width/2+25*s, y0=home.bottom-148*s
-    const right=w-88*s,left=98*s,top=115*s,bottom=h-220*s
+    const right=w-88*s,left=140*s,top=115*s,bottom=h-220*s
     const mid=(left+right)/2
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
     svg.classList.add('flight')
@@ -146,7 +146,7 @@
     passenger.append(rider)
     document.body.append(svg)
     // Fly from the button to Nick, then bank around the viewport once.
-    const startX=from.left+from.width/2, startY=from.top+from.height/2
+    const startX=home.left+home.width*.4, startY=home.top+home.height*.55
     const route=trail.cloneNode()
     route.setAttribute('d',`M${x0} ${y0}
       C${right} ${bottom} ${left} ${bottom+60*s} ${left} ${(top+bottom)/2}
@@ -662,6 +662,7 @@ const facts = window.nickFacts
     }
   }
   document.addEventListener('coffeechat',()=>launch())
+  document.addEventListener('selectionquestion',e=>launch(e.detail))
   document.addEventListener('interview',()=>{
     launch()
     restart.onclick()

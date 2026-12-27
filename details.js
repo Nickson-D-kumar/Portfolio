@@ -31,6 +31,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
   nick.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0)return
     blockClick=false
+    mini.dispatchEvent(new Event("undock"))
     cancelDrop()
     const rect=nick.getBoundingClientRect()
     dragging={vx:0,last:e.clientX,time:e.timeStamp,id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top}
@@ -41,6 +42,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     const dx=e.clientX-dragging.x,dy=e.clientY-dragging.y
     if(!blockClick && Math.hypot(dx,dy)<7)return
     dragging.vx=(e.clientX-dragging.last)/Math.max(10,e.timeStamp-dragging.time)
+    dragging.pointer={x:e.clientX,y:e.clientY}
     dragging.last=e.clientX
     dragging.time=e.timeStamp
     blockClick=true
@@ -58,7 +60,9 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     dragging=null
     if(!mini.classList.contains('dragging'))return
     mini.classList.remove('dragging')
-    if(!motion.matches || !hold)return
+    if(!hold)return
+    const drop=new CustomEvent('nickdrop',{cancelable:true,detail:{...hold.pointer,place}})
+    if(!mini.dispatchEvent(drop) || !motion.matches)return
     const rect=nick.getBoundingClientRect()
     const parachute=rect.top<innerHeight*.25
     const fall=parachute?innerHeight-rect.bottom-16:Math.min(58,innerHeight-rect.bottom-10)
@@ -87,6 +91,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     act('five',1150)
   })
   function resetPosition(){
+    mini.dispatchEvent(new Event('undock'))
     cancelDrop()
     mini.style.removeProperty('right')
     mini.style.removeProperty('bottom')

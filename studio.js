@@ -43,6 +43,7 @@
   }
   $('.exit').onclick = () => studio.close()
   studio.addEventListener('click', e => {
+    if(e.target!==studio || !e.detail)return
     const r = studio.getBoundingClientRect()
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) studio.close()
   })
@@ -73,6 +74,7 @@
     }
     content.append(make('p',window.nickFacts.identity),links)
     content.append(make('p',window.nickFacts.availability))
+    content.append(button('Compare a job description ↗',jobMatch,'quiet-link'))
     heading('Education')
     content.append(make('p',window.nickFacts.education))
     heading('Skills')
@@ -261,7 +263,7 @@
   const idleStates = ['coffee','music','sleep','wake']
   let activityTimer, coffeeTimer, musicTimer, sleepTimer, settleTimer, wakeTimer
   let asleep = false, previousSection, initial = true
-  const active = () => !mini.matches('.travel,.gliding,.dragging,.floating') && $('#guide').hidden &&
+  const active = () => !mini.matches('.travel,.gliding,.dragging,.floating,.perched,.inspecting') && $('#guide').hidden &&
     !document.querySelector('dialog[open]') && !asleep
   function finish() {
     clearTimeout(activityTimer)
@@ -460,7 +462,13 @@
   const notice=make('p','','delivery')
   notice.setAttribute('role','status')
   contact.append(notice)
-  contact.addEventListener('input',()=>{notice.textContent='';act('write',1800)})
+  $('.letter > path:nth-child(2)',nick).setAttribute('pathLength',1)
+  contact.addEventListener('input',()=>{
+    notice.textContent=''
+    const length=$('#Message').value.length
+    $('.letter > path:nth-child(2)',nick).style.strokeDashoffset=1-Math.min(1,length/120)
+    act('write',2200)
+  })
   contact.addEventListener('submit',async e=>{
     e.preventDefault()
     if(location.protocol==='file:'){
@@ -481,6 +489,10 @@
       if(!result.ok)throw Error()
       contact.reset()
       notice.textContent='Message sent. Thanks for getting in touch!'
+      if(active() && motion.matches){
+        act('fold',550)
+        await new Promise(resolve=>setTimeout(resolve,470))
+      }
       document.dispatchEvent(new CustomEvent('letterflight',{detail:send}))
     }catch{
       notice.textContent='Couldn’t confirm delivery. Your message is still here. Please retry or use the email link.'
@@ -709,4 +721,5 @@
   })
   installEdition({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,go,brief,showProject})
   installDetails({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,hotspot,go,flows})
+  const {jobMatch}=installExtras({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,showProject})
 })()

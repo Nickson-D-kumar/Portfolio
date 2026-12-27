@@ -27,19 +27,21 @@ async function run(){
       await submit()
       assert.equal(await page.inputValue('#Message'),'Test only')
       assert.equal(await page.locator('.flight').count(),0)
+      await page.evaluate(()=>{
+        window.flightPoints=[]
+        const track=()=>{
+          const rider=document.querySelector('#mini.gliding') && document.querySelector('.flight .passenger')
+          if(rider)window.flightPoints.push(rider.getBoundingClientRect().x)
+          requestAnimationFrame(track)
+        }
+        track()
+      })
       status=200
       await submit()
       await page.waitForSelector('.gliding',{state:'attached',timeout:5000})
-      const points=[]
-      const deadline=Date.now()+7500
-      for(let i=0;Date.now()<deadline;i++){
-        const box=await page.locator('.passenger').boundingBox({timeout:500}).catch(()=>null)
-        if(!box)break
-        points.push(box.x)
-        if(i===4 && process.env.CAPTURE)await page.screenshot({path:'../glide'+width+'.png',clip:{x:Math.max(0,Math.min(width-240,box.x-80)),y:Math.max(0,box.y-110),width:240,height:290}})
-        await page.waitForTimeout(80)
-      }
-      await page.waitForSelector('.flight',{state:'detached',timeout:5500})
+      await page.waitForSelector('.flight',{state:'detached',timeout:9500})
+      const points=await page.evaluate(()=>window.flightPoints)
+      console.log('Flight range',Math.min(...points),Math.max(...points))
       assert(Math.min(...points)<width*.35 && Math.max(...points)>width*.65)
       assert(await page.locator('.nick').isVisible())
       assert.equal(await page.inputValue('#Message'),'')
