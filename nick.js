@@ -49,11 +49,24 @@
 
   const mini = $('#mini'), nick = $('.nick'), panel = $('#guide')
   const greeting = $('.greeting'), input = $('#ask input'), log = $('.thread')
+  let moodTimer
+  const smile=$('#mouth').getAttribute('d'), brows=$('#brows').getAttribute('d')
+  function mood(name){
+    clearTimeout(moodTimer)
+    const puzzled=name==='unsure', thinking=name==='thinking'
+    $('#brows').setAttribute('d',puzzled?'M27 39q6-6 13-1m20 4q7-3 13 2':brows)
+    $('#brows').setAttribute('transform',name==='happy'?'translate(0 -4)':'')
+    $('#mouth').setAttribute('d',thinking?'M44 64q5-3 12 0q-5 3-12 0':puzzled?'M42 65q8-7 16 0q-8-2-16 0':name==='happy'?'M37 61Q50 65 63 60Q52 84 37 61':smile)
+    $('#teeth').style.opacity=thinking||puzzled?'0':'1'
+    $('.eyelids').setAttribute('transform',thinking?'translate(1 -2)':'')
+    if(name && !thinking) moodTimer=setTimeout(()=>mood(''),2400)
+  }
   function chat(open) {
     panel.hidden = !open
     nick.setAttribute('aria-expanded',open)
     greeting.hidden = true
     if (open) {
+      endTour()
       fitChat()
       if ($('#talk').hidden || matchMedia('(pointer:coarse)').matches) $('.dismiss').focus({preventScroll:true})
       else input.focus({preventScroll:true})
@@ -72,7 +85,7 @@
     if (e.key === 'Escape' && !panel.hidden) dismiss()
   })
   document.addEventListener('click', e => {
-    if (!e.composedPath().includes(mini) && !panel.hidden) chat(false)
+    if (!e.target.closest('.hot.mug') && !e.composedPath().includes(mini) && !panel.hidden) chat(false)
   })
   addEventListener('scroll', () => { if (scrollY > 100) greeting.hidden = true }, {passive:true})
 
@@ -159,6 +172,7 @@
     frame = requestAnimationFrame(tick)
   }
   function visit(id, entry) {
+    endTour()
     chat(false)
     const target = entry || document.getElementById(id)
     const label = anchors.find(a => a.hash === '#'+id)?.textContent || 'Work'
@@ -281,6 +295,7 @@ const facts = window.nickFacts
     panel.querySelectorAll('.ask-project,.follow button,.suggest button').forEach(b=>b.disabled=on)
   }
   restart.onclick=()=>{
+    mood('')
     request?.abort()
     request=null
     questions.length=0
@@ -342,6 +357,7 @@ const facts = window.nickFacts
     const current = new AbortController()
     request=current
     busy(true)
+    mood('thinking')
     if(questions.at(-1)!==text.trim()) questions.push(text.trim())
     let reason=''
     if (questions.length>4) questions.shift()
@@ -371,6 +387,7 @@ const facts = window.nickFacts
         pending.classList.remove('pending')
         request=null
         busy(false)
+        mood(/couldn.t find|isn.t listed|not listed/i.test(pending.textContent)?'unsure':'happy')
       }
     }
     const previousView=$('[data-view][aria-pressed=true]',panel).dataset.view
@@ -381,6 +398,12 @@ const facts = window.nickFacts
       $('.follow',log)?.remove()
       respond(text,q,named,matches,requested)
     } : null)
+    if(named.length===1){
+      const project=$('h3',named[0]).textContent
+      const follow=$('.follow',log)
+      follow.prepend(tool('Tech stack',()=>answer('Which technologies power '+project+'?')),
+        tool('Open project',()=>openProject(named[0])))
+    }
     revealLatest()
     if (!talk.hidden && pending.getBoundingClientRect().top < talk.getBoundingClientRect().top) {
       talk.scrollTop += pending.getBoundingClientRect().top - talk.getBoundingClientRect().top - 10
@@ -399,6 +422,7 @@ const facts = window.nickFacts
     if (/^(?:hi+|hey+|hello+|hai+|vanakkam|வணக்கம்|good morning|good evening|good afternoon|how are you)(?: (?:there|bro|mini nick|nick|how are you))*$/.test(q)) {
       message(q.startsWith('வணக்கம்') ? 'வணக்கம்! நான் மினி நிக். நிக்சனின் திறமைகள் அல்லது திட்டங்கள் பற்றி கேளுங்கள்.' :
         'Hey! I’m Mini Nick. Want a quick intro to Nickson, a look at his skills, or a tour of his projects?')
+      mood('happy')
       const choices=document.createElement('div')
       choices.className='follow'
       for(const [label,prompt] of [['Quick intro','Who is Nickson?'],['Skills','What are his skills?']]){
@@ -485,11 +509,66 @@ const facts = window.nickFacts
   }
   document.querySelectorAll('.suggest button').forEach(b=>b.onclick=()=>answer(b.textContent))
 
+  // Guided stops are advanced explicitly, never by generated text.
+  const tour=document.createElement('aside')
+  tour.id='nick-tour'
+  tour.hidden=true
+  tour.setAttribute('aria-label','Mini Nick portfolio tour')
+  const step=document.createElement('strong'), narration=document.createElement('p')
+  narration.setAttribute('aria-live','polite')
+  const stops=[
+    ['home',facts.identity],['projects',projects.slice(0,2).map(c=>$('.work-desc',c).textContent).join(' ')],
+    ['about',facts.education],['skills',facts.development],['awards',facts.awards],['contact',facts.availability]
+  ]
+  let tourRequest, position=0
+  function endTour(){
+    tourRequest?.abort()
+    tour.hidden=true
+  }
+  const back=tool('Back',()=>stopAt(position-1))
+  const forward=tool('Next',()=>position===stops.length-1?endTour():stopAt(position+1))
+  tour.append(step,narration,back,forward,tool('End tour',endTour))
+  document.body.append(tour)
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tour.hidden) endTour()})
+  async function stopAt(i){
+    endTour()
+    position=i
+    const [id,summary]=stops[i]
+    const label=anchors.find(a=>a.hash==='#'+id).textContent
+    visit(id)
+    tour.hidden=false
+    step.textContent='Mini Nick  ·  '+(i+1)+' / '+stops.length+'  ·  '+label
+    narration.textContent=summary
+    back.disabled=!i
+    forward.textContent=i===stops.length-1?'Finish':'Next →'
+    forward.focus({preventScroll:true})
+    if(offline)return
+    const controller=tourRequest=new AbortController()
+    try{
+      const response=await fetch('/api/mini-nick',{method:'POST',headers:{'Content-Type':'application/json'},
+        signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]),
+        body:JSON.stringify({questions:['Guide me through Nickson’s '+id+' section in one friendly sentence under 30 words.']})})
+      if(!response.ok)return
+      const data=await response.json()
+      if(!controller.signal.aborted && typeof data.answer==='string' && data.answer.trim()) narration.textContent=data.answer
+    }catch{ /* Keep the local tour text. */ }
+  }
+  function launch(prompt){
+    view('talk')
+    chat(true)
+    if(prompt){
+      if(request){request.abort();request=null;busy(false);$('.pending',log)?.remove()}
+      answer(prompt)
+    }
+  }
+  document.addEventListener('coffeechat',()=>launch())
+  const start=()=>stopAt(0)
+  $('#hello').append(tool('Start guided tour →',start,'tour-link'),tool('Recruiter mode',()=>document.querySelector('[data-panel="brief"]').click(),'tour-link'))
   const jump = $('#jump')
   const hint = document.createElement('p')
   hint.className='chat-note'
   hint.textContent='Pick a section and I’ll take you there.'
-  jump.append(hint)
+  jump.append(hint,tool('Start guided tour →',start,'tour-link'))
   anchors.forEach((link,i)=>{
     const destination=tool(link.textContent,()=>{view('talk');visit(link.hash.slice(1))},'jump-item')
     destination.dataset.index=String(i+1).padStart(2,'0')
@@ -525,6 +604,20 @@ const facts = window.nickFacts
     description.textContent=$('.work-desc',project).textContent
     if(motion.matches && !gallery.hidden) picture.animate([{opacity:.5,translate:'5px 0'},{opacity:1,translate:'0 0'}],{duration:210})
   }
+  projects.forEach((card,i)=>{
+    const ask=tool('Ask Mini Nick ↗',e=>{
+      e.stopPropagation()
+      if(drawer.open)drawer.close()
+      selectProject(i)
+      launch('Explain '+$('h3',card).textContent)
+    },'ask-card')
+    ask.setAttribute('aria-label','Ask Mini Nick about '+$('h3',card).textContent)
+    $('.links',card).append(ask)
+  })
+  drawer.addEventListener('projectready',event=>{
+    detail.querySelectorAll('.ask-card,.preview-toggle').forEach(el=>el.remove())
+    $('.copy',detail).prepend(tool('Ask Mini Nick ↗',e=>{e.stopPropagation();$('.ask-card',event.detail).click()},'ask-card'))
+  })
   selectProject(0)
   gallery.addEventListener('keydown',event=>{
     if(event.key==='ArrowRight') next.click()

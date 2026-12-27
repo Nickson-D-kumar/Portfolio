@@ -70,6 +70,7 @@
       links.append(link)
     }
     content.append(make('p',window.nickFacts.identity),links)
+    content.append(make('p',window.nickFacts.availability))
     heading('Education')
     content.append(make('p',window.nickFacts.education))
     heading('Skills')
@@ -81,6 +82,10 @@
       item.append(make('span',$('.work-desc',card).textContent))
       content.append(item)
     }
+    content.append(button('Ask Mini Nick about these projects',()=>{
+      studio.close()
+      document.dispatchEvent(new Event('coffeechat'))
+    },'brief-item'))
     heading('Achievements')
     for (const item of all('#awards article')) content.append(make('p',$('.history-kind',item).textContent+' · '+$('h3',item).textContent))
     content.append(button('Print or save PDF',()=>window.print(),'btn'))
@@ -195,12 +200,16 @@
   hotspot(button('',palette,'hot monitor'),'Monitor · Commands')
   hotspot(button('',()=>go('projects'),'hot computer'),'Laptop · Projects')
   hotspot(button('',chooseTheme,'hot plant'),'Plant · Themes')
+  hotspot(button('',()=>$('.play-build').click(),'hot keys'),'Keyboard · Replay the build')
+  hotspot(button('',()=>document.dispatchEvent(new Event('coffeechat')),'hot mug'),'Coffee · Chat with Mini Nick')
   let lastNight
   function clock() {
     const [hour,minute] = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).split(':').map(Number)
     $('#hour').setAttribute('transform','rotate('+(hour*30+minute/2)+')')
     $('#minute').setAttribute('transform','rotate('+minute*6+')')
-    const night=hour<6 || hour>=18
+    const local=new Date().getHours()
+    const night=local<6 || local>=19
+    scene.dataset.sky=night?'night':local<10?'morning':local>=16?'sunset':'day'
     if (night===lastNight) return
     lastNight=night
     scene.classList.toggle('night',night)
@@ -500,6 +509,55 @@
     ['Choose a chat','Send a message','Receive a reply'],
     ['Book courier','Assign employee','Track delivery']
   ]
+  // One preview at a time. Reuse the case study sequence and local artwork.
+  let cancelPreview=()=>{}
+  cards.forEach((card,i)=>{
+    const art=$('.work-art',card)
+    const caption=make('span','','preview-caption')
+    caption.hidden=true
+    art.append(caption)
+    const toggle=button('Preview',()=>playing?stop():play(),'preview-toggle')
+    toggle.setAttribute('aria-label','Preview '+$('h3',card).textContent)
+    $('.links',card).append(toggle)
+    let playing=false, timer
+    function stop(){
+      clearTimeout(timer)
+      playing=false
+      art.classList.remove('screening')
+      caption.hidden=true
+      toggle.textContent='Preview'
+      toggle.setAttribute('aria-pressed','false')
+    }
+    function play(){
+      cancelPreview()
+      cancelPreview=stop
+      playing=true
+      art.classList.add('screening')
+      toggle.textContent='Stop'
+      toggle.setAttribute('aria-pressed','true')
+      caption.hidden=false
+      let n=0
+      function frame(){
+        if(n===3)return stop()
+        caption.textContent=(n+1)+' / 3   ·   '+flows[i][n++]
+        timer=setTimeout(frame,1850)
+      }
+      frame()
+    }
+    art.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse' && motion.matches && !playing)play()})
+    art.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')stop()})
+    art.addEventListener('click',stop)
+  })
+  $('.photo-mount').insertAdjacentHTML('beforeend',
+    '<svg class="hello-note" viewBox="0 0 96 60" aria-hidden="true"><path pathLength="1" d="M6 39Q13 30 20 7Q13 6 8 42Q25 13 21 32Q20 45 32 25Q26 47 43 30M35 15l1-2M49 28l7-22M47 37l1-2M25 50Q64 60 89 29L73 34M89 29L86 44"/></svg>')
+  const ink=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('inked');ink.unobserve(entry.target)}
+  }))
+  for(const el of all('#about h2 em,#contact h2 em')){
+    el.insertAdjacentHTML('beforeend','<svg class="pencil" aria-hidden="true" viewBox="0 0 200 15" preserveAspectRatio="none"><path pathLength="1" d="M2 11Q78 -1 198 6Q92 5 47 13"/></svg>')
+    ink.observe(el)
+  }
+  ink.observe($('.hello-note'))
   const demos = {6:'tour',7:'food',8:'chat'}
   function showCase(card) {
     const i=[...cards].indexOf(card)
