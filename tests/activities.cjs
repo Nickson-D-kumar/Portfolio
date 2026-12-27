@@ -8,7 +8,7 @@ async function verify() {
   const browser = await chromium.launch({channel:'chrome'})
   try {
     for (const width of [1366,390]) {
-      const page = await browser.newPage({viewport:{width,height:860},reducedMotion:'no-preference'})
+      const page = await browser.newPage({timezoneId:'Asia/Kolkata',viewport:{width,height:860},reducedMotion:'no-preference'})
       const errors = []
       page.on('pageerror', e=>errors.push(e.message))
       const mini = page.locator('#mini')
@@ -16,7 +16,8 @@ async function verify() {
         await page.waitForFunction(value => document.querySelector('#mini').dataset.action === value, action, {timeout:6000})
       }
       await page.clock.install({time:new Date('2026-12-26T21:59:50+05:30')})
-      await page.goto(url)
+      await page.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
+      await page.goto(url,{waitUntil:'domcontentloaded'})
       await check('walk')
       assert.equal(await page.locator('.light').getAttribute('aria-pressed'),'true')
       await page.clock.fastForward(15010)

@@ -15,6 +15,7 @@ async function run(){
         const file=decodeURIComponent(new URL(route.request().url()).pathname)
         return route.fulfill({path:path.join(__dirname,'../dist',file)})
       })
+      await page.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
       await page.goto('https://portfolio.test/index.html#contact')
       const submit=async()=>{
         await page.fill('#Name','Test')
@@ -30,12 +31,13 @@ async function run(){
       await submit()
       await page.waitForSelector('.gliding',{state:'attached',timeout:5000})
       const points=[]
-      for(let i=0;i<11;i++){
+      const deadline=Date.now()+7500
+      for(let i=0;Date.now()<deadline;i++){
         const box=await page.locator('.passenger').boundingBox({timeout:500}).catch(()=>null)
         if(!box)break
         points.push(box.x)
         if(i===4 && process.env.CAPTURE)await page.screenshot({path:'../glide'+width+'.png',clip:{x:Math.max(0,Math.min(width-240,box.x-80)),y:Math.max(0,box.y-110),width:240,height:290}})
-        await page.waitForTimeout(290)
+        await page.waitForTimeout(80)
       }
       await page.waitForSelector('.flight',{state:'detached',timeout:5500})
       assert(Math.min(...points)<width*.35 && Math.max(...points)>width*.65)

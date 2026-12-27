@@ -85,7 +85,7 @@
     if (e.key === 'Escape' && !panel.hidden) dismiss()
   })
   document.addEventListener('click', e => {
-    if (!e.target.closest('.hot.mug') && !e.composedPath().includes(mini) && !panel.hidden) chat(false)
+    if (!e.target.closest('.hot.mug,.interview-entry') && !e.composedPath().includes(mini) && !panel.hidden) chat(false)
   })
   addEventListener('scroll', () => { if (scrollY > 100) greeting.hidden = true }, {passive:true})
 
@@ -374,6 +374,7 @@
     openTimer = setTimeout(() => card.querySelector('.work-arrow').click(), motion.matches ? swingDuration+40 : 0)
   }
 const facts = window.nickFacts
+  let interview=false
   const questions = []
   const offline = location.protocol === 'file:'
   const mode = $('#mode')
@@ -391,6 +392,7 @@ const facts = window.nickFacts
     mood('')
     request?.abort()
     request=null
+    interview=false
     questions.length=0
     log.replaceChildren()
     input.value=''
@@ -458,7 +460,7 @@ const facts = window.nickFacts
       if (offline) throw Error('Offline preview')
       const response = await fetch('/api/mini-nick',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({questions}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(17000)])
+        body:JSON.stringify({questions,interview}),signal:AbortSignal.any([current.signal,AbortSignal.timeout(17000)])
       })
       if (response.status===429) {
         const detail=await response.json().catch(()=>null)
@@ -469,7 +471,7 @@ const facts = window.nickFacts
       if (request!==current) return
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw Error('Empty answer')
       pending.textContent = data.answer
-      mode.textContent = 'Gemini · Résumé & portfolio'
+      mode.textContent = interview?'Gemini · Interview mode':'Gemini · Résumé & portfolio'
     } catch {
       if(request!==current) return
       mode.textContent = offline ? initialMode : reason==='busy' ? 'AI busy · Local search' :
@@ -660,13 +662,26 @@ const facts = window.nickFacts
     }
   }
   document.addEventListener('coffeechat',()=>launch())
+  document.addEventListener('interview',()=>{
+    launch()
+    restart.onclick()
+    interview=true
+    mode.textContent='Interview mode'
+    message('I’ll answer from Nickson’s résumé and project notes. Ask about a decision, a technical challenge or his experience. Start a new chat to exit.')
+    const prompts=document.createElement('div')
+    prompts.className='follow'
+    for(const [label,q] of [['SkyGuard','How does SkyGuard detect anomalies?'],['Teamwork','What team experience is listed?'],['Database design','How does Roam prevent overlapping bookings?']])
+      prompts.append(tool(label,()=>answer(q)))
+    log.append(prompts)
+    revealLatest()
+  })
   const start=()=>stopAt(0)
   $('#hello').append(tool('Start guided tour →',start,'tour-link'),tool('Recruiter mode',()=>document.querySelector('[data-panel="brief"]').click(),'tour-link'))
   const jump = $('#jump')
   const hint = document.createElement('p')
   hint.className='chat-note'
   hint.textContent='Pick a section and I’ll take you there.'
-  jump.append(hint,tool('Start guided tour →',start,'tour-link'))
+  jump.append(hint,tool('Start guided tour →',start,'tour-link'),tool('Interview mode',()=>document.dispatchEvent(new Event('interview')),'tour-link'))
   anchors.forEach((link,i)=>{
     const destination=tool(link.textContent,()=>{view('talk');visit(link.hash.slice(1))},'jump-item')
     destination.dataset.index=String(i+1).padStart(2,'0')

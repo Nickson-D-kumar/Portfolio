@@ -31,24 +31,53 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
   nick.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0)return
     blockClick=false
+    cancelDrop()
     const rect=nick.getBoundingClientRect()
-    dragging={id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top}
+    dragging={vx:0,last:e.clientX,time:e.timeStamp,id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top}
     nick.setPointerCapture(e.pointerId)
   })
   nick.addEventListener('pointermove',e=>{
     if(e.pointerId!==dragging?.id)return
     const dx=e.clientX-dragging.x,dy=e.clientY-dragging.y
     if(!blockClick && Math.hypot(dx,dy)<7)return
+    dragging.vx=(e.clientX-dragging.last)/Math.max(10,e.timeStamp-dragging.time)
+    dragging.last=e.clientX
+    dragging.time=e.timeStamp
     blockClick=true
     if(!$('#guide').hidden) $('.dismiss').click()
     mini.classList.add('dragging')
     place(dragging.left+dx,dragging.top+dy)
   })
-  nick.addEventListener('lostpointercapture',()=>{
+  let falling
+  function cancelDrop(){
+    cancelAnimationFrame(falling)
+    mini.classList.remove('floating','canopy')
+  }
+  nick.addEventListener('lostpointercapture',e=>{
+    const hold=dragging
     dragging=null
     if(!mini.classList.contains('dragging'))return
     mini.classList.remove('dragging')
-    if(motion.matches)nick.animate([{translate:'0 -6px'},{translate:'0 1px',offset:.6},{translate:'0 0'}],{duration:290})
+    if(!motion.matches || !hold)return
+    const rect=nick.getBoundingClientRect()
+    const parachute=rect.top<innerHeight*.25
+    const fall=parachute?innerHeight-rect.bottom-16:Math.min(58,innerHeight-rect.bottom-10)
+    const vx=e.timeStamp-hold.time>120?0:Math.max(-1,Math.min(1,hold.vx))
+    const duration=parachute?1550:420
+    const start=performance.now()
+    mini.classList.add('floating')
+    mini.classList.toggle('canopy',parachute)
+    function tick(now){
+      if(!motion.matches||mini.matches('.travel,.gliding')||!$('#guide').hidden)return cancelDrop()
+      const t=Math.min(1,(now-start)/duration)
+      const u=Math.min(1,t/.83)
+      const x=rect.left+vx*95*(1-(1-u)**3)+(parachute?Math.sin(u*2*Math.PI)*22:0)
+      const y=rect.top+fall*(parachute?u*(1.4-.4*u):u*u)-Math.sin(Math.PI*Math.max(0,(t-.83)/.17))*6
+      place(x,y)
+      if(t<1)falling=requestAnimationFrame(tick)
+      else cancelDrop()
+    }
+    falling=requestAnimationFrame(tick)
   })
   nick.addEventListener('click',e=>{
     if(blockClick && e.detail){e.stopImmediatePropagation();blockClick=false}
@@ -58,6 +87,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
     act('five',1150)
   })
   function resetPosition(){
+    cancelDrop()
     mini.style.removeProperty('right')
     mini.style.removeProperty('bottom')
     mini.style.removeProperty('--bubble-x')
@@ -182,6 +212,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
           if(!Number.isFinite(code))throw Error()
           const state=code<2?'clear':code<=48?'cloudy':code>=71&&code<=77||code===85||code===86?'snow':'rain'
           scene.dataset.weather=state
+          mini.classList.toggle('wet',state==='rain')
           weather=status.textContent=Math.round(current.temperature_2m)+' °C · '+state+' · Look at the desk window.'
           load.disabled=false
         }catch{fail()}

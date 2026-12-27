@@ -8,6 +8,7 @@ async function check(){
     p.setDefaultTimeout(13000)
     p.on('pageerror',e=>console.error(e.message))
     p.on('requestfailed',r=>console.log('Failed',new URL(r.url()).host,r.failure()))
+    await p.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
     await p.goto('https://nicksondkumar.netlify.app/',{waitUntil:'domcontentloaded',timeout:30000})
     await p.waitForSelector('.autograph')
     await p.waitForTimeout(2700)

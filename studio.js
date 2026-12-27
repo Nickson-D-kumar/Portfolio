@@ -261,7 +261,7 @@
   const idleStates = ['coffee','music','sleep','wake']
   let activityTimer, coffeeTimer, musicTimer, sleepTimer, settleTimer, wakeTimer
   let asleep = false, previousSection, initial = true
-  const active = () => !mini.matches('.travel,.gliding,.dragging') && $('#guide').hidden &&
+  const active = () => !mini.matches('.travel,.gliding,.dragging,.floating') && $('#guide').hidden &&
     !document.querySelector('dialog[open]') && !asleep
   function finish() {
     clearTimeout(activityTimer)
@@ -628,6 +628,39 @@
     controls.append(desk,phone,draft,design)
     if(live)controls.append(live)
     controls.append(expand)
+    const evolution=make('details',undefined,'evolution')
+    const tabs=make('div',undefined,'stage-list')
+    const source=make('div',undefined,'build-notes')
+    const tags=all('.tags span',card).map(el=>el.textContent).join(' · ')
+    const final=art.cloneNode()
+    final.alt=name+' · Portfolio artwork'
+    source.append(make('strong',name),make('p',tags),make('p',highlights[0]?.textContent||$('.work-desc',card).textContent))
+    let phase=-1
+    function choose(n){
+      phase=n
+      wire=n===0
+      screenshot=n===3&&Boolean(demo)
+      refresh()
+      for(const [j,tab] of [...tabs.children].entries())tab.setAttribute('aria-pressed',String(j===n))
+      if(n===2 || (n===3&&!demo)){
+        frame.replaceChildren(n===2?source:final)
+        note.textContent=n===2?'Development · Listed tools and implementation notes':'Final preview · Portfolio artwork'
+        design.setAttribute('aria-pressed','false')
+      }
+    }
+    for(const [n,label] of ['Wireframe','Design','Development','Final preview'].entries())
+      tabs.append(button(label,()=>choose(n)))
+    evolution.append(make('summary','Project evolution'),tabs)
+    evolution.ontoggle=()=>{
+      draft.hidden=design.hidden=evolution.open
+      if(live)live.hidden=evolution.open
+      if(evolution.open)choose(0)
+      else {phase=-1;wire=false;screenshot=Boolean(demo);refresh()}
+    }
+    controls.addEventListener('click',e=>{
+      if(phase>=0 && (e.target===desk||e.target===phone))choose(phase)
+    })
+    viewer.prepend(evolution)
     $('.preview',detail).replaceWith(viewer)
     refresh()
     let scrollFrame
@@ -674,5 +707,6 @@
     drawer.classList.remove('expanded')
     showCase(e.detail)
   })
+  installEdition({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,go,brief,showProject})
   installDetails({$,all,make,button,commands,openPanel,studio,content,mini,nick,act,active,finish,scene,hotspot,go,flows})
 })()

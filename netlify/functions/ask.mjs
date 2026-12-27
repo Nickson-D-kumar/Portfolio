@@ -34,7 +34,8 @@ export default async function ask(request) {
       signal: AbortSignal.timeout(14000),
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        systemInstruction: {parts:[{text:instructions}]},
+        systemInstruction: {parts:[{text:instructions + (data.interview === true ?
+          '\nInterview mode: Answer as Nickson’s portfolio guide in third person. Give a direct answer, a specific project example where relevant and one short follow-up question for the recruiter. Clearly identify prototypes and missing evidence.' : '')}]},
         contents: [{role:'user',parts:questions.map(text=>({text}))}],
         generationConfig: {maxOutputTokens: 800}
       })

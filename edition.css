@@ -1,0 +1,62 @@
+html:has(#signature-intro[open]){overflow:hidden}
+html #signature-intro{outline:none;position:fixed;inset:0;border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--accent);overflow:hidden}
+#signature-intro::backdrop{background:none}
+#signature-intro .ink-name{position:absolute;top:48%;left:50%;translate:-50% -50%;width:min(65vw,590px,99vh);aspect-ratio:270/57;overflow:visible}
+.ink-name>path:first-child{fill:none;stroke:currentColor;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+#signature-intro p{margin:0;position:absolute;top:calc(48% + min(9vw,84px,14vh));width:100%;text-align:center;font:clamp(10px,1.1vw,13px) var(--mono);letter-spacing:.12em;text-transform:uppercase}
+#signature-intro button{position:absolute;right:5vw;bottom:4vh;color:var(--muted);font-size:12px}
+#signature-intro button:focus:not(:focus-visible){outline:0}
+.island-toggle{position:relative}
+.reading-thread{position:absolute;bottom:0;left:16%;width:68%;height:2px;background:#b59051;border-radius:4px;transform-origin:left;pointer-events:none}
+.chute,.umbrella,.scope,.closing-note{display:none}
+#mini.canopy .chute,#mini.wet:not([data-action],.floating,.dragging) .umbrella,
+#mini[data-action=lookout] .scope,#mini[data-action=goodbye] .nick .standing .hello-hand{display:block}
+#mini.floating .work-laptop,#mini[data-action=lookout] .work-laptop,#mini.floating .greeting{display:none}
+#mini.at-end:not(.travel,.gliding,.floating,.dragging,[data-action=write],[data-action=fold]):has(#guide[hidden]) .closing-note{
+  display:block;position:absolute;bottom:100%;right:0;width:max-content;max-width:180px;translate:var(--bubble-x,0px) 0;
+  border:1px solid var(--edge);background:var(--bg);color:var(--accent);border-radius:12px;padding:8px 12px;
+  font:italic 20px/1.12 var(--display);cursor:pointer
+}
+#mini.at-end.low-bubble .closing-note{top:100%;bottom:auto!important}
+.at-end .greeting{display:none}
+.ink-drop{position:fixed;translate:-50% -50%;border-radius:50%;z-index:90;pointer-events:none;width:44px;height:44px;background:var(--accent)}
+.cf-field,.stamp{position:relative}
+.paper-helper{position:absolute;pointer-events:none;z-index:4;left:-40px;top:0;width:39px;line-height:1}
+.paper-helper.pencil{left:0;top:auto;bottom:6px;width:28px}
+.paper-helper.seal{left:auto;right:-28px;top:-15px}
+.paper-helper svg{width:100%;overflow:visible}
+.paper-helper.hint{top:25px;left:-29px}
+.skill-link{font:inherit;display:flex;gap:.6rem;align-items:center;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.tools span:has(.skill-link){cursor:pointer}
+.work-card.connected .work-art{box-shadow:inset 0 0 0 4px var(--accent)}
+.work-card.connected h3{text-decoration:underline;text-decoration-color:#cca45c;text-underline-offset:5px}
+.terminal-output{padding:14px 18px;background:#20372e;color:#f6f3da;max-height:40vh;overflow:auto;border-radius:16px}
+#studio .terminal-output p{font:14px/1.7 var(--mono);color:inherit;overflow-wrap:anywhere;margin:6px 0}
+#studio .terminal-line{margin-top:12px;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.terminal-line input{background:none;min-width:0;flex:1;color:inherit;font:16px var(--mono)}
+.evolution{margin:6px 0 12px;color:var(--accent)}
+.evolution summary{font-size:14px;font-weight:700;cursor:pointer;padding:7px 0}
+.evolution .stage-list button:after{display:none}
+.build-notes{background:var(--surface);padding:8%;min-height:100%;font-size:14px;line-height:1.6}
+.build-notes strong{font:30px/1.1 var(--display)}
+@media(prefers-reduced-motion:no-preference){
+  #mini.canopy .chute{transform-origin:58px 80px;animation:open-chute 1.54s both}
+  @keyframes open-chute{0%,100%{scale:.05;opacity:0}20%,80%{scale:1;opacity:1}}
+  #mini[data-action=goodbye] .work-laptop{transform-origin:50% 130px;animation:shut .62s forwards}
+  @keyframes shut{to{scale:1 .05;opacity:0}}
+  #mini[data-action=goodbye] .hello-hand{animation:wave-greeting 1s .6s both}
+  .at-end .closing-note{animation:enter .4s both}
+  .paper-helper{animation:gesture .93s both}
+  .paper-helper.pencil{animation:sketch .85s both}
+  @keyframes gesture{0%,100%{opacity:0;translate:-6px 0}40%,70%{opacity:1;translate:0 0}}
+  @keyframes sketch{0%{opacity:0;translate:-15px 0}24%,72%{opacity:1}100%{left:73%;opacity:0}}
+  .work-filters button::after{transition:scale .22s,background-color .22s;transform-origin:right;scale:0 1}
+  .work-filters button[aria-pressed=true]::after,.work-filters button:hover::after{scale:1;transform-origin:left;transition-delay:.1s}
+  dialog[open]:has(.detail) .viewer{transform-origin:100% 0;animation:turn-sheet .42s ease-out}
+  @keyframes turn-sheet{from{transform:perspective(850px) rotateY(-18deg);opacity:.45}}
+  dialog[open]:has(.detail) .viewer:before{content:"";position:absolute;right:0;top:0;pointer-events:none;background:linear-gradient(45deg,var(--surface) 48%,var(--edge) 50%,var(--bg) 52%);animation:corner .45s forwards}
+  .viewer{position:relative}
+  @keyframes corner{from{width:65px;height:65px}to{width:0;height:0}}
+}
+
+#signature-intro .ink-name .signer{fill:initial;stroke:none}

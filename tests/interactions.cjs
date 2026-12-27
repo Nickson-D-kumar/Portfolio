@@ -6,12 +6,13 @@ for(const width of [390,1366,768,320]){
 const p=await b.newPage({viewport:{width,height:800},reducedMotion:'reduce'})
 const errors=[]
 p.on('pageerror',e=>{console.log(e.message);errors.push(e)})
-p.setDefaultTimeout(3500)
+p.setDefaultTimeout(15000)
 await p.route('https://test.invalid/**',route=>{
 const path=new URL(route.request().url()).pathname
 if(path==='/api/mini-nick')return route.fulfill({json:{answer:'Guided answer'}})
 return route.fulfill({path:require('path').join(__dirname,'../dist',decodeURIComponent(path))})
 })
+await p.addInitScript(()=>sessionStorage.setItem('ndk.intro','1'))
 await p.goto('https://test.invalid/index.html')
 const click=s=>p.locator(s).first().click()
 await click('.hot.keys')

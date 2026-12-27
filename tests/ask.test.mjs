@@ -25,6 +25,8 @@ test('validates input, grounds replies and handles provider errors without discl
   assert.equal(sent.body.contents[0].parts.length,2)
   assert.match(sent.body.systemInstruction.parts[0].text,/7\.87/)
   assert.match(sent.body.systemInstruction.parts[0].text,/SkyGuard/)
+  await ask(new Request('https://example.com/api/mini-nick',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({questions:['Skills?'],interview:true})}))
+  assert.match(sent.body.systemInstruction.parts[0].text,/Interview mode/)
   mock.mock.mockImplementation(async()=>new Response('private error',{status:429}))
   const error = await ask(request(['skills']))
   assert.equal(error.status,429)
