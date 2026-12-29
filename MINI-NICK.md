@@ -7,4 +7,4 @@
 
 Opening index.html directly uses local search. Missing credentials, quota failures and service errors also fall back to local answers. Use Netlify dev for local function testing with credentials in the local environment only.
 
-After replacing the PDF, update resume.json with verified résumé notes. Run node build.mjs after editing the page or notes. Commit the regenerated knowledge.js for offline previews. Run node --test tests/ask.test.mjs to verify the server contract without a live key.
+After replacing the PDF, update resume.json with verified resume notes. Run node build.mjs after editing the page or notes. Commit the regenerated knowledge.js for offline previews. Run node --test tests/ask.test.mjs to verify the server contract without a live key.

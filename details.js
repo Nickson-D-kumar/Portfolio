@@ -275,7 +275,7 @@ function installDetails({$,all,make,button,commands,openPanel,studio,content,min
       ['Trophy','Awards','awards','M11 5h18v10q0 17-9 17t-9-17ZM10 9H4q0 14 8 14M30 9h6q0 14-8 14M20 32v4m-7 0h14'],
       ['Toolbox','Skills','skills','M3 13h34v21H3zm10 0V7h14v6M3 22h34M17 20h6v5h-6z'],
       ['Phone','Contact','contact','M5 6l8-2 5 10-5 4q3 7 10 10l5-5 9 5-2 8Q9 38 5 6Z'],
-      ['Notebook','Résumé',null,'M8 4h25v32H8zm-4 7h8M4 20h8M4 29h8M17 12h10m-10 6h10']
+      ['Notebook','Resume',null,'M8 4h25v32H8zm-4 7h8M4 20h8M4 29h8M17 12h10m-10 6h10']
     ]
     for(const [name,label,id,d] of objects){
       const item=button('',()=>{

@@ -378,7 +378,7 @@ const facts = window.nickFacts
   const questions = []
   const offline = location.protocol === 'file:'
   const mode = $('#mode')
-  const initialMode = offline ? 'Local résumé search' : 'Résumé & portfolio'
+  const initialMode = offline ? 'Local resume search' : 'Resume & portfolio'
   mode.textContent = initialMode
   $('#privacy').textContent = offline ? 'Offline preview · AI requires the server.' :
     'Google may use your last four questions to improve Gemini. Avoid private details.'
@@ -437,13 +437,13 @@ const facts = window.nickFacts
     if (/skills?|tech stack|programming languages|backend|front end|back end|technolog|tools/.test(q)) return facts.development+' '+facts.design
     if (matches.length) return matches.map(card=>card.querySelector('h3').textContent+' — '+card.querySelector('.work-desc').textContent).join('\n')
     if (/projects?|built|work samples/.test(q)) return 'The portfolio features these '+projectNames.length+' projects:\n'+projectNames.join('\n')
-    if (/experience|internship|employment/.test(q)) return 'Nickson lists project experience since 2024, including library automation and alumni outreach. The résumé does not list an employer or internship.'
+    if (/experience|internship|employment/.test(q)) return 'Nickson lists project experience since 2024, including library automation and alumni outreach. The resume does not list an employer or internship.'
     if (/about|who|yaar|yaru|pathi|paththi|bio|introduce|location|based|where.*from|ooru|role|யார்/.test(q)) return facts.identity
     const terms = [...new Set(q.split(' ').filter(w=>w.length>3 && !/^(nickson|kumar|what|does|where|have|with|from|about|this|that|tell|more|which|when|your)$/.test(w)))]
     const best = Object.values(facts).flatMap(v=>clean(v).split(/(?<=\.) +/))
       .map(sentence=>({sentence,score:terms.filter(w=>sentence.toLowerCase().includes(w)).length}))
       .sort((a,b)=>b.score-a.score)[0]
-    return best?.score ? best.sentence : 'I couldn’t find that in the local résumé or portfolio. Try asking about education, skills or a project by name.'
+    return best?.score ? best.sentence : 'I couldn’t find that in the local resume or portfolio. Try asking about education, skills or a project by name.'
   }
 
   async function respond(text,q,named,matches,requested) {
@@ -471,11 +471,11 @@ const facts = window.nickFacts
       if (request!==current) return
       if (typeof data.answer !== 'string' || !data.answer.trim()) throw Error('Empty answer')
       pending.textContent = data.answer
-      mode.textContent = interview?'Gemini · Interview mode':'Gemini · Résumé & portfolio'
+      mode.textContent = interview?'Gemini · Interview mode':'Gemini · Resume & portfolio'
     } catch {
       if(request!==current) return
       mode.textContent = offline ? initialMode : reason==='busy' ? 'AI busy · Local search' :
-        reason==='quota' ? 'AI quota reached · Local search' : 'Local résumé search'
+        reason==='quota' ? 'AI quota reached · Local search' : 'Local resume search'
       pending.textContent = localAnswer(q,named,matches)
     } finally {
       if(request===current) {
@@ -582,7 +582,7 @@ const facts = window.nickFacts
       message('Taking you to '+(entry?.querySelector('h3').textContent || id)+'.')
       visit(id,entry)
     } else {
-      message('Try “profiles”, “Nickson pathi sollu”, “college”, “résumé”, “awards” or a project like “SkyGuard”.')
+      message('Try “profiles”, “Nickson pathi sollu”, “college”, “resume”, “awards” or a project like “SkyGuard”.')
     }
     revealLatest()
   }
@@ -668,7 +668,7 @@ const facts = window.nickFacts
     restart.onclick()
     interview=true
     mode.textContent='Interview mode'
-    message('I’ll answer from Nickson’s résumé and project notes. Ask about a decision, a technical challenge or his experience. Start a new chat to exit.')
+    message('I’ll answer from Nickson’s resume and project notes. Ask about a decision, a technical challenge or his experience. Start a new chat to exit.')
     const prompts=document.createElement('div')
     prompts.className='follow'
     for(const [label,q] of [['SkyGuard','How does SkyGuard detect anomalies?'],['Teamwork','What team experience is listed?'],['Database design','How does Roam prevent overlapping bookings?']])

@@ -141,7 +141,7 @@ function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,
   const facts=window.nickFacts
   const pdf=$('.actions [download]')
   function book(){
-    openPanel('Résumé')
+    openPanel('Resume')
     const volume=make('div',undefined,'volume')
     const leaf=make('article',undefined,'leaf')
     const nav=make('div',undefined,'book-nav')
@@ -174,7 +174,7 @@ function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,
       index=dest
       const [title,body,stack]=pages[index]
       leaf.classList.toggle('cover',!index)
-      leaf.replaceChildren(make('small',index?'NDK    /    '+String(index).padStart(2,'0'):'PORTFOLIO  ·  RÉSUMÉ'),make('h3',title),make('p',body))
+      leaf.replaceChildren(make('small',index?'NDK    /    '+String(index).padStart(2,'0'):'PORTFOLIO  ·  RESUME'),make('h3',title),make('p',body))
       if(stack)leaf.append(make('small',stack))
       prev.disabled=!index
       next.disabled=index===pages.length-1
@@ -203,8 +203,8 @@ function installDepth({$,all,make,button,commands,openPanel,studio,content,mini,
     studio.addEventListener('close',()=>studio.removeEventListener('keydown',handle),{once:true})
   }
   document.addEventListener('readbook',book)
-  $('#about>div').append(button('Résumé book ↗',book,'quiet-link book-open'))
-  commands.push(['Read résumé book',book])
+  $('#about>div').append(button('Resume book ↗',book,'quiet-link book-open'))
+  commands.push(['Read resume book',book])
 
   let modulePromise
   const visible=new Set()

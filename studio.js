@@ -77,7 +77,7 @@
     content.append(make('p',window.nickFacts.identity),links)
     content.append(make('p',window.nickFacts.availability))
     content.append(button('Compare a job description ↗',jobMatch,'quiet-link'))
-    content.append(button('Read résumé book ↗',()=>document.dispatchEvent(new Event('readbook')),'quiet-link'))
+    content.append(button('Read resume book ↗',()=>document.dispatchEvent(new Event('readbook')),'quiet-link'))
     heading('Education')
     content.append(make('p',window.nickFacts.education))
     heading('Skills')
@@ -101,7 +101,7 @@
   const commands = [
     ['Recruiter mode',brief],['Ask Mini Nick',()=>$('.nick').click()],
     ['Headphone music',()=>{chooseTheme();chooseTrack.focus()}],
-    ['Download résumé',()=>$('.actions [download]').click()],
+    ['Download resume',()=>$('.actions [download]').click()],
     ['Open GitHub',()=>window.open($('.profile-link').href,'_blank','noopener')],
     ['Whoami',()=>go('about')],['Show projects',()=>go('projects')],
     ...anchors.map(a=>[a.textContent,()=>go(a.hash.slice(1))]),
@@ -247,7 +247,7 @@
   const marker=make('span',undefined,'journey-marker')
   marker.setAttribute('aria-hidden','true')
   marker.innerHTML='<svg viewBox="0 0 100 92"><use href="#nick-face" y="5"/></svg>'
-  // Leave the articles in place for deep links and the résumé assistant.
+  // Leave the articles in place for deep links and the resume assistant.
   history.prepend(marker)
   function trackJourney(){
     const rect=history.getBoundingClientRect()
